@@ -43,7 +43,7 @@ games/
 shell/       the custom HTML page that loads the engine and shows progress
 assets/      shared art, such as the casino's coin
 tests/       the test runner and unit/, one test file per script or scene
-tools/       run_tests.sh, and publish.sh for releases
+tools/       run_tests.sh, and publish.sh, which CI runs
 docs/        protocol.md, game-guide.md, release.md
 ```
 
@@ -63,7 +63,7 @@ seconds. Set `GODOT` to the console executable if `godot` isn't on your PATH. A 
 
 ## Working together
 
-- `main` always opens and exports cleanly. Work on a branch (`feat/dice`, `fix/coin-toss-sound`) and
+- Every push to `main` goes live, so `main` always works. Work on a branch (`feat/dice`, `fix/coin-toss-sound`) and
   open a pull request.
 - One game per folder. Changes to `core/` or to the protocol affect every game: talk about them
   first.

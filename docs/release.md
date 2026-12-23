@@ -49,9 +49,9 @@ The R2 bucket `necocasino-games`, served at `casino-games.necobotultimus.org`:
 | Path                  | Contents                                                                                    | Cached for          |
 | --------------------- | ------------------------------------------------------------------------------------------- | ------------------- |
 | `engine/{godot}/`     | The engine's `.js`, `.wasm` and audio worklets, shared by every build of that Godot version | Forever (immutable) |
-| `player/{version}/`   | The HTML shell and `index.pck`                                                              | Forever (immutable) |
+| `player/{commit}/`    | The HTML shell and `index.pck`                                                              | Forever (immutable) |
 | `{kind}/`             | `art.svg`, the card art                                                                     | A day               |
-| `player/current.json` | `{ "version": "1.4.0", "protocol": 1 }`                                                     | 60 s                |
+| `player/current.json` | `{ "version": "b690ed2…", "protocol": 1 }`                                                  | 60 s                |
 
 - The site reads `current.json`, then loads `player/{version}/index.html#game={kind}&theme=dark`.
 - The engine is about 32 MB raw and about 9 MB compressed (measured 2026-12-23); a returning player
@@ -60,22 +60,24 @@ The R2 bucket `necocasino-games`, served at `casino-games.necobotultimus.org`:
 
 ## Releasing
 
-Push a `v*` tag from an up-to-date `main`. `.github/workflows/release.yml` tests, exports and runs
-`tools/publish.sh`, which:
+Every push to `main` is a release, except one that only changes docs. `.github/workflows/ci.yml` tests,
+exports and runs `tools/publish.sh`, which:
 
 1. Uploads the engine to `engine/{godot}/`, unless it is already there.
-2. Uploads the build to `player/{tag}/`, and each game's art to `{kind}/`.
+2. Uploads the build to `player/{commit}/`, and each game's art to `{kind}/`.
 3. Uploads `player/current.json` **last**, so a half-finished upload is never live.
 
-A tag that was published can't be used again, because browsers keep its files forever.
+Each build has its own folder because browsers keep its files forever. A pull request is tested and
+exported, not published. A new game can be on `main` before it is ready: players can't open it until
+the API lists it.
 
 The repo needs the secrets `R2_ACCESS_KEY_ID` and `R2_SECRET_ACCESS_KEY` (an R2 token that can only read
 and write this bucket) and the variable `CLOUDFLARE_ACCOUNT_ID`.
 
-To move to a new Godot, change it in `project.godot`, `shell/index.html` and `release.yml`, with its two
+To move to a new Godot, change it in `project.godot`, `shell/index.html` and `ci.yml`, with its two
 checksums from the release's `SHA512-SUMS.txt`.
 
-Rollback is uploading a `current.json` that names an older version. A release that changes the
+To go back, revert the commit and push. A release that changes the
 protocol bumps `protocol` and goes out only after the site speaks the new version.
 
 ## The first game is a test

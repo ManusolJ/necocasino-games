@@ -1,18 +1,21 @@
-name: Release
+name: CI
 
 on:
   push:
-    tags: ["v*"]
+    branches: [main]
+    paths-ignore: ["docs/**", "**.md"]
+  pull_request:
+    branches: [main]
 
 concurrency:
-  group: release
-  cancel-in-progress: false
+  group: ci-${{ github.ref }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
 
 permissions:
   contents: read
 
 jobs:
-  release:
+  games:
     name: Test, export and publish
     runs-on: ubuntu-latest
     timeout-minutes: 20
@@ -63,9 +66,10 @@ jobs:
           test -s build/index.wasm && test -s build/index.pck
 
       - name: Publish
+        if: github.event_name == 'push'
         env:
           BUCKET: s3://necocasino-games
-          VERSION: ${{ github.ref_name }}
+          VERSION: ${{ github.sha }}
           AWS_DEFAULT_REGION: auto
           AWS_ACCESS_KEY_ID: ${{ secrets.R2_ACCESS_KEY_ID }}
           AWS_SECRET_ACCESS_KEY: ${{ secrets.R2_SECRET_ACCESS_KEY }}

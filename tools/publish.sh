@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 # Uploads the build in build/ to the games host (docs/release.md, "Where builds live"). Run by the
-# release workflow, which sets BUCKET, VERSION, GODOT_VERSION and the AWS_* variables.
+# CI workflow on every push to main, which sets BUCKET, VERSION, GODOT_VERSION and the AWS_* variables.
 set -euo pipefail
 cd "$(dirname "$0")/.."
 
@@ -12,11 +12,6 @@ A_MINUTE="public, max-age=60"
 upload() {
 	aws s3 cp "$1" "$BUCKET/$2" --content-type "$3" --cache-control "$4" --no-progress
 }
-
-if [ -n "$(aws s3 ls "$BUCKET/player/$VERSION/")" ]; then
-	echo "$VERSION is already published, and browsers keep it forever: tag a new version." >&2
-	exit 1
-fi
 
 # Every build of one Godot version has the same engine. The .wasm goes last, so finding it means
 # that the whole engine is there.
