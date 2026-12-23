@@ -12,3 +12,10 @@ func test_thousands_are_split_with_dots() -> void:
 func test_a_single_chip_is_singular() -> void:
 	assert_eq(Chips.describe(1), "1 ficha")
 	assert_eq(Chips.describe(1950), "1.950 fichas")
+
+
+func test_multipliers_drop_the_zeros_at_the_end() -> void:
+	assert_eq(Chips.describe_multiplier(195), "×1,95")
+	assert_eq(Chips.describe_multiplier(102), "×1,02")
+	assert_eq(Chips.describe_multiplier(1950), "×19,5")
+	assert_eq(Chips.describe_multiplier(200), "×2")

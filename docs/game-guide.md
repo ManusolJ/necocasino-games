@@ -28,7 +28,7 @@ games/{kind}/
   root node is its PascalCase form (`CoinToss`). It is also the game's URL on the site and its
   folder on the games host.
 - Shared code lives in `core/` (the host, the protocol, the theme, `Chips` to write amounts) and
-  shared pieces of screen in `shared/` (`EntryPicker`). A game never copies them; if a game needs
+  shared pieces of screen in `shared/` (`OneStepGame`, `EntryPicker`). A game never copies them; if a game needs
   something new from them, change them for everyone.
 
 ## Screens
@@ -61,7 +61,7 @@ inside the casino page and players move from one game to the next.
   sends the palette in `init.palette`, and again in `theme` when the player switches. The
   project's theme, `core/ui_theme.tres`, already has these controls: pick one in a node's
   **Theme Type Variation** (`PrimaryButton`, `ChoiceButton`, `TitleLabel`, `WinLabel`, `LossLabel`,
-  `MutedLabel`, `ControlsPanel`, `Table`, `Ring`). `Palette` (`core/palette.gd`) recolours it for the
+  `MutedLabel`, `ControlsPanel`, `Table`, `Ring`, and dice's `WinZone`, `LossZone`, `Handle`, `Die` and `DieLabel`). `Palette` (`core/palette.gd`) recolours it for the
   player's light or dark choice, so a game needs no code for it.
   Change the look in the theme editor, using only the dark colours below, as they are or
   see-through; a test checks it.
@@ -111,6 +111,9 @@ both. Its name strip covers the bottom 44 px, so the artwork needs to be above t
 
 1. Agree on its opening `input`, its actions and its `view`, and add them to
    [protocol.md](protocol.md) (and the casino's copy).
-2. Create `games/{kind}/` with its scene, its `{kind}_dev_rules.gd` and its art.
+2. Create `games/{kind}/` with its scene, its `{kind}_dev_rules.gd` and its art. When the round
+   settles as it opens (coin toss, dice), inherit `shared/one_step_game.tscn` (**Scene → New Inherited
+   Scene**), extend `OneStepGame` in its script and fill in the functions it asks for: paying, waiting,
+   the messages and the result are done.
 3. Make it work with `DevHost`, then with reduced motion, then in a browser, and give its rules a
    test in `tests/unit/test_{kind}.gd`.

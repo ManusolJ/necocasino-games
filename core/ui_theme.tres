@@ -109,6 +109,37 @@ bg_color = Color(0.16470589, 0.07058824, 0.08627451, 1)
 border_width_top = 1
 border_color = Color(1, 1, 1, 0.078431375)
 
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_ukwfp"]
+bg_color = Color(0.76862746, 0.63529414, 0.39607844, 1)
+border_width_left = 3
+border_width_top = 3
+border_width_right = 3
+border_width_bottom = 3
+border_color = Color(0.36078432, 0.101960786, 0.14117648, 1)
+corner_radius_top_left = 14
+corner_radius_top_right = 14
+corner_radius_bottom_right = 14
+corner_radius_bottom_left = 14
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_3alql"]
+bg_color = Color(0.16470589, 0.07058824, 0.08627451, 1)
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
+border_color = Color(0.76862746, 0.63529414, 0.39607844, 1)
+corner_radius_top_left = 10
+corner_radius_top_right = 10
+corner_radius_bottom_right = 10
+corner_radius_bottom_left = 10
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_fsol8"]
+bg_color = Color(1, 0.56078434, 0.56078434, 1)
+corner_radius_top_left = 8
+corner_radius_top_right = 8
+corner_radius_bottom_right = 8
+corner_radius_bottom_left = 8
+
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_wgsb3"]
 content_margin_left = 8.0
 content_margin_top = 8.0
@@ -182,6 +213,9 @@ corner_detail = 20
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_wtrrt"]
 bg_color = Color(0.36078432, 0.101960786, 0.14117648, 1)
 
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_1r54h"]
+bg_color = Color(0.2901961, 0.87058824, 0.5019608, 1)
+
 [resource]
 default_font_size = 16
 Button/colors/font_color = Color(0.9529412, 0.92156863, 0.9019608, 1)
@@ -204,10 +238,19 @@ ChoiceButton/styles/hover_pressed = SubResource("StyleBoxFlat_g7fvb")
 ChoiceButton/styles/pressed = SubResource("StyleBoxFlat_5y56j")
 ControlsPanel/base_type = &"PanelContainer"
 ControlsPanel/styles/panel = SubResource("StyleBoxFlat_g4wr8")
+Die/base_type = &"Panel"
+Die/styles/panel = SubResource("StyleBoxFlat_ukwfp")
+DieLabel/base_type = &"Label"
+DieLabel/colors/font_color = Color(0.043137256, 0.07058824, 0.0627451, 1)
+DieLabel/font_sizes/font_size = 28
+Handle/base_type = &"Panel"
+Handle/styles/panel = SubResource("StyleBoxFlat_3alql")
 Label/colors/font_color = Color(0.9529412, 0.92156863, 0.9019608, 1)
 LossLabel/base_type = &"Label"
 LossLabel/colors/font_color = Color(1, 0.56078434, 0.56078434, 1)
 LossLabel/font_sizes/font_size = 24
+LossZone/base_type = &"Panel"
+LossZone/styles/panel = SubResource("StyleBoxFlat_fsol8")
 MutedLabel/base_type = &"Label"
 MutedLabel/colors/font_color = Color(0.72156864, 0.6313726, 0.62352943, 1)
 MutedLabel/font_sizes/font_size = 14
@@ -232,3 +275,5 @@ TitleLabel/font_sizes/font_size = 24
 WinLabel/base_type = &"Label"
 WinLabel/colors/font_color = Color(0.2901961, 0.87058824, 0.5019608, 1)
 WinLabel/font_sizes/font_size = 24
+WinZone/base_type = &"Panel"
+WinZone/styles/panel = SubResource("StyleBoxFlat_1r54h")

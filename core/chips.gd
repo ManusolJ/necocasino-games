@@ -16,3 +16,10 @@ static func format(amount: int) -> String:
 ## An amount with its noun: "1 ficha", "195 fichas".
 static func describe(amount: int) -> String:
 	return "%s %s" % [format(amount), "ficha" if amount == 1 else "fichas"]
+
+
+## What a win pays, from hundredths of the entry: 195 as "×1,95", 1950 as "×19,5".
+static func describe_multiplier(hundredths: int) -> String:
+	var decimals: String = ("%02d" % (hundredths % 100)).rstrip("0")
+
+	return "×%s%s" % [format(hundredths / 100), "," + decimals if decimals else ""]

@@ -1,0 +1,80 @@
+[gd_scene format=3 uid="uid://rc3rao6genu2"]
+
+[ext_resource type="PackedScene" uid="uid://2ksh2i07q3gm" path="res://shared/entry_picker.tscn" id="1_entry"]
+[ext_resource type="AudioStream" uid="uid://bvmq5j0pyvgpb" path="res://assets/win.wav" id="2_win"]
+
+[node name="OneStepGame" type="Control" unique_id=897965955]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="Table" type="Panel" parent="." unique_id=683452647]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_type_variation = &"Table"
+
+[node name="Column" type="VBoxContainer" parent="." unique_id=1805745791]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/separation = 0
+
+[node name="Stage" type="MarginContainer" parent="Column" unique_id=457839814]
+custom_minimum_size = Vector2(0, 200)
+layout_mode = 2
+size_flags_vertical = 3
+
+[node name="Message" type="VBoxContainer" parent="Column" unique_id=1270194391]
+custom_minimum_size = Vector2(0, 72)
+layout_mode = 2
+theme_override_constants/separation = 0
+
+[node name="Title" type="Label" parent="Column/Message" unique_id=2094754366]
+unique_name_in_owner = true
+layout_mode = 2
+theme_type_variation = &"TitleLabel"
+horizontal_alignment = 1
+
+[node name="Detail" type="Label" parent="Column/Message" unique_id=333526352]
+unique_name_in_owner = true
+layout_mode = 2
+horizontal_alignment = 1
+
+[node name="Panel" type="PanelContainer" parent="Column" unique_id=1038573007]
+layout_mode = 2
+theme_type_variation = &"ControlsPanel"
+
+[node name="Controls" type="BoxContainer" parent="Column/Panel" unique_id=965271706]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_constants/separation = 12
+vertical = true
+
+[node name="EntryPicker" parent="Column/Panel/Controls" unique_id=952777117 instance=ExtResource("1_entry")]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 8
+
+[node name="PlayButton" type="Button" parent="Column/Panel/Controls" unique_id=847768629]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(0, 48)
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 8
+theme_type_variation = &"PrimaryButton"
+text = "Jugar"
+
+[node name="WinSound" type="AudioStreamPlayer" parent="." unique_id=2045652967]
+unique_name_in_owner = true
+stream = ExtResource("2_win")

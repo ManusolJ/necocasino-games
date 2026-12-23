@@ -1,0 +1,79 @@
+[gd_scene format=3 uid="uid://cnr8aodgi0sx1"]
+
+[ext_resource type="PackedScene" uid="uid://rc3rao6genu2" path="res://shared/one_step_game.tscn" id="1_base"]
+[ext_resource type="Script" uid="uid://cftn05ik6ucem" path="res://games/dice/dice.gd" id="2_script"]
+[ext_resource type="PackedScene" uid="uid://dhcqd0lt67f5n" path="res://games/dice/roll_track.tscn" id="3_track"]
+[ext_resource type="AudioStream" uid="uid://cl2mtvncmq26a" path="res://games/dice/roll.wav" id="4_roll"]
+[ext_resource type="AudioStream" uid="uid://c7v8tg03wgaxb" path="res://games/dice/land.wav" id="5_land"]
+
+[sub_resource type="ButtonGroup" id="ButtonGroup_bet"]
+
+[node name="Dice" unique_id=937024551 instance=ExtResource("1_base")]
+script = ExtResource("2_script")
+play_text = "Tirar"
+
+[node name="Margin" type="MarginContainer" parent="Column/Stage" parent_id_path=PackedInt32Array(457839814) index="0" unique_id=164041793]
+layout_mode = 2
+theme_override_constants/margin_left = 16
+theme_override_constants/margin_top = 16
+theme_override_constants/margin_right = 16
+theme_override_constants/margin_bottom = 16
+
+[node name="Row" type="HBoxContainer" parent="Column/Stage/Margin" index="0" unique_id=1350220206]
+layout_mode = 2
+size_flags_vertical = 4
+theme_override_constants/separation = 8
+
+[node name="TargetLess" type="Button" parent="Column/Stage/Margin/Row" index="0" unique_id=2055944227]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(40, 40)
+layout_mode = 2
+size_flags_vertical = 8
+text = "−"
+
+[node name="RollTrack" parent="Column/Stage/Margin/Row" index="1" unique_id=1187101721 instance=ExtResource("3_track")]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_horizontal = 3
+
+[node name="TargetMore" type="Button" parent="Column/Stage/Margin/Row" index="2" unique_id=2114341512]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(40, 40)
+layout_mode = 2
+size_flags_vertical = 8
+text = "+"
+
+[node name="Bets" type="HBoxContainer" parent="Column/Panel/Controls" parent_id_path=PackedInt32Array(965271706) index="0" unique_id=1570842743]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 8
+theme_override_constants/separation = 12
+
+[node name="Under" type="Button" parent="Column/Panel/Controls/Bets" index="0" unique_id=406643169]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(0, 48)
+layout_mode = 2
+size_flags_horizontal = 3
+theme_type_variation = &"ChoiceButton"
+toggle_mode = true
+button_group = SubResource("ButtonGroup_bet")
+text = "Hasta 50"
+
+[node name="Over" type="Button" parent="Column/Panel/Controls/Bets" index="1" unique_id=7112273]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(0, 48)
+layout_mode = 2
+size_flags_horizontal = 3
+theme_type_variation = &"ChoiceButton"
+toggle_mode = true
+button_pressed = true
+button_group = SubResource("ButtonGroup_bet")
+text = "Más de 50"
+
+[node name="RollSound" type="AudioStreamPlayer" parent="." index="3" unique_id=1158740816]
+unique_name_in_owner = true
+stream = ExtResource("4_roll")
+
+[node name="LandSound" type="AudioStreamPlayer" parent="." index="4" unique_id=1749099835]
+unique_name_in_owner = true
+stream = ExtResource("5_land")

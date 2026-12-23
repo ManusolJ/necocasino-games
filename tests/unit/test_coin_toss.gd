@@ -63,7 +63,7 @@ func test_a_refusal_puts_everything_back() -> void:
 	_throw("unavailable")
 	await frames(UNTIL_ANSWERED)
 	assert_eq(_text("Title"), "Elige un lado")
-	assert_false(_button("Throw").disabled)
+	assert_false(_button("PlayButton").disabled)
 	assert_eq((_game.get_node("%Coin") as Coin).get("_height"), 0.0)
 
 
@@ -76,8 +76,8 @@ func test_reduced_motion_shows_the_result_at_once() -> void:
 
 func test_without_chips_the_game_says_so() -> void:
 	_set_balance(DevHost.MIN_ENTRY_CHIPS - 1)
-	assert_true(_button("Throw").disabled)
-	assert_eq(_button("Throw").text, "Te faltan fichas")
+	assert_true(_button("PlayButton").disabled)
+	assert_eq(_button("PlayButton").text, "Te faltan fichas")
 
 
 func _set_balance(chips: int) -> void:
@@ -87,7 +87,7 @@ func _set_balance(chips: int) -> void:
 
 func _throw(result: String) -> void:
 	_dev_host.forced_result = result
-	_button("Throw").pressed.emit()
+	_button("PlayButton").pressed.emit()
 
 
 func _press(button_name: String) -> void:

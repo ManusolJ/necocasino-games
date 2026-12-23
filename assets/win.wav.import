@@ -2,13 +2,13 @@
 
 importer="wav"
 type="AudioStreamWAV"
-uid="uid://beaq7kbj0xr4d"
-path="res://.godot/imported/win.wav-7e5b9ec9f0863550f19cd06a3f6993cb.sample"
+uid="uid://bvmq5j0pyvgpb"
+path="res://.godot/imported/win.wav-924761e11ca98d70704cf88deb10fe22.sample"
 
 [deps]
 
-source_file="res://games/coin_toss/win.wav"
-dest_files=["res://.godot/imported/win.wav-7e5b9ec9f0863550f19cd06a3f6993cb.sample"]
+source_file="res://assets/win.wav"
+dest_files=["res://.godot/imported/win.wav-924761e11ca98d70704cf88deb10fe22.sample"]
 
 [params]
 

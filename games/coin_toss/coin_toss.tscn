@@ -1,52 +1,26 @@
 [gd_scene format=3 uid="uid://lr3ven8fhh2r"]
 
-[ext_resource type="Script" uid="uid://cidblx0vnfayl" path="res://games/coin_toss/coin_toss.gd" id="1_script"]
+[ext_resource type="PackedScene" uid="uid://rc3rao6genu2" path="res://shared/one_step_game.tscn" id="1_base"]
+[ext_resource type="Script" uid="uid://cidblx0vnfayl" path="res://games/coin_toss/coin_toss.gd" id="2_script"]
 [ext_resource type="PackedScene" uid="uid://blqmmcbqdey0v" path="res://games/coin_toss/coin.tscn" id="3_coin"]
-[ext_resource type="PackedScene" uid="uid://2ksh2i07q3gm" path="res://shared/entry_picker.tscn" id="4_entry"]
 [ext_resource type="Texture2D" uid="uid://7p71kgkiybbi" path="res://assets/chip.png" id="5_heads"]
 [ext_resource type="Texture2D" uid="uid://46mrctnhkqys" path="res://games/coin_toss/coin_tails.svg" id="6_tails"]
 [ext_resource type="AudioStream" uid="uid://ja03djc720sv" path="res://games/coin_toss/toss.wav" id="7_toss"]
 [ext_resource type="AudioStream" uid="uid://bbo8j3c43dsej" path="res://games/coin_toss/land.wav" id="8_land"]
-[ext_resource type="AudioStream" uid="uid://beaq7kbj0xr4d" path="res://games/coin_toss/win.wav" id="9_win"]
 
 [sub_resource type="ButtonGroup" id="ButtonGroup_side"]
 
-[node name="CoinToss" type="Control" unique_id=1989699808]
-layout_mode = 3
-anchors_preset = 15
-anchor_right = 1.0
-anchor_bottom = 1.0
-grow_horizontal = 2
-grow_vertical = 2
-script = ExtResource("1_script")
+[node name="CoinToss" unique_id=14046337 instance=ExtResource("1_base")]
+script = ExtResource("2_script")
+play_text = "Lanzar"
 
-[node name="Table" type="Panel" parent="." unique_id=1645952951]
-layout_mode = 1
-anchors_preset = 15
-anchor_right = 1.0
-anchor_bottom = 1.0
-grow_horizontal = 2
-grow_vertical = 2
-theme_type_variation = &"Table"
-
-[node name="Column" type="VBoxContainer" parent="." unique_id=21306323]
-layout_mode = 1
-anchors_preset = 15
-anchor_right = 1.0
-anchor_bottom = 1.0
-grow_horizontal = 2
-grow_vertical = 2
-theme_override_constants/separation = 0
-
-[node name="Stage" type="AspectRatioContainer" parent="Column" unique_id=281727511]
-custom_minimum_size = Vector2(0, 200)
-layout_mode = 2
-size_flags_vertical = 3
-
-[node name="Board" type="Control" parent="Column/Stage" unique_id=165001241]
+[node name="Square" type="AspectRatioContainer" parent="Column/Stage" parent_id_path=PackedInt32Array(457839814) index="0" unique_id=1164233747]
 layout_mode = 2
 
-[node name="OuterRing" type="Panel" parent="Column/Stage/Board" unique_id=58195153]
+[node name="Board" type="Control" parent="Column/Stage/Square" index="0" unique_id=771367584]
+layout_mode = 2
+
+[node name="OuterRing" type="Panel" parent="Column/Stage/Square/Board" index="0" unique_id=1039755514]
 layout_mode = 1
 anchors_preset = -1
 anchor_left = 0.04
@@ -57,7 +31,7 @@ grow_horizontal = 2
 grow_vertical = 2
 theme_type_variation = &"Ring"
 
-[node name="InnerRing" type="Panel" parent="Column/Stage/Board" unique_id=158255080]
+[node name="InnerRing" type="Panel" parent="Column/Stage/Square/Board" index="1" unique_id=195581529]
 layout_mode = 1
 anchors_preset = -1
 anchor_left = 0.13
@@ -68,7 +42,7 @@ grow_horizontal = 2
 grow_vertical = 2
 theme_type_variation = &"Ring"
 
-[node name="Coin" parent="Column/Stage/Board" unique_id=2107034032 instance=ExtResource("3_coin")]
+[node name="Coin" parent="Column/Stage/Square/Board" index="2" unique_id=1699154955 instance=ExtResource("3_coin")]
 unique_name_in_owner = true
 layout_mode = 1
 anchors_preset = -1
@@ -81,41 +55,13 @@ offset_bottom = 0.0
 grow_horizontal = 2
 grow_vertical = 2
 
-[node name="Message" type="VBoxContainer" parent="Column" unique_id=1808118593]
-custom_minimum_size = Vector2(0, 72)
-layout_mode = 2
-theme_override_constants/separation = 0
-
-[node name="Title" type="Label" parent="Column/Message" unique_id=292722985]
-unique_name_in_owner = true
-layout_mode = 2
-theme_type_variation = &"TitleLabel"
-text = "Elige un lado"
-horizontal_alignment = 1
-
-[node name="Detail" type="Label" parent="Column/Message" unique_id=798289798]
-unique_name_in_owner = true
-layout_mode = 2
-text = "Si aciertas, ×1,95"
-horizontal_alignment = 1
-
-[node name="Panel" type="PanelContainer" parent="Column" unique_id=195494543]
-layout_mode = 2
-theme_type_variation = &"ControlsPanel"
-
-[node name="Controls" type="BoxContainer" parent="Column/Panel" unique_id=2083652712]
-unique_name_in_owner = true
-layout_mode = 2
-theme_override_constants/separation = 12
-vertical = true
-
-[node name="Sides" type="HBoxContainer" parent="Column/Panel/Controls" unique_id=1692624566]
+[node name="Sides" type="HBoxContainer" parent="Column/Panel/Controls" parent_id_path=PackedInt32Array(965271706) index="0" unique_id=1732263571]
 layout_mode = 2
 size_flags_horizontal = 3
 size_flags_vertical = 8
 theme_override_constants/separation = 12
 
-[node name="Heads" type="Button" parent="Column/Panel/Controls/Sides" unique_id=1308369935]
+[node name="Heads" type="Button" parent="Column/Panel/Controls/Sides" index="0" unique_id=1533611700]
 unique_name_in_owner = true
 texture_filter = 4
 custom_minimum_size = Vector2(0, 48)
@@ -128,7 +74,7 @@ button_group = SubResource("ButtonGroup_side")
 text = "Cara"
 icon = ExtResource("5_heads")
 
-[node name="Tails" type="Button" parent="Column/Panel/Controls/Sides" unique_id=1437078773]
+[node name="Tails" type="Button" parent="Column/Panel/Controls/Sides" index="1" unique_id=163290130]
 unique_name_in_owner = true
 texture_filter = 4
 custom_minimum_size = Vector2(0, 48)
@@ -140,29 +86,10 @@ button_group = SubResource("ButtonGroup_side")
 text = "Cruz"
 icon = ExtResource("6_tails")
 
-[node name="EntryPicker" parent="Column/Panel/Controls" unique_id=1362014557 instance=ExtResource("4_entry")]
-unique_name_in_owner = true
-layout_mode = 2
-size_flags_horizontal = 3
-size_flags_vertical = 8
-
-[node name="Throw" type="Button" parent="Column/Panel/Controls" unique_id=2129365268]
-unique_name_in_owner = true
-custom_minimum_size = Vector2(0, 48)
-layout_mode = 2
-size_flags_horizontal = 3
-size_flags_vertical = 8
-theme_type_variation = &"PrimaryButton"
-text = "Lanzar"
-
-[node name="TossSound" type="AudioStreamPlayer" parent="." unique_id=888316249]
+[node name="TossSound" type="AudioStreamPlayer" parent="." index="3" unique_id=129060580]
 unique_name_in_owner = true
 stream = ExtResource("7_toss")
 
-[node name="LandSound" type="AudioStreamPlayer" parent="." unique_id=1354753659]
+[node name="LandSound" type="AudioStreamPlayer" parent="." index="4" unique_id=20363628]
 unique_name_in_owner = true
 stream = ExtResource("8_land")
-
-[node name="WinSound" type="AudioStreamPlayer" parent="." unique_id=1087676301]
-unique_name_in_owner = true
-stream = ExtResource("9_win")

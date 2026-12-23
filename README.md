@@ -27,7 +27,8 @@ Manage Export Templates → Download**). Everyone uses the same version, so the 
 churn.
 
 1. Clone the repo and open `project.godot` in Godot 4.8.
-2. Press F5 for the coin toss, or open another game's scene and press F6. Outside a browser it runs against `DevHost`, a fake site that plays the server's
+2. Press F5 for the game named in `EDITOR_GAME` (`launcher/launcher.gd`), or open any game's scene
+   and press F6. Outside a browser it runs against `DevHost`, a fake site that plays the server's
    part itself, so you need neither the casino nor the server.
 3. To try it in a browser, see "Running a game" in [docs/game-guide.md](docs/game-guide.md).
 
@@ -36,12 +37,12 @@ churn.
 ```
 project.godot
 core/        shared by every game: the host (postMessage or DevHost), the protocol, the theme
-shared/      pieces of screen games reuse: the entry picker, the debug overlay
+shared/      what games reuse: the one-step game they inherit, the entry picker, the debug overlay
 launcher/    opens the game named in the URL (#game=coin_toss)
 games/
   coin_toss/ one folder per game, named by its id in the API
 shell/       the custom HTML page that loads the engine and shows progress
-assets/      shared art, such as the casino's coin
+assets/      shared art and sounds, such as the casino's coin
 tests/       the test runner and unit/, one test file per script or scene
 tools/       run_tests.sh, and publish.sh, which CI runs
 docs/        protocol.md, game-guide.md, release.md
