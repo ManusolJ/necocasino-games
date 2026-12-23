@@ -22,15 +22,14 @@ API, and the answer comes back the same way. The messages are in [docs/protocol.
 
 ## Getting started
 
-You need **Godot 4.8** (the standard build, not .NET) and its export templates (**Editor →
-Manage Export Templates → Download**). Everyone uses the same version, so the project files don't
-churn.
+You need **Godot 4.8** (the standard build, not .NET). Everyone uses the same version, because another
+one rewrites project files that nobody meant to change.
 
 1. Clone the repo and open `project.godot` in Godot 4.8.
 2. Press F5 for the game named in `EDITOR_GAME` (`launcher/launcher.gd`), or open any game's scene
    and press F6. Outside a browser it runs against `DevHost`, a fake site that plays the server's
    part itself, so you need neither the casino nor the server.
-3. To try it in a browser, see "Running a game" in [docs/game-guide.md](docs/game-guide.md).
+3. Make your first game with [docs/making-a-game.md](docs/making-a-game.md).
 
 ## Layout
 
@@ -45,33 +44,37 @@ shell/       the custom HTML page that loads the engine and shows progress
 assets/      shared art and sounds, such as the casino's coin
 tests/       the test runner and unit/, one test file per script or scene
 tools/       run_tests.sh, and publish.sh, which CI runs
-docs/        protocol.md, game-guide.md, release.md
+docs/        how to make a game, how it works, and the reference (below)
 ```
 
 ## Tests
 
 `sh tools/run_tests.sh` imports the project and runs every test in `tests/unit/`, headless, in a few
-seconds. Set `GODOT` to the console executable if `godot` isn't on your PATH. A test file extends
+seconds. Set `GODOT` to your Godot 4.8 executable, unless `godot --version` already says 4.8:
+`GODOT=/path/to/Godot sh tools/run_tests.sh`. A test file extends
 `TestCase`; each method starting with `test_` is one rule. Any engine error during a test fails it.
 
 ## Docs
 
-- [docs/protocol.md](docs/protocol.md): the messages between a game and the site.
-- [docs/game-guide.md](docs/game-guide.md): the rules every game keeps, screens, colours, card
-  art, running a game, adding one.
-- [docs/release.md](docs/release.md): project and export settings, hosting, releases, the checks
-  the first game must pass.
+| Read                                      | To                                                          |
+| ----------------------------------------- | ----------------------------------------------------------- |
+| [making-a-game.md](docs/making-a-game.md) | Build a game step by step, and fix what goes wrong          |
+| [how-it-works.md](docs/how-it-works.md)   | Understand what happens underneath, and which files to read |
+| [game-guide.md](docs/game-guide.md)       | Check the rules, sizes, colours, texts and card art         |
+| [protocol.md](docs/protocol.md)           | Look up the messages between a game and the site            |
+| [release.md](docs/release.md)             | Look up export settings, hosting and releases               |
 
 ## Working together
 
-- Every push to `main` goes live, so `main` always works. Work on a branch (`feat/dice`, `fix/coin-toss-sound`) and
-  open a pull request.
+- Every push to `main` goes live, except one that only changes docs, so never leave `main`
+  broken. Work on a branch (`feat/dice`, `fix/coin-toss-sound`) and open a pull request.
 - One game per folder. Changes to `core/` or to the protocol affect every game: talk about them
   first.
 - GDScript follows the [official style guide](https://docs.godotengine.org/en/stable/tutorials/scripting/gdscript/gdscript_styleguide.html):
   tabs, `snake_case` files, functions and variables, `PascalCase` classes and nodes. Every
-  declaration has a type; the project treats a missing one as an error. `gdformat` (gdtoolkit 4.5.0)
-  decides the layout.
+  declaration has a type; the project treats a missing one as an error. `gdformat`
+  decides the layout: install it with `pip install gdtoolkit==4.5.0`, and run `gdformat games tests`
+  before you push, with any other folder you touched.
 - Values to tune (speeds, sizes, textures) are `@export`s, changed in the inspector. Signals go up,
   calls go down: a child never reaches for its parent.
 - A fix or a new rule comes with its test. Run them before you push.

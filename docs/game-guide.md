@@ -1,4 +1,7 @@
-# Making a game
+# Rules and look
+
+What every game has in common, to check yours against. To build one, start with
+[making-a-game.md](making-a-game.md).
 
 ## Rules every game keeps
 
@@ -59,10 +62,9 @@ inside the casino page and players move from one game to the next.
 - **From the palette:** buttons, inputs, the entry picker and any text the player reads for
   information (amounts, results, instructions), with their focus and disabled states. The site
   sends the palette in `init.palette`, and again in `theme` when the player switches. The
-  project's theme, `core/ui_theme.tres`, already has these controls: pick one in a node's
-  **Theme Type Variation** (`PrimaryButton`, `ChoiceButton`, `TitleLabel`, `WinLabel`, `LossLabel`,
-  `MutedLabel`, `ControlsPanel`, `Table`, `Ring`, and dice's `WinZone`, `LossZone`, `Handle`, `Die` and `DieLabel`). `Palette` (`core/palette.gd`) recolours it for the
-  player's light or dark choice, so a game needs no code for it.
+  project's theme, `core/ui_theme.tres`, already has these controls: pick one of the styles below as a
+  node's **Theme → Type Variation**. `Palette` (`core/palette.gd`) recolours it for the player's light or
+  dark choice, so a game needs no code for it.
   Change the look in the theme editor, using only the dark colours below, as they are or
   see-through; a test checks it.
 - **Fixed meaning:** winnings use `success`; losses and errors use `danger`. Every game, every time.
@@ -70,6 +72,21 @@ inside the casino page and players move from one game to the next.
   the game's own colours and mood, and the art may look the same in both themes. Any text or
   control drawn in the game's own colours must still be readable: at least 4.5:1 contrast for text
   and 3:1 for a control's edge.
+
+The styles in the theme:
+
+| Style                                 | On               | For                                        |
+| ------------------------------------- | ---------------- | ------------------------------------------ |
+| `PrimaryButton`                       | `Button`         | The game's one main action (Lanzar, Tirar) |
+| `ChoiceButton`                        | `Button`, toggle | One option of several                      |
+| `TitleLabel`, `WinLabel`, `LossLabel` | `Label`          | The big message, plain or as a result      |
+| `MutedLabel`                          | `Label`          | Secondary text                             |
+| `Table`                               | `Panel`          | The felt behind everything                 |
+| `Ring`                                | `Panel`          | A thin circle on the felt                  |
+| `ControlsPanel`                       | `PanelContainer` | The bar with the controls                  |
+| `WinZone`, `LossZone`                 | `Panel`          | The parts of a bar that win and lose       |
+| `Handle`                              | `Panel`          | Something to drag                          |
+| `Die`, `DieLabel`                     | `Panel`, `Label` | A die and its number                       |
 
 The palette's values, for the editor and DevHost:
 
@@ -95,25 +112,3 @@ The palette's values, for the editor and DevHost:
 One `art.svg` per game: 320×180 with a transparent background. The casino card
 paints its felt behind it, `#5c1a24` in dark and `#efdedb` in light, so check the art against
 both. Its name strip covers the bottom 44 px, so the artwork needs to be above that.
-
-## Running a game while you build it
-
-1. **In the editor (F5).** Outside a browser, the host is `DevHost`: it sends a fake `init` and
-   answers each `open` and `act` after 600 ms with a made-up `round`. A debug overlay in the corner
-   forces the next answer (win, loss, error) and switches the theme and reduced motion. Most work
-   happens here.
-2. **In a browser, with the site.** Export the Web preset to `build/` and serve that folder on
-   `localhost:8060`, for example with `python -m http.server 8060 --directory build`. Then run the
-   casino site locally: in development it loads the game from there, and rounds go to the local API.
-   A web build needs the site around it; opened on its own it stays on the loading screen.
-
-## Adding a game, step by step
-
-1. Agree on its opening `input`, its actions and its `view`, and add them to
-   [protocol.md](protocol.md) (and the casino's copy).
-2. Create `games/{kind}/` with its scene, its `{kind}_dev_rules.gd` and its art. When the round
-   settles as it opens (coin toss, dice), inherit `shared/one_step_game.tscn` (**Scene → New Inherited
-   Scene**), extend `OneStepGame` in its script and fill in the functions it asks for: paying, waiting,
-   the messages and the result are done.
-3. Make it work with `DevHost`, then with reduced motion, then in a browser, and give its rules a
-   test in `tests/unit/test_{kind}.gd`.

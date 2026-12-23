@@ -2,7 +2,8 @@
 
 A game runs in an iframe on the casino site, at `/games/{kind}`, and talks to the page around it
 with `window.postMessage`. **The site is the only thing that talks to the API.** This page is the
-contract between the two; the casino repo keeps the same copy, and a change lands in both.
+contract between the two. The owner keeps a copy with the casino's own notes, so tell them about any
+change.
 
 ## Rounds
 
@@ -172,8 +173,8 @@ a round. `load`: something didn't download, or this build doesn't have the game.
 | `coin_toss` | `{ "call": "heads" or "tails" }`                      | none: it settles on `open` | `{ "call", "side" }`                        |
 | `dice`      | `{ "target": 5..95, "direction": "over" or "under" }` | none: it settles on `open` | `{ "target", "direction", "roll": 1..100 }` |
 
-A new game defines its opening `input`, its actions and its `view` here, in both repos, before it
-is built. Dice wins when `roll > target` (over) or `roll <= target` (under).
+A new game defines its opening `input`, its actions and its `view` here before it is built.
+Dice wins when `roll > target` (over) or `roll <= target` (under).
 
 ## Errors
 
