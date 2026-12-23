@@ -1,0 +1,49 @@
+[gd_scene format=3 uid="uid://bkeegqf3g7v08"]
+
+[ext_resource type="Script" uid="uid://r3kearqf1t4t" path="res://shared/debug_overlay.gd" id="1_script"]
+
+[node name="DebugOverlay" type="CanvasLayer" unique_id=472054596]
+layer = 100
+script = ExtResource("1_script")
+
+[node name="Row" type="HBoxContainer" parent="." unique_id=1184352879]
+modulate = Color(1, 1, 1, 0.7)
+offset_left = 4.0
+offset_top = 4.0
+theme_override_constants/separation = 4
+
+[node name="Win" type="Button" parent="Row" unique_id=555208067]
+unique_name_in_owner = true
+layout_mode = 2
+focus_mode = 0
+theme_override_font_sizes/font_size = 11
+text = "Win"
+
+[node name="Loss" type="Button" parent="Row" unique_id=189834861]
+unique_name_in_owner = true
+layout_mode = 2
+focus_mode = 0
+theme_override_font_sizes/font_size = 11
+text = "Loss"
+
+[node name="Error" type="Button" parent="Row" unique_id=2019552992]
+unique_name_in_owner = true
+layout_mode = 2
+focus_mode = 0
+theme_override_font_sizes/font_size = 11
+text = "Error"
+
+[node name="Theme" type="Button" parent="Row" unique_id=746072090]
+unique_name_in_owner = true
+layout_mode = 2
+focus_mode = 0
+theme_override_font_sizes/font_size = 11
+text = "Theme"
+
+[node name="Reduced" type="Button" parent="Row" unique_id=1302530865]
+unique_name_in_owner = true
+layout_mode = 2
+focus_mode = 0
+theme_override_font_sizes/font_size = 11
+toggle_mode = true
+text = "Reduced"

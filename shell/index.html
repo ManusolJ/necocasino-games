@@ -1,0 +1,174 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, user-scalable=no" />
+    <title>$GODOT_PROJECT_NAME</title>
+    <style>
+      :root {
+        --felt: #5c1a24;
+        --track: #f3ebe640;
+        --accent: #c4a265;
+      }
+
+      :root[data-theme='light'] {
+        --felt: #efdedb;
+        --track: #241a1b40;
+        --accent: #735b2c;
+      }
+
+      html,
+      body {
+        margin: 0;
+        overflow: hidden;
+        touch-action: none;
+        background: var(--felt);
+      }
+
+      #canvas {
+        display: block;
+        outline: none;
+      }
+
+      #splash {
+        position: fixed;
+        inset: 0;
+        display: grid;
+        place-items: center;
+        background: var(--felt);
+      }
+
+      #splash progress {
+        width: 50%;
+        max-width: 240px;
+        height: 8px;
+        border: 0;
+        border-radius: 4px;
+        overflow: hidden;
+        appearance: none;
+        background: var(--track);
+      }
+
+      #splash progress::-webkit-progress-bar {
+        background: var(--track);
+      }
+
+      #splash progress::-webkit-progress-value {
+        background: var(--accent);
+      }
+
+      #splash progress::-moz-progress-bar {
+        background: var(--accent);
+      }
+    </style>
+    $GODOT_HEAD_INCLUDE
+  </head>
+  <body>
+    <canvas id="canvas"></canvas>
+    <div id="splash"><progress aria-label="Cargando el juego" max="1" value="0"></progress></div>
+
+    <script>
+      // The page around the engine. It shows a progress bar while the engine loads, keeps it up
+      // until the site's init has reached the game, and tells the site if the game can't start.
+
+      // On the games host, every release shares one copy of the engine per Godot version
+      // (docs/release.md). A local build has the engine next to this page.
+      const GODOT_VERSION = '4.8';
+      const CONFIG = $GODOT_CONFIG;
+      const ENGINE = location.pathname.startsWith('/player/')
+        ? `/engine/${GODOT_VERSION}/${CONFIG.executable}`
+        : CONFIG.executable;
+
+      // The pages allowed to embed the game, the same as in core/web_host.gd.
+      const SITE_ORIGINS = ['https://casino.necobotultimus.org', 'http://localhost:4200'];
+      const PROTOCOL_VERSION = 1;
+
+      const splash = document.getElementById('splash');
+      const progress = splash.querySelector('progress');
+      const params = new URLSearchParams(location.hash.slice(1));
+
+      document.documentElement.dataset.theme = params.get('theme') === 'light' ? 'light' : 'dark';
+
+      // The site's init has reached the game, so the engine, the pack and the game all work.
+      let playing = false;
+      let failed = false;
+
+      // Tells the site, once, that the game can't go on. The browser drops a message posted to an
+      // origin that isn't the parent's, so trying each one reaches the site and nobody else.
+      function fail(reason) {
+        if (failed) {
+          return;
+        }
+
+        failed = true;
+        const message = JSON.stringify({ v: PROTOCOL_VERSION, type: 'failed', reason });
+
+        for (const origin of SITE_ORIGINS) {
+          parent.postMessage(message, origin);
+        }
+      }
+
+      window.necocasinoShell = { fail };
+
+      // The game draws its first real frame right after init, so the splash can go two frames later.
+      // Other messages may come before it, while the engine is still loading.
+      window.addEventListener('message', (event) => {
+        if (playing || event.source !== parent || !SITE_ORIGINS.includes(event.origin)) {
+          return;
+        }
+
+        if (JSON.parse(event.data).type === 'init') {
+          playing = true;
+          requestAnimationFrame(() => requestAnimationFrame(() => splash.remove()));
+        }
+      });
+
+      // startGame() never settles when the engine's .wasm is missing or broken: the error only
+      // surfaces here.
+      window.addEventListener('unhandledrejection', () => {
+        if (!playing) {
+          fail('load');
+        }
+      });
+
+      // Phones drop the graphics of a page left in the background, and Godot can't get them back.
+      document.getElementById('canvas').addEventListener('webglcontextlost', () => fail('webgl'));
+
+      function start() {
+        if (!Engine.isWebGLAvailable(2)) {
+          fail('webgl');
+          return;
+        }
+
+        const pack = `${CONFIG.executable}.pck`;
+        const engine = new Engine({
+          ...CONFIG,
+          executable: ENGINE,
+          mainPack: pack,
+          fileSizes: {
+            [pack]: CONFIG.fileSizes[pack],
+            [`${ENGINE}.wasm`]: CONFIG.fileSizes[`${CONFIG.executable}.wasm`],
+          },
+          onExit: () => fail('load'),
+        });
+
+        engine
+          .startGame({
+            onProgress: (current, total) => {
+              progress.value = total > 0 ? current / total : 0;
+            },
+          })
+          .catch((error) => {
+            console.error(error);
+            fail('load');
+          });
+      }
+
+      const script = document.createElement('script');
+      script.src = `${ENGINE}.js`;
+      script.onload = start;
+      script.onerror = () => fail('load');
+      document.head.append(script);
+    </script>
+  </body>
+</html>

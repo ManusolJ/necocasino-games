@@ -1,0 +1,14 @@
+# Godot
+.godot/
+/android/
+export_credentials.cfg
+
+# Web exports. The .gdignore keeps Godot from importing them back.
+build/*
+!build/.gdignore
+
+# OS and editors
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/

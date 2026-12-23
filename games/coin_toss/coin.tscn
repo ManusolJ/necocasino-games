@@ -1,0 +1,17 @@
+[gd_scene format=3 uid="uid://blqmmcbqdey0v"]
+
+[ext_resource type="Script" uid="uid://csrianpswafg0" path="res://games/coin_toss/coin.gd" id="1_script"]
+[ext_resource type="Texture2D" uid="uid://7p71kgkiybbi" path="res://assets/chip.png" id="2_heads"]
+[ext_resource type="Texture2D" uid="uid://46mrctnhkqys" path="res://games/coin_toss/coin_tails.svg" id="3_tails"]
+
+[node name="Coin" type="Control" unique_id=760900208]
+texture_filter = 4
+custom_minimum_size = Vector2(120, 120)
+layout_mode = 3
+anchors_preset = 0
+offset_right = 176.0
+offset_bottom = 176.0
+mouse_filter = 2
+script = ExtResource("1_script")
+heads_texture = ExtResource("2_heads")
+tails_texture = ExtResource("3_tails")

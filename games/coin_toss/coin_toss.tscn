@@ -1,0 +1,168 @@
+[gd_scene format=3 uid="uid://lr3ven8fhh2r"]
+
+[ext_resource type="Script" uid="uid://cidblx0vnfayl" path="res://games/coin_toss/coin_toss.gd" id="1_script"]
+[ext_resource type="PackedScene" uid="uid://blqmmcbqdey0v" path="res://games/coin_toss/coin.tscn" id="3_coin"]
+[ext_resource type="PackedScene" uid="uid://2ksh2i07q3gm" path="res://shared/entry_picker.tscn" id="4_entry"]
+[ext_resource type="Texture2D" uid="uid://7p71kgkiybbi" path="res://assets/chip.png" id="5_heads"]
+[ext_resource type="Texture2D" uid="uid://46mrctnhkqys" path="res://games/coin_toss/coin_tails.svg" id="6_tails"]
+[ext_resource type="AudioStream" uid="uid://ja03djc720sv" path="res://games/coin_toss/toss.wav" id="7_toss"]
+[ext_resource type="AudioStream" uid="uid://bbo8j3c43dsej" path="res://games/coin_toss/land.wav" id="8_land"]
+[ext_resource type="AudioStream" uid="uid://beaq7kbj0xr4d" path="res://games/coin_toss/win.wav" id="9_win"]
+
+[sub_resource type="ButtonGroup" id="ButtonGroup_side"]
+
+[node name="CoinToss" type="Control" unique_id=1989699808]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_script")
+
+[node name="Table" type="Panel" parent="." unique_id=1645952951]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_type_variation = &"Table"
+
+[node name="Column" type="VBoxContainer" parent="." unique_id=21306323]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/separation = 0
+
+[node name="Stage" type="AspectRatioContainer" parent="Column" unique_id=281727511]
+custom_minimum_size = Vector2(0, 200)
+layout_mode = 2
+size_flags_vertical = 3
+
+[node name="Board" type="Control" parent="Column/Stage" unique_id=165001241]
+layout_mode = 2
+
+[node name="OuterRing" type="Panel" parent="Column/Stage/Board" unique_id=58195153]
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0.04
+anchor_top = 0.04
+anchor_right = 0.96
+anchor_bottom = 0.96
+grow_horizontal = 2
+grow_vertical = 2
+theme_type_variation = &"Ring"
+
+[node name="InnerRing" type="Panel" parent="Column/Stage/Board" unique_id=158255080]
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0.13
+anchor_top = 0.13
+anchor_right = 0.87
+anchor_bottom = 0.87
+grow_horizontal = 2
+grow_vertical = 2
+theme_type_variation = &"Ring"
+
+[node name="Coin" parent="Column/Stage/Board" unique_id=2107034032 instance=ExtResource("3_coin")]
+unique_name_in_owner = true
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0.2
+anchor_top = 0.2
+anchor_right = 0.8
+anchor_bottom = 0.8
+offset_right = 0.0
+offset_bottom = 0.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="Message" type="VBoxContainer" parent="Column" unique_id=1808118593]
+custom_minimum_size = Vector2(0, 72)
+layout_mode = 2
+theme_override_constants/separation = 0
+
+[node name="Title" type="Label" parent="Column/Message" unique_id=292722985]
+unique_name_in_owner = true
+layout_mode = 2
+theme_type_variation = &"TitleLabel"
+text = "Elige un lado"
+horizontal_alignment = 1
+
+[node name="Detail" type="Label" parent="Column/Message" unique_id=798289798]
+unique_name_in_owner = true
+layout_mode = 2
+text = "Si aciertas, ×1,95"
+horizontal_alignment = 1
+
+[node name="Panel" type="PanelContainer" parent="Column" unique_id=195494543]
+layout_mode = 2
+theme_type_variation = &"ControlsPanel"
+
+[node name="Controls" type="BoxContainer" parent="Column/Panel" unique_id=2083652712]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_constants/separation = 12
+vertical = true
+
+[node name="Sides" type="HBoxContainer" parent="Column/Panel/Controls" unique_id=1692624566]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 8
+theme_override_constants/separation = 12
+
+[node name="Heads" type="Button" parent="Column/Panel/Controls/Sides" unique_id=1308369935]
+unique_name_in_owner = true
+texture_filter = 4
+custom_minimum_size = Vector2(0, 48)
+layout_mode = 2
+size_flags_horizontal = 3
+theme_type_variation = &"ChoiceButton"
+toggle_mode = true
+button_pressed = true
+button_group = SubResource("ButtonGroup_side")
+text = "Cara"
+icon = ExtResource("5_heads")
+
+[node name="Tails" type="Button" parent="Column/Panel/Controls/Sides" unique_id=1437078773]
+unique_name_in_owner = true
+texture_filter = 4
+custom_minimum_size = Vector2(0, 48)
+layout_mode = 2
+size_flags_horizontal = 3
+theme_type_variation = &"ChoiceButton"
+toggle_mode = true
+button_group = SubResource("ButtonGroup_side")
+text = "Cruz"
+icon = ExtResource("6_tails")
+
+[node name="EntryPicker" parent="Column/Panel/Controls" unique_id=1362014557 instance=ExtResource("4_entry")]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 8
+
+[node name="Throw" type="Button" parent="Column/Panel/Controls" unique_id=2129365268]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(0, 48)
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 8
+theme_type_variation = &"PrimaryButton"
+text = "Lanzar"
+
+[node name="TossSound" type="AudioStreamPlayer" parent="." unique_id=888316249]
+unique_name_in_owner = true
+stream = ExtResource("7_toss")
+
+[node name="LandSound" type="AudioStreamPlayer" parent="." unique_id=1354753659]
+unique_name_in_owner = true
+stream = ExtResource("8_land")
+
+[node name="WinSound" type="AudioStreamPlayer" parent="." unique_id=1087676301]
+unique_name_in_owner = true
+stream = ExtResource("9_win")

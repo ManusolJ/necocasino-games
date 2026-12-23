@@ -1,0 +1,62 @@
+[gd_scene format=3 uid="uid://2ksh2i07q3gm"]
+
+[ext_resource type="Script" uid="uid://crwshsmgcn8pn" path="res://shared/entry_picker.gd" id="1_script"]
+[ext_resource type="Texture2D" uid="uid://7p71kgkiybbi" path="res://assets/chip.png" id="2_chip"]
+
+[node name="EntryPicker" type="VBoxContainer" unique_id=1577557010]
+theme_override_constants/separation = 4
+script = ExtResource("1_script")
+
+[node name="Title" type="Label" parent="." unique_id=799172690]
+layout_mode = 2
+theme_type_variation = &"MutedLabel"
+text = "Entrada"
+
+[node name="Row" type="HBoxContainer" parent="." unique_id=1370881795]
+layout_mode = 2
+theme_override_constants/separation = 8
+
+[node name="MinButton" type="Button" parent="Row" unique_id=1081109969]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(52, 40)
+layout_mode = 2
+text = "Mín"
+
+[node name="LessButton" type="Button" parent="Row" unique_id=631185607]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(40, 40)
+layout_mode = 2
+text = "−"
+
+[node name="Value" type="HBoxContainer" parent="Row" unique_id=1084983065]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_constants/separation = 8
+alignment = 1
+
+[node name="Chip" type="TextureRect" parent="Row/Value" unique_id=1175107931]
+texture_filter = 4
+custom_minimum_size = Vector2(20, 20)
+layout_mode = 2
+size_flags_vertical = 4
+texture = ExtResource("2_chip")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="Amount" type="Label" parent="Row/Value" unique_id=689133194]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_font_sizes/font_size = 18
+text = "0"
+
+[node name="MoreButton" type="Button" parent="Row" unique_id=724625371]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(40, 40)
+layout_mode = 2
+text = "+"
+
+[node name="MaxButton" type="Button" parent="Row" unique_id=355302007]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(52, 40)
+layout_mode = 2
+text = "Máx"
