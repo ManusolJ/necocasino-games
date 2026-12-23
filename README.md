@@ -43,7 +43,7 @@ games/
 shell/       the custom HTML page that loads the engine and shows progress
 assets/      shared art, such as the casino's coin
 tests/       the test runner and unit/, one test file per script or scene
-tools/       run_tests.sh
+tools/       run_tests.sh, and publish.sh for releases
 docs/        protocol.md, game-guide.md, release.md
 ```
 

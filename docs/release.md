@@ -44,12 +44,12 @@ together with Godot.
 
 ## Where builds live
 
-An R2 bucket served at `casino-games.necobotultimus.org`:
+The R2 bucket `necocasino-games`, served at `casino-games.necobotultimus.org`:
 
 | Path                  | Contents                                                                                    | Cached for          |
 | --------------------- | ------------------------------------------------------------------------------------------- | ------------------- |
 | `engine/{godot}/`     | The engine's `.js`, `.wasm` and audio worklets, shared by every build of that Godot version | Forever (immutable) |
-| `player/{version}/`   | The HTML shell, `index.pck`, the splash                                                     | Forever (immutable) |
+| `player/{version}/`   | The HTML shell and `index.pck`                                                              | Forever (immutable) |
 | `{kind}/`             | `art.svg`, the card art                                                                     | A day               |
 | `player/current.json` | `{ "version": "1.4.0", "protocol": 1 }`                                                     | 60 s                |
 
@@ -60,13 +60,20 @@ An R2 bucket served at `casino-games.necobotultimus.org`:
 
 ## Releasing
 
-From GitHub Actions on a `v*` tag (the workflow comes with the first game):
+Push a `v*` tag from an up-to-date `main`. `.github/workflows/release.yml` tests, exports and runs
+`tools/publish.sh`, which:
 
-1. Install Godot 4.8 headless and its export templates.
-2. `sh tools/run_tests.sh`, then `godot --headless --export-release "Web" build/index.html`.
-3. Upload the engine to `engine/{godot}/` if that folder is new.
-4. Upload the build to `player/{tag}/`, and each game's art to `{kind}/`.
-5. Upload `player/current.json` **last**, so a half-finished upload is never live.
+1. Uploads the engine to `engine/{godot}/`, unless it is already there.
+2. Uploads the build to `player/{tag}/`, and each game's art to `{kind}/`.
+3. Uploads `player/current.json` **last**, so a half-finished upload is never live.
+
+A tag that was published can't be used again, because browsers keep its files forever.
+
+The repo needs the secrets `R2_ACCESS_KEY_ID` and `R2_SECRET_ACCESS_KEY` (an R2 token that can only read
+and write this bucket) and the variable `CLOUDFLARE_ACCOUNT_ID`.
+
+To move to a new Godot, change it in `project.godot`, `shell/index.html` and `release.yml`, with its two
+checksums from the release's `SHA512-SUMS.txt`.
 
 Rollback is uploading a `current.json` that names an older version. A release that changes the
 protocol bumps `protocol` and goes out only after the site speaks the new version.

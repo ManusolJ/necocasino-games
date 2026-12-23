@@ -1,0 +1,75 @@
+name: Release
+
+on:
+  push:
+    tags: ["v*"]
+
+concurrency:
+  group: release
+  cancel-in-progress: false
+
+permissions:
+  contents: read
+
+jobs:
+  release:
+    name: Test, export and publish
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    env:
+      GODOT_VERSION: "4.8"
+      GODOT_SHA512: "3b56f9fe8f0ea24c9af9ed820d6f7897664aef4aa0fba5fa8cfc2ed6022782bba1a7a1ca69b940e680b0e942b3e154c651db1609c9eb9c96f31f2fad8352193b"
+      TEMPLATES_SHA512: "1a9f118018565249d83751c9278940b08c1c00bf5c02951a55741a122cefed497fe7178832ec3818b3887f7adab03b0e4f07b0526080325292d2a08679f7e307"
+      RELEASES: https://github.com/godotengine/godot-builds/releases/download
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v7
+
+      - name: Check that everything names the same Godot
+        run: |
+          grep -q "GODOT_VERSION = '${GODOT_VERSION}'" shell/index.html
+          grep -q "config/features=PackedStringArray(\"${GODOT_VERSION}\"" project.godot
+
+      - name: Restore Godot
+        id: godot
+        uses: actions/cache@v6
+        with:
+          path: ~/godot
+          key: godot-${{ env.GODOT_VERSION }}-${{ env.GODOT_SHA512 }}
+
+      - name: Download Godot and its web template
+        if: steps.godot.outputs.cache-hit != 'true'
+        run: |
+          mkdir -p ~/godot && cd ~/godot
+          curl -fsSL --output godot.zip "${RELEASES}/${GODOT_VERSION}-stable/Godot_v${GODOT_VERSION}-stable_linux.x86_64.zip"
+          curl -fsSL --output templates.tpz "${RELEASES}/${GODOT_VERSION}-stable/Godot_v${GODOT_VERSION}-stable_export_templates.tpz"
+          echo "${GODOT_SHA512}  godot.zip" | sha512sum --check --strict
+          echo "${TEMPLATES_SHA512}  templates.tpz" | sha512sum --check --strict
+          unzip -q godot.zip && mv Godot_v* godot
+          unzip -qj templates.tpz templates/version.txt templates/web_nothreads_release.zip -d templates
+          rm godot.zip templates.tpz
+
+      - name: Install the web template
+        run: |
+          target=~/.local/share/godot/export_templates/${GODOT_VERSION}.stable
+          mkdir -p "$target" && cp ~/godot/templates/* "$target/"
+
+      - name: Test
+        run: GODOT=~/godot/godot sh tools/run_tests.sh
+
+      - name: Export
+        run: |
+          ~/godot/godot --headless --path . --export-release Web build/index.html
+          test -s build/index.wasm && test -s build/index.pck
+
+      - name: Publish
+        env:
+          BUCKET: s3://necocasino-games
+          VERSION: ${{ github.ref_name }}
+          AWS_DEFAULT_REGION: auto
+          AWS_ACCESS_KEY_ID: ${{ secrets.R2_ACCESS_KEY_ID }}
+          AWS_SECRET_ACCESS_KEY: ${{ secrets.R2_SECRET_ACCESS_KEY }}
+          AWS_ENDPOINT_URL: https://${{ vars.CLOUDFLARE_ACCOUNT_ID }}.r2.cloudflarestorage.com
+          AWS_REQUEST_CHECKSUM_CALCULATION: when_required
+          AWS_RESPONSE_CHECKSUM_VALIDATION: when_required
+        run: bash tools/publish.sh
