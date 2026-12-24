@@ -330,8 +330,8 @@ press **Reimport**. Only the casino's site uses it.
 ## 8. Make it real
 
 Until now the server was fake. The real rules live in the
-[API's repo](https://github.com/ManusolJ/api-necocasino), and take three new files there: the
-rules, their test and the game's row. The site's code needs no change.
+[API's repo](https://github.com/ManusolJ/api-necocasino), and take two new files there: the
+rules and their test. The site's code needs no change.
 
 **The rules.** Copy
 [`CoinTossRules.java`](https://github.com/ManusolJ/api-necocasino/blob/main/src/main/java/com/necocasino/games/CoinTossRules.java)
@@ -375,23 +375,11 @@ checks that run before a release. The second needs Docker running.
 ./mvnw verify
 ```
 
-**The game's row**, in a new migration, `V{next number}__odd_even.sql`, in
-`src/main/resources/db/migration/`. It is what the site shows:
+**Its place in the casino.** The name, the texts, the risk and the entry limits aren't code. Once the API
+with your rules is running, an admin opens **Administrar juegos** in the site's user menu, where the game
+waits under **Por añadir**. It starts hidden from players, so you can open it and try it first.
 
-```sql
-INSERT INTO CASINO_GAMES (
-    KIND, NAME, SHORT_DESCRIPTION, DESCRIPTION, TYPE, RISK,
-    MIN_PLAYERS, MAX_PLAYERS, MIN_ENTRY_CHIPS, MAX_ENTRY_CHIPS, FEATURED, ADDED_AT
-) VALUES (
-    'odd_even',
-    'Par o impar',
-    'Una frase para la tarjeta.',
-    'La explicación completa, para la página del juego.',
-    'chance', 'medium', 1, 1, 100, 50000, FALSE, now()
-);
-```
-
-After the type comes the risk: `low`, `medium`, `high` or `variable`.
+Don't write a migration for this: if the game was already added by hand, it stops the API from starting.
 
 **Try the two together** before publishing: [Running a game with the site](#running-a-game-with-the-site).
 
@@ -399,9 +387,11 @@ After the type comes the risk: `low`, `medium`, `high` or `variable`.
 
 1. **This repo first.** Merge into `main`, and wait until its run in the **Actions** tab is green: that
    run is what publishes the games. Nobody sees yours yet.
-2. **Then the API**, a minute later. Its new row is what puts the game in the casino.
+2. **Then the API**, a minute later, with the rules.
+3. **Then add the game** in **Administrar juegos**, still hidden. Open it, play a few rounds, and turn
+   **Oculto** off. That is when players see it.
 
-The other way round, players would open a game that isn't there.
+Don't turn **Oculto** off before the first step has finished, or players would open a game that isn't there.
 
 **Before you merge**
 
@@ -426,9 +416,9 @@ You need Python 3, and Godot's web export template. Install the template once:
    (`python3` on macOS and Linux).
 3. Start the API and the casino's site, if they aren't running yet:
    [the site's README](https://github.com/ManusolJ/necocasino#running-it-locally) explains how.
-4. Open the game: `http://localhost:4200/games/dice`, for example, or `/games/odd_even` for yours. For
-   your own game, use the copy of the API with your rules and your row in it, or the site says the game
-   doesn't exist.
+4. Open the game: `http://localhost:4200/games/dice`, for example. For your own game, use the copy of the
+   API with your rules in it, put your Discord id in its `CASINO_ADMIN_IDS`, and add the game in
+   **Administrar juegos**. The local database is new on every start, so you have to add it again each time.
 
 The game's card has no picture here. Only the published version has it.
 
