@@ -417,15 +417,18 @@ The other way round, players would open a game that isn't there.
 
 ## Running a game with the site
 
-You need the web export template once: **Editor → Manage Export Templates…**, tick
-**Web Single-Threaded** and press **Install Selected Templates**.
+You need Python 3, and Godot's web export template. Install the template once:
+**Editor → Manage Export Templates…**, tick **Web Single-Threaded** and press **Install Selected Templates**.
 
 1. Export: **Project → Export… → Web → Export Project**, to `build/index.html`, with **Export With Debug**
    off.
 2. Serve that folder, from the project's folder: `python -m http.server 8060 --directory build`
-3. Run the API on port 8082 and the casino's site with `npm start`, and open
-   `http://localhost:4200/games/odd_even`. The API needs a database with the bot's tables and a Discord
-   application, and that setup isn't written down yet: ask the owner.
+   (`python3` on macOS and Linux).
+3. Start the API and the casino's site, if they aren't running yet:
+   [the site's README](https://github.com/ManusolJ/necocasino#running-it-locally) explains how.
+4. Open the game: `http://localhost:4200/games/dice`, for example, or `/games/odd_even` for yours. For
+   your own game, use the copy of the API with your rules and your row in it, or the site says the game
+   doesn't exist.
 
 The game's card has no picture here. Only the published version has it.
 
