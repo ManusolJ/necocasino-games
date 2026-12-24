@@ -3,6 +3,7 @@ extends TableGameCase
 
 const RULES: String = "res://games/last_standing/last_standing_dev_rules.gd"
 
+
 func _get_scene() -> String:
 	return "res://games/last_standing/last_standing.tscn"
 
@@ -144,6 +145,30 @@ func test_a_fall_loses_the_entry_and_the_others_stay() -> void:
 	var players: int = Host.current_round["view"]["players"].size()
 	assert_eq(_get_visible_people(), players, "everyone is back for the next round")
 	assert_eq(_platform().get_tiles().size(), 16)
+
+
+## Few people play at once, so the same ones sit down together again.
+func test_the_same_players_start_again_on_a_whole_platform() -> void:
+	_restore(_make_view([1, 3], [0, 0], [1, 3, 5]))
+	var over: Dictionary = _make_view([1, 3], [0, 2], [1, 5], [0])
+	over["turn"] = 2
+	_answer_with_the_end(over, 975)
+	await _wait(IDLE)
+	_answer(_make_lobby(2, 20))
+	assert_eq(_get_visible_people(), 2)
+	assert_eq(_platform().get_tiles().size(), 16)
+
+
+## The game had stopped asking, and the server gave up the seat before she pressed anything.
+func test_a_seat_given_up_meanwhile_is_not_a_result() -> void:
+	_restore(_make_lobby(1, null))
+	var left: Dictionary = _make_lobby(0, null)
+	left["phase"] = "left"
+	left["you"] = null
+	_settle(left, 500)
+	assert_eq(_text("Title"), "Te has ido")
+	assert_eq(_text("Detail"), "Recuperas 500 fichas")
+	assert_eq(int(_game.get("_state")), IDLE)
 
 
 ## The answer is here long before the tiles stop blowing up: nobody may know yet.
@@ -400,13 +425,16 @@ func _make_view(
 ) -> Dictionary:
 	var players: Array[Dictionary] = []
 	for index: int in places.size():
-		players.append(
-			{
-				"name": "N%d" % index,
-				"tile": places[index],
-				"fellOn": falls[index],
-				"hasPicked": false,
-			}
+		(
+			players
+			. append(
+				{
+					"name": "N%d" % index,
+					"tile": places[index],
+					"fellOn": falls[index],
+					"hasPicked": false,
+				}
+			)
 		)
 
 	return {
@@ -432,9 +460,13 @@ func _tap(tile: int) -> void:
 
 
 func _get_visible_people() -> int:
-	return _game.get_node("%People").get_children().filter(
-		func(someone: Contestant) -> bool: return someone.visible
-	).size()
+	return (
+		_game
+		. get_node("%People")
+		. get_children()
+		. filter(func(someone: Contestant) -> bool: return someone.visible)
+		. size()
+	)
 
 
 func _arena() -> Arena:

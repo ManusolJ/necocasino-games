@@ -199,7 +199,7 @@ Blackjack, whose `rules` are `{ "blackjackMultiplier": 2.5, "dealerStandsOn": 17
 `last_standing` and `laser_duel` are played **only between players**: the house takes no seats, and never pays more
 than they put in. Everyone at a table has paid the same entry, and each turn they all pick in secret. Each player has
 a round of their own, and the ones at a table share its game. In this repo, `TableGame` (`shared/table_game.gd`) looks
-after all of this, and the API should have it once too.
+after all of this, and in the API, `TurnTableRules` does.
 
 The `rules` of these games have at least `{ "minPlayers", "maxPlayers", "entries": [100, 1000, 10000],
 "pickSeconds", "waitSeconds": 1.5 }`, and their `view`:

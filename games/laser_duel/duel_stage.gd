@@ -51,7 +51,7 @@ var _shake: Tween
 func _ready() -> void:
 	resized.connect(_fit)
 	_explosion.animation_finished.connect(_explosion.hide)
-	_player.dress(true, Color.WHITE, "")
+	_dress_player()
 	_rival.hide()
 
 
@@ -65,6 +65,7 @@ func set_up(max_charges: int) -> void:
 func show_alone() -> void:
 	_has_rival = false
 	_is_over = false
+	_dress_player()
 	_ready_up(_player)
 	_player.set_charges(0)
 	_rival.hide()
@@ -81,6 +82,7 @@ func show_view(view: Dictionary) -> void:
 	_is_over = false
 	_read(view)
 	_show_charges(view)
+	_dress_player()
 	_ready_up(_player)
 	_rival.hide()
 	if not _has_rival:
@@ -194,6 +196,11 @@ func _explode(place: Vector2, blast_size: float) -> void:
 	_explosion.show()
 	_explosion.play()
 	_boom.play()
+
+
+## Whoever falls loses her sign on the way.
+func _dress_player() -> void:
+	_player.dress(true, Color.WHITE, "")
 
 
 func _bring_in(view: Dictionary) -> void:

@@ -40,6 +40,8 @@ var _crew: Array[Contestant] = []
 var _places: Array[int] = []
 ## What the others are called, in the same order. Empty while there is no round.
 var _names: Array[String] = []
+## The last game is still on the platform, with holes in it and people missing.
+var _is_over: bool = false
 var _you: int = 0
 var _shake: Tween
 
@@ -69,6 +71,7 @@ func show_alone() -> void:
 	_platform.set_tiles(tiles)
 	_places = [tiles.pick_random()]
 	_names = []
+	_is_over = false
 	_you = 0
 	_dress_everyone()
 	_place_everyone()
@@ -76,6 +79,7 @@ func show_alone() -> void:
 
 ## The platform as `view` says, at once.
 func show_view(view: Dictionary) -> void:
+	_is_over = false
 	_read_places(view, 0)
 	var tiles: Array[int] = []
 	tiles.assign(view["tiles"])
@@ -89,9 +93,9 @@ func show_view(view: Dictionary) -> void:
 func welcome(view: Dictionary) -> void:
 	var before: Array[String] = _names.duplicate()
 	var names: Array[String] = _read_names(view)
-	if names == before:
+	if names == before and not _is_over:
 		return
-	if names.slice(0, before.size()) != before:
+	if _is_over or names.slice(0, before.size()) != before:
 		show_view(view)
 		return
 
@@ -149,6 +153,7 @@ func get_player_tile() -> int:
 
 ## The end: the winners celebrate, and if the player is the only one, she is crowned.
 func celebrate(winners: Array[int]) -> void:
+	_is_over = true
 	_platform.picked = -1
 	for index: int in _crew.size():
 		if _places[index] < 0:

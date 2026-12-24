@@ -118,6 +118,14 @@ func test_being_hit_loses_the_entry() -> void:
 	assert_true(_player().visible, "she is back for the next one")
 
 
+func test_the_player_has_her_sign_back_after_a_defeat() -> void:
+	_restore(_make_view([1, 1], [null, null], 0))
+	_answer_with_the_end(_make_view([1, 0], ["charge", "shoot"], 1, [1]), 0)
+	await _wait(IDLE)
+	_answer(_make_lobby())
+	assert_true((_player().get_node("%Tag") as Control).visible)
+
+
 func test_the_big_shot_goes_through_the_shield() -> void:
 	_restore(_make_view([3, 1], ["charge", "charge"]))
 	_answer_with_the_end(_make_view([0, 1], ["blast", "cover"], 2, [0]), 975)
