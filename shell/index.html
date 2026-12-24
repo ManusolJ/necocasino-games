@@ -8,13 +8,13 @@
       :root {
         --felt: #5c1a24;
         --track: #f3ebe640;
-        --accent: #c4a265;
+        --text: #f3ebe6;
       }
 
       :root[data-theme='light'] {
         --felt: #efdedb;
         --track: #241a1b40;
-        --accent: #735b2c;
+        --text: #241a1b;
       }
 
       html,
@@ -30,45 +30,186 @@
         outline: none;
       }
 
+      /* The loading screen: Neco-Arc walks along a row of coins and picks them up as the game loads.
+         Only `transform` and `opacity` move, because the browser keeps those going by itself while
+         Godot starts and the page's scripts are frozen. */
       #splash {
         position: fixed;
         inset: 0;
         display: grid;
-        place-items: center;
+        place-content: center;
+        justify-items: center;
+        gap: 24px;
+        color: var(--text);
         background: var(--felt);
+        font: 14px/20px system-ui, sans-serif;
+        transition: opacity 200ms ease-out;
       }
 
-      #splash progress {
-        width: 50%;
-        max-width: 240px;
-        height: 8px;
-        border: 0;
-        border-radius: 4px;
+      #splash.done {
+        opacity: 0;
+        pointer-events: none;
+      }
+
+      /* A game that is already in the browser's cache starts before this shows. */
+      #splash > * {
+        animation: appear 200ms ease-out 800ms backwards;
+      }
+
+      #road {
+        --walked: 0;
+        position: relative;
+        width: min(320px, 100vw - 96px);
+        height: 98px;
+      }
+
+      :where(#road div) {
+        position: absolute;
+        inset: 0;
+      }
+
+      #road .moves {
+        transition: transform 400ms linear;
+      }
+
+      #road.starting .moves {
+        transition: transform 12s cubic-bezier(0.1, 0.7, 0.3, 1);
+      }
+
+      #road.done .moves {
+        transition-duration: 200ms;
+      }
+
+      /* The floor she walks on. */
+      #floor {
+        background: linear-gradient(var(--track), var(--track)) 0 100% / 100% 4px no-repeat;
+      }
+
+      /* The coins ahead of her: a window that starts at her hands and slides right, over coins
+         that stay where they are. */
+      #ahead {
+        left: 16px;
+        width: 100%;
         overflow: hidden;
-        appearance: none;
-        background: var(--track);
+        transform: translateX(calc(var(--walked) * 100%));
       }
 
-      #splash progress::-webkit-progress-bar {
-        background: var(--track);
+      #coins {
+        background-image: url('data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABQAAAAMCAYAAABiDJ37AAAAlElEQVR42mNkwAOKo3X+YxPvXXqFEZceFnyGBbpb4pL+j8tQJnyG6Xs2Muh7NmLIB7pb4nQ9Ez7DGBgYGC5ur8fqRFyGMuELQ5hh63ceZ1i/8zgDMYCJGMMC3S0ZAt0tiTKUiYHKgIWQAmSX4Yl14g3EZdCte0+xqmUkNQ3CDLp6+xHWBM5IbMJGdhEuw/AaSG7WAwC3nEewcE6XJwAAAABJRU5ErkJggg==');
+        background-position: 0 calc(100% - 12px);
+        background-repeat: space no-repeat;
+        background-size: 40px 24px;
+        left: -16px;
+        width: 100%;
+        image-rendering: pixelated;
+        transform: translateX(calc(var(--walked) * -100%));
       }
 
-      #splash progress::-webkit-progress-value {
-        background: var(--accent);
+      #walker {
+        transform: translateX(calc(var(--walked) * 100%));
       }
 
-      #splash progress::-moz-progress-bar {
-        background: var(--accent);
+      #neco {
+        top: auto;
+        bottom: 4px;
+        left: -29px;
+        width: 58px;
+        height: 90px;
+        overflow: hidden;
+      }
+
+      /* The eight frames of the `walk` animation (shared/neco/neco_frames.tres), in one row. */
+      #neco img {
+        display: block;
+        width: 800%;
+        height: 100%;
+        image-rendering: pixelated;
+        animation: walk 800ms linear infinite;
+      }
+
+      #splash p {
+        margin: 0;
+        text-align: center;
+      }
+
+      @keyframes appear {
+        from {
+          opacity: 0;
+        }
+      }
+
+      /* One frame at a time, held. Not steps(): Safari runs that in the page's scripts, which freeze. */
+      @keyframes walk {
+        0%,
+        12.49% {
+          transform: translateX(0);
+        }
+
+        12.5%,
+        24.99% {
+          transform: translateX(-12.5%);
+        }
+
+        25%,
+        37.49% {
+          transform: translateX(-25%);
+        }
+
+        37.5%,
+        49.99% {
+          transform: translateX(-37.5%);
+        }
+
+        50%,
+        62.49% {
+          transform: translateX(-50%);
+        }
+
+        62.5%,
+        74.99% {
+          transform: translateX(-62.5%);
+        }
+
+        75%,
+        87.49% {
+          transform: translateX(-75%);
+        }
+
+        87.5%,
+        100% {
+          transform: translateX(-87.5%);
+        }
+      }
+
+      @media (prefers-reduced-motion: reduce) {
+        #neco img {
+          animation: none;
+        }
+
+        #splash,
+        #road .moves,
+        #road.starting .moves {
+          transition: none;
+        }
       }
     </style>
     $GODOT_HEAD_INCLUDE
   </head>
   <body>
     <canvas id="canvas"></canvas>
-    <div id="splash"><progress aria-label="Cargando el juego" max="1" value="0"></progress></div>
+    <div id="splash">
+      <div id="road" role="progressbar" aria-label="Cargando el juego" aria-valuenow="0">
+        <div id="floor"></div>
+        <div id="ahead" class="moves"><div id="coins" class="moves"></div></div>
+        <div id="walker" class="moves">
+          <div id="neco"><img alt="" src="data:image/png;base64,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" /></div>
+        </div>
+      </div>
+      <p>Barajando las cartas...</p>
+    </div>
 
     <script>
-      // The page around the engine. It shows a progress bar while the engine loads, keeps it up
+      // The page around the engine. It shows a loading screen while the engine loads, keeps it up
       // until the site's init has reached the game, and tells the site if the game can't start.
 
       // On the games host, every release shares one copy of the engine per Godot version
@@ -84,7 +225,8 @@
       const PROTOCOL_VERSION = 1;
 
       const splash = document.getElementById('splash');
-      const progress = splash.querySelector('progress');
+      const road = document.getElementById('road');
+      const line = splash.querySelector('p');
       const params = new URLSearchParams(location.hash.slice(1));
 
       document.documentElement.dataset.theme = params.get('theme') === 'light' ? 'light' : 'dark';
@@ -92,6 +234,59 @@
       // The site's init has reached the game, so the engine, the pack and the game all work.
       let playing = false;
       let failed = false;
+
+      // How much of the road the download takes. The rest is for starting the engine, which reports no
+      // progress: she slows down as she nears the end, and gets there when the game does.
+      const DOWNLOADED = 0.8;
+      const ALMOST_THERE = 0.97;
+
+      const LINE_MS = 3000;
+      const LINES = [
+        'Barajando las cartas...',
+        'La primera vez tarda un poco más.',
+        'Sacando brillo a las fichas...',
+        'Convenciendo a la moneda...',
+        'Escondiendo los ases...',
+        'Contando las fichas otra vez...',
+      ];
+
+      let lineShown = 0;
+
+      const lineTimer = setInterval(() => {
+        lineShown = (lineShown + 1) % LINES.length;
+        line.textContent = LINES[lineShown];
+      }, LINE_MS);
+
+      function walkTo(walked) {
+        road.style.setProperty('--walked', walked);
+        road.setAttribute('aria-valuenow', Math.round(walked * 100));
+      }
+
+      function showDownload(current, total) {
+        const downloaded = total > 0 ? Math.min(current / total, 1) : 0;
+
+        if (playing || road.classList.contains('starting')) {
+          return;
+        }
+
+        if (downloaded < 1) {
+          walkTo(downloaded * DOWNLOADED);
+          return;
+        }
+
+        clearInterval(lineTimer);
+        line.textContent = 'Abriendo la mesa...';
+        road.classList.add('starting');
+        walkTo(ALMOST_THERE);
+      }
+
+      function leave() {
+        clearInterval(lineTimer);
+        road.classList.add('done');
+        splash.classList.add('done');
+        walkTo(1);
+        setTimeout(() => splash.remove(), 250);
+      }
 
       // Tells the site, once, that the game can't go on. The browser drops a message posted to an
       // origin that isn't the parent's, so trying each one reaches the site and nobody else.
@@ -119,7 +314,7 @@
 
         if (JSON.parse(event.data).type === 'init') {
           playing = true;
-          requestAnimationFrame(() => requestAnimationFrame(() => splash.remove()));
+          requestAnimationFrame(() => requestAnimationFrame(leave));
         }
       });
 
@@ -154,9 +349,7 @@
 
         engine
           .startGame({
-            onProgress: (current, total) => {
-              progress.value = total > 0 ? current / total : 0;
-            },
+            onProgress: showDownload,
           })
           .catch((error) => {
             console.error(error);
