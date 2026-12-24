@@ -38,7 +38,7 @@ Each of these nodes takes a file in **Stream**:
 | `HurryMusic` | Instead of `Music` once the horses speed up. Without it, `Music` goes on           |
 | `Bounce`     | A horse hits a wall                                                                |
 | `Crash`      | Two horses hit each other                                                          |
-| `Win`        | Someone reaches the goal                                                           |
+| `Win`        | Someone reaches the goal, whether the player had bet on them or not                |
 
 For music, turn **Loop** on in the **Import** dock. Keep it short, because every player downloads the music of
 every game, and use only music we have the rights to.
@@ -64,4 +64,10 @@ The server runs the races, so it needs the map too. After every change to walls,
 1. Press **Export**. A test fails if you forget.
 2. Copy the `.json` to `src/main/resources/horse-race/` in the [API's repo](https://github.com/ManusolJ/api-necocasino).
    Nothing checks that both are the same: if they aren't, the horses go through walls.
-3. Run the tests of both repos.
+3. For a new map, add it to `RULES` in `games/horse_race/horse_race_dev_rules.gd`, with its number of horses and what
+   it pays: `3.9` with 4, `4.87` with 5 and `5.85` with 6. Then the fake server offers it too, and you can play it
+   with **F6** on `games/horse_race/horse_race.tscn`.
+4. Run the tests of both repos.
+
+Publish this repo first and the API a few minutes later: the API offers every map it has, and the game can only open
+the ones in its own build.

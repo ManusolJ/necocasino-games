@@ -174,6 +174,7 @@ a round. `load`: something didn't download, or this build doesn't have the game.
 | `dice`      | `{ "target": 5..95, "direction": "over" or "under" }` | none: it settles on `open` | `{ "target", "direction", "roll": 1..100 }` |
 | `blackjack` | `{}`                                                  | `hit`, `stand`, `double`   | `{ "player", "dealer", "actions", "outcome" }` |
 | `last_standing` | `{}`                                              | `wait`, `leave`, `pick`    | `{ "phase", "players", "you", "yourPick", "tiles", "blown", "turn", "secondsLeft", "potChips", "winners" }` |
+| `horse_race` | `{ "map": "zigzag", "horse": 0..5 }`                 | `finish`                   | `{ "map", "horse", "horses", "race" }` |
 
 A new game defines its opening `input`, its actions and its `view` here before it is built.
 Dice wins when `roll > target` (over) or `roll <= target` (under).
@@ -235,6 +236,24 @@ What the server has to look after:
   who agree on their tiles win more than their share.
 
 With the same chance for everyone, a player gets back 97.5 % on average.
+
+The horse race, whose `rules` are `{ "maps": [{ "id": "zigzag", "horses": 6, "payoutMultiplier": 5.85 }] }`. For now
+it is played alone, against the house:
+
+- `map` is one of `rules.maps`, and `horse` one of its horses, counted from `0`. They always have the same colours
+  and numbers (`Racer`). If she wins, the round pays the map's `payoutMultiplier`, rounded down: 97.5 % of its number
+  of horses, with two decimals.
+- The server runs the whole race as the round opens. `horses` says which horse has each starting place of the map.
+  They are drawn after the bet: some places win more than others, and nobody can know who gets them.
+- `race` is `{ "winner", "distance", "paths" }`: the starting place of the winner, how far they all went, and a list
+  for each starting place of `[distance, x, y]`, one for every time that horse turned. She goes straight from one to
+  the next. Distances and places are in map units, and the map says how fast they go (`RacePace`).
+- The result is in the view while the round is open. It changes nothing: the bet is already made, and nothing the
+  player can do changes what it pays.
+- `finish` sends `{}` and settles the round. The game sends it when the race has been seen, so the chips come after
+  the finish. `paths` is empty from then on.
+- A round left open settles by itself after 2 minutes, and pays the same. The game shows an open round from its start.
+
 ## Errors
 
 On `error`, stop the animation and put the controls back as they were before the request. The site

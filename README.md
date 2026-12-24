@@ -56,13 +56,14 @@ seconds. Set `GODOT` to your Godot 4.8 executable, unless `godot --version` alre
 
 ## Docs
 
-| Read                                      | To                                                          |
-| ----------------------------------------- | ----------------------------------------------------------- |
-| [making-a-game.md](docs/making-a-game.md) | Build a game step by step, and fix what goes wrong          |
-| [how-it-works.md](docs/how-it-works.md)   | Understand what happens underneath, and which files to read |
-| [game-guide.md](docs/game-guide.md)       | Check the rules, sizes, colours, texts and card art         |
-| [protocol.md](docs/protocol.md)           | Look up the messages between a game and the site            |
-| [release.md](docs/release.md)             | Look up export settings, hosting and releases               |
+| Read                                              | To                                                          |
+| ------------------------------------------------- | ----------------------------------------------------------- |
+| [making-a-game.md](docs/making-a-game.md)         | Build a game step by step, and fix what goes wrong          |
+| [making-a-race-map.md](docs/making-a-race-map.md) | Draw a map for the horse race, with its music and sounds    |
+| [how-it-works.md](docs/how-it-works.md)           | Understand what happens underneath, and which files to read |
+| [game-guide.md](docs/game-guide.md)               | Check the rules, sizes, colours, texts and card art         |
+| [protocol.md](docs/protocol.md)                   | Look up the messages between a game and the site            |
+| [release.md](docs/release.md)                     | Look up export settings, hosting and releases               |
 
 ## Working together
 
