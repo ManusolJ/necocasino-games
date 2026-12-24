@@ -1,39 +1,10 @@
-extends TestCase
+extends TableGameCase
 ## The last one standing, played against DevHost as in the editor.
 
-const SCENE: String = "res://games/last_standing/last_standing.tscn"
 const RULES: String = "res://games/last_standing/last_standing_dev_rules.gd"
-## DevHost answers in 0.6 s.
-const UNTIL_ANSWERED: int = 40
-## The smallest thing a finger can hit, and the smallest screen.
-const TOUCH: float = 40.0
-const SMALLEST: Vector2 = Vector2(360, 500)
-## What the game's state can be, in its own order.
-const IDLE: int = 0
-const LOBBY: int = 2
-const TURN: int = 3
-const PICKED: int = 4
 
-var _game: Control
-var _dev_host: DevHost
-var _runner: Node
-
-
-func before_each() -> void:
-	_runner = tree.current_scene
-	_dev_host = Host.get_node("Backend")
-	_dev_host.set("_chips", DevHost.START_CHIPS)
-	_dev_host.set("_round", {})
-	_game = (load(SCENE) as PackedScene).instantiate()
-	tree.root.add_child(_game)
-	# DevHost works out which game is running from the current scene.
-	tree.current_scene = _game
-	await frames(UNTIL_ANSWERED)
-
-
-func after_each() -> void:
-	tree.current_scene = _runner
-	_game.free()
+func _get_scene() -> String:
+	return "res://games/last_standing/last_standing.tscn"
 
 
 ## The rivals are other players: nobody is there until they come.
@@ -131,6 +102,7 @@ func test_a_table_the_player_cannot_pay_is_closed() -> void:
 	_dev_host.message_received.emit({"type": "chips", "chips": 50})
 	assert_true(_button("PlayButton").disabled)
 
+
 func test_the_player_is_on_the_tile_the_server_says() -> void:
 	await _open()
 	var view: Dictionary = Host.current_round["view"]
@@ -146,14 +118,14 @@ func test_a_tap_moves_the_player_and_the_button_sends_it() -> void:
 	_tap(tile)
 	assert_eq(_arena().get_player_tile(), tile)
 	assert_eq(int(Host.current_round["view"]["turn"]), 0, "nothing is sent yet")
-	await _stay("win")
+	await _move("StayButton", "win")
 	var view: Dictionary = Host.current_round["view"]
 	assert_eq(int(view["players"][int(view["you"])]["tile"]), tile)
 
 
 func test_a_win_takes_the_whole_pot() -> void:
 	await _open()
-	await _stay("win")
+	await _move("StayButton", "win")
 	assert_eq(_text("Title"), "¡La última en pie!")
 	var pot: int = Host.current_round["view"]["potChips"]
 	assert_eq(pot, Host.current_round["view"]["players"].size() * 975 / 10)
@@ -164,7 +136,7 @@ func test_a_win_takes_the_whole_pot() -> void:
 
 func test_a_fall_loses_the_entry_and_the_others_stay() -> void:
 	await _open()
-	await _stay("loss")
+	await _move("StayButton", "loss")
 	assert_eq(_text("Title"), "¡Pum! Has caído")
 	assert_eq(_text("Detail"), "Pierdes 100 fichas")
 	assert_true(_get_visible_people() > 0)
@@ -206,7 +178,7 @@ func test_a_refused_pick_gives_the_turn_back() -> void:
 	await _open()
 	var tile: int = _arena().get_player_tile()
 	_tap(5 if tile != 5 else 6)
-	await _stay("unavailable")
+	await _move("StayButton", "unavailable")
 	assert_eq(_arena().get_player_tile(), tile, "as the server has it")
 	assert_false(_button("StayButton").disabled)
 	assert_true(_text("Title").begins_with("Elige casilla"))
@@ -253,7 +225,7 @@ func test_only_a_standing_tile_can_be_picked_and_only_in_her_turn() -> void:
 func test_reduced_motion_shows_the_result_at_once() -> void:
 	Host.reduced_motion = true
 	await _open()
-	await _stay("win")
+	await _move("StayButton", "win")
 	assert_eq(_text("Title"), "¡La última en pie!")
 	assert_eq(_get_visible_people(), 1)
 
@@ -451,66 +423,6 @@ func _make_view(
 	}
 
 
-## As if the page had been loaded again halfway through a round.
-func _restore(view: Dictionary) -> void:
-	var init: Dictionary = _dev_host.call("_init_message")
-	init["round"] = _make_round(view)
-	_dev_host.message_received.emit(init)
-
-
-## The answer to `wait`.
-func _answer(view: Dictionary) -> void:
-	_dev_host.message_received.emit(
-		{"type": "round", "requestId": "x", "round": _make_round(view), "chips": 1000}
-	)
-
-
-func _make_round(view: Dictionary) -> Dictionary:
-	return {
-		"id": 7,
-		"state": "open",
-		"seq": 1,
-		"stakedChips": 500,
-		"prizeChips": null,
-		"view": view.duplicate(true),
-	}
-
-
-## The server closed the round meanwhile, and says so with a refusal.
-func _settle(view: Dictionary, prize: int) -> void:
-	var over: Dictionary = Host.current_round.duplicate(true)
-	over.merge({"state": "settled", "prizeChips": prize, "view": view}, true)
-	_dev_host.message_received.emit(
-		{"type": "error", "requestId": "x", "code": "round_settled", "round": over}
-	)
-
-
-## Pays, and waits until everyone is there and the game starts.
-func _open() -> void:
-	_press("PlayButton")
-	await _wait(TURN)
-
-
-func _stay(result: String) -> void:
-	_dev_host.forced_result = result
-	_press("StayButton")
-	await _settle_turn()
-
-
-## Until it is her turn again, or the round is over.
-func _settle_turn() -> void:
-	while _game.get("_state") not in [IDLE, TURN]:
-		_game.set("_until_wait", 0.0)
-		await frames(1)
-
-
-## Doesn't wait between one question and the next.
-func _wait(state: int) -> void:
-	while _game.get("_state") != state:
-		_game.set("_until_wait", 0.0)
-		await frames(1)
-
-
 func _tap(tile: int) -> void:
 	var click: InputEventMouseButton = InputEventMouseButton.new()
 	click.button_index = MOUSE_BUTTON_LEFT
@@ -531,15 +443,3 @@ func _arena() -> Arena:
 
 func _platform() -> Platform:
 	return _game.get_node("%Platform")
-
-
-func _press(button_name: String) -> void:
-	_button(button_name).pressed.emit()
-
-
-func _button(button_name: String) -> Button:
-	return _game.get_node("%" + button_name)
-
-
-func _text(label_name: String) -> String:
-	return (_game.get_node("%" + label_name) as Label).text

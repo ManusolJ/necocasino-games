@@ -1,7 +1,7 @@
 class_name Contestant
 extends Node2D
-## One of the Neco-Arcs on the platform. The node is where her feet are, and `Body` is her picture,
-## which the arena sizes. Her animations are in `shared/neco/neco_frames.tres`.
+## A Neco-Arc who is one of the players. The node is where her feet are, and `Body` is her picture,
+## which the stage sizes with `zoom`. Her animations are in `shared/neco/neco_frames.tres`.
 
 const IDLE: StringName = &"idle"
 const WALK: StringName = &"walk"
@@ -30,8 +30,6 @@ const PASTIMES: Array[StringName] = [&"wave", &"twirl", &"flap", &"point", &"cla
 const OFF_CENTER: float = 2.0
 ## From her feet to the tip of her ears, in pixels of her picture.
 const HEIGHT: float = 44.0
-## Her name goes over her skirt: lower, it would be on the face of whoever is on the next tile.
-const NAME_HEIGHT: float = 21.0
 ## Between the player's sign and the top of the scene, on the screen.
 const SIGN_MARGIN: float = 2.0
 
@@ -50,6 +48,12 @@ const SIGN_MARGIN: float = 2.0
 @export_range(0.5, 30.0, 0.5) var min_pastime_seconds: float = 2.0
 @export_range(0.5, 30.0, 0.5) var max_pastime_seconds: float = 9.0
 
+## Where her name goes, from her feet up. Over her skirt it isn't on the face of whoever is in
+## front.
+@export var name_height: float = 21.0
+## Which way she looks when she isn't going anywhere.
+@export var looks_left: bool = false
+
 ## Off, she only changes pose and place, for the players who asked for less motion.
 var is_animated: bool = true
 ## The size of her picture.
@@ -57,7 +61,7 @@ var zoom: float = 1.0:
 	set(value):
 		zoom = value
 		_body.scale = Vector2(zoom, zoom)
-		_nickname.position.y = -NAME_HEIGHT * zoom
+		_nickname.position.y = -name_height * zoom
 
 ## What she does when nothing else is going on.
 var _mood: StringName = IDLE
@@ -171,6 +175,7 @@ func fall(fate: StringName, room: Vector2) -> void:
 			rise.as_relative().set_trans(Tween.TRANS_QUAD).set_ease(Tween.EASE_OUT)
 		FLY:
 			# The picture flies to the right.
+			_face_left(false)
 			_body.rotation = -PI / 2.0
 			var rocket: PropertyTweener = _movement.tween_property(
 				self, "position:y", -HEIGHT * zoom, launch_seconds
@@ -196,7 +201,7 @@ func _stop() -> void:
 		_movement.kill()
 	if _routine:
 		_routine.kill()
-	_face_left(false)
+	_face_left(looks_left)
 
 
 func _plan_pastime() -> void:
@@ -207,7 +212,7 @@ func _plan_pastime() -> void:
 
 
 func _go_back_to_mood() -> void:
-	_face_left(false)
+	_face_left(looks_left)
 	_play(_mood)
 	# Eight of them breathing in time look like one.
 	if is_animated and _mood == IDLE:

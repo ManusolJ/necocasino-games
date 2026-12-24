@@ -174,6 +174,7 @@ a round. `load`: something didn't download, or this build doesn't have the game.
 | `dice`      | `{ "target": 5..95, "direction": "over" or "under" }` | none: it settles on `open` | `{ "target", "direction", "roll": 1..100 }` |
 | `blackjack` | `{}`                                                  | `hit`, `stand`, `double`   | `{ "player", "dealer", "actions", "outcome" }` |
 | `last_standing` | `{}`                                              | `wait`, `leave`, `pick`    | `{ "phase", "players", "you", "yourPick", "tiles", "blown", "turn", "secondsLeft", "potChips", "winners" }` |
+| `laser_duel` | `{}`                                                 | `wait`, `leave`, `pick`    | `{ "phase", "players", "you", "yourPick", "turn", "secondsLeft", "potChips", "winners" }` |
 | `horse_race` | `{ "map": "zigzag", "horse": 0..5 }`                 | `finish`                   | `{ "map", "horse", "horses", "race" }` |
 | `horse_race`, in a room | `{ "map": "zigzag", "room": "new" }` or `{ "room": "48213" }` | `wait`, `leave`, `bet`, `start`, `finish` | `{ "phase", "code", "map", "entryChips", "potChips", "players", "you", "horses", "race" }` |
 
@@ -193,56 +194,89 @@ Blackjack, whose `rules` are `{ "blackjackMultiplier": 2.5, "dealerStandsOn": 17
   can settle on `open`. She stands on every 17, and draws nothing if the player goes over 21. A player who
   reaches 21 stands without asking. There is no split and no insurance.
 
-The last one standing, whose `rules` are `{ "minPlayers": 2, "maxPlayers": 8, "entries": [100, 1000, 10000],
-"columns": 4, "rows": 4, "blasts": [4, 4, 3, 2, 1, 1], "pickSeconds": 15, "waitSeconds": 1.5 }`. **It is played only
-between players**: the house takes no seats, and never pays more than they put in. Everyone at a table has paid the
-same entry, one of `entries`. Each turn they all pick a tile in secret, some tiles blow up for good, and whoever is
-on them falls. Each player has a round of their own, and the ones at a table share its game:
+### Games between players
 
-- `open` sits the player at a table of that entry that hasn't started, or at a new one. `phase` is `waiting` until
-  the game starts, `picking` until it ends for the player, and then `over`, or `left` if she went before the start.
-- The game starts when the table is full, or 20 seconds after it has `minPlayers`. `secondsLeft` is what is left for
-  that, and `null` while there aren't enough. If someone goes and leaves too few, it is `null` again.
-- `players` has everyone at the table: `name`, the `tile` she is on, `fellOn`, the turn she fell on, or `0` while she
-  stands, and `hasPicked` for this turn. The order is the one they came in, and doesn't change once the game starts.
-  `you` is the player's place in that list. Tiles count from `0` along each row, starting at the far left.
-- `tiles` are the ones left, `blown` the ones that blew up in the last turn, in order, and `turn` how many turns
-  have been played. The next one blows up `blasts[turn]` tiles.
-- `potChips` is 97.5 % of what everyone at the table has paid, rounded down. `winners` is empty until the game ends:
-  when one player is left, when none is (the last ones to fall win), or when there is one tile left (whoever is on
-  it wins). The winners split the pot, rounded down.
+`last_standing` and `laser_duel` are played **only between players**: the house takes no seats, and never pays more
+than they put in. Everyone at a table has paid the same entry, and each turn they all pick in secret. Each player has
+a round of their own, and the ones at a table share its game. In this repo, `TableGame` (`shared/table_game.gd`) looks
+after all of this, and the API should have it once too.
 
-Its actions:
+The `rules` of these games have at least `{ "minPlayers", "maxPlayers", "entries": [100, 1000, 10000],
+"pickSeconds", "waitSeconds": 1.5 }`, and their `view`:
+
+- `phase` is `waiting` until the game starts, `picking` until it ends for the player, and then `over`, or `left` if
+  she went before the start. `open` sits the player at a table of that entry that hasn't started, or at a new one.
+- `players` has everyone at the table, with at least her `name` and `hasPicked` for this turn. The order is the one they
+  came in, and doesn't change once the game starts. `you` is the player's place in that list.
+- `turn` is how many turns have been played.
+- `yourPick` is what the player picked for the next turn, until it is played, and `null` if she hasn't.
+- `secondsLeft` is what is left for the game to start, or to pick. It is `null` while there aren't `minPlayers`, and
+  when the game is over.
+- `potChips` is 97.5 % of what everyone at the table has paid, rounded down. `winners` is empty until the game ends.
+  Then it has their places in `players`, and they split the pot, rounded down.
+
+Their actions:
 
 - `wait` sends `{}` and changes nothing: it asks for the round as it is now. The game sends it every `waitSeconds`
   while it waits for others, so it has to be cheap, and **must not count for `rate_limited`** at that pace.
 - `leave` sends `{}`, only while `phase` is `waiting`. The round settles and `prizeChips` is the whole entry.
-- `pick` sends `{ "tile": 5, "turn": 2 }`, one of `tiles` for the turn that comes after `turn`. It can't be changed.
-  Until the turn is played, `yourPick` is that tile, and `null` for whoever hasn't picked. A pick for a turn that has
+- `pick` sends the player's pick and `turn`, the one she has on screen. It can't be changed. A pick for a turn that has
   already been played is not an error: it does the same as `wait`.
 
 What the server has to look after:
 
-- A turn is played when everyone standing has picked, or when the time is up. Whoever hasn't picked stays on her
-  tile. That also covers the players who close the page: the game goes on without waiting for them again.
-- `secondsLeft` counts down to that moment. From the second turn on it has to include about 7 seconds more than
-  `pickSeconds`, which is what the game takes to show the last turn, and the server should allow one or two more for
-  the answer to arrive.
-- **Nobody's pick may appear in anyone else's view before the turn is played**: only `hasPicked`. `blown` is drawn
-  after the picks, without looking at them.
+- The game starts when the table is full, or 20 seconds after it has `minPlayers`. If someone goes and leaves too few,
+  the time stops.
+- A turn is played when everyone still in has picked, or when the time is up. Whoever hasn't picked gets the pick each
+  game says below. That also covers the players who close the page: the game goes on without waiting for them again.
+- `secondsLeft` counts down to that moment. From the second turn on it has to include, on top of `pickSeconds`, what
+  the game takes to show the last turn (below), and the server should allow one or two more for the answer to arrive.
+- **Nobody's pick may appear in anyone else's view before the turn is played**: only `hasPicked`.
 - `seq` counts the player's own actions only. What the others do doesn't change it.
-- The round settles when the game ends, or as soon as the player falls. The others go on without her.
+- The round settles when the game ends, or as soon as the player is out of it. The others go on without her.
 - A player waiting at a table who stops asking for a while has gone: her round settles as if she had left.
 - One account, one seat at each table, and players who come together shouldn't be able to choose the same table. Two
-  who agree on their tiles win more than their share.
+  who agree on their picks win more than their share. In a duel between two accounts of the same person nobody else
+  loses, but it moves chips from one to the other.
 
 With the same chance for everyone, a player gets back 97.5 % on average.
 
 At any table shared with others, `wait` is an exception to two rules: it doesn't change `seq`, and once the round has
 settled it is not refused. It answers with the round as it ended, so an answer lost on the way does no harm.
 
+**The last one standing.** Its `rules` also have `{ "columns": 4, "rows": 4, "blasts": [4, 4, 3, 2, 1, 1] }`, for 2 to 8
+players and 15 seconds to pick. Each turn they all pick a tile, some tiles blow up for good, and whoever is on them
+falls.
+
+- Each of the `players` also has the `tile` she is on and `fellOn`, the turn she fell on, or `0` while she stands. Tiles
+  count from `0` along each row, starting at the far left.
+- `tiles` are the ones left, and `blown` the ones that blew up in the last turn, in order. The next one blows up
+  `blasts[turn]` tiles, drawn after the picks and without looking at them.
+- `pick` sends `{ "tile": 5, "turn": 2 }`, one of `tiles`. Whoever doesn't pick stays on her tile.
+- It ends when one player is left, when none is (the last ones to fall win), or when there is one tile left (whoever
+  is on it wins).
+- It takes about 7 seconds to show a turn.
+
+**The laser duel.** Its `rules` also have `{ "startCharges": 1, "maxCharges": 3, "turns": 15 }`, for 2 players and 10
+seconds to pick. It starts as soon as the second one comes. Nothing in it is drawn: only the picks count.
+
+- `pick` sends `{ "move": "shoot", "turn": 2 }`. Whoever doesn't pick covers herself. The moves:
+  - `charge` gives a charge, up to `maxCharges`.
+  - `shoot` takes a charge, and is `invalid_input` without one. It hits a player who is charging.
+  - `cover` stops a shot.
+- With `maxCharges`, `shoot` takes them all and goes through a cover too. In the view that move is `blast`.
+- Two shots at once stop each other, whatever their size.
+- Each of the `players` also has her `charges`, which both can see, and `move`, what she did in the last turn: `charge`,
+  `shoot`, `cover` or `blast`, and `null` before the first one.
+- It ends when someone is hit, and the other one wins. After `turns` turns with both still in, both win: they split
+  the pot.
+- It takes about 4 seconds to show a turn.
+
+Without the `blast`, covering every turn would never lose, and every duel between good players would be a draw.
+
 The horse race, whose `rules` are `{ "maps": [{ "id": "zigzag", "horses": 6, "payoutMultiplier": 5.85 }], "room":
 { "maxEntryChips": 10000, "waitSeconds": 1.5 } }`. Played alone, against the house:
+
 
 - `map` is one of `rules.maps`, and `horse` one of its horses, counted from `0`. They always have the same colours
   and numbers (`Racer`). If she wins, the round pays the map's `payoutMultiplier`, rounded down: 97.5 % of its number

@@ -5,7 +5,7 @@ extends Control
 
 signal tile_picked(tile: int)
 
-const CONTESTANT: PackedScene = preload("res://games/last_standing/contestant.tscn")
+const CONTESTANT: PackedScene = preload("res://shared/neco/contestant.tscn")
 const BLAST: PackedScene = preload("res://games/last_standing/blast.tscn")
 ## The rivals' hair, in the order they came. The fake server names them after it.
 const HAIR: Array[Color] = [

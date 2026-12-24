@@ -1,7 +1,7 @@
 [gd_scene format=3 uid="uid://cgi4r7gv5j1v5"]
 
-[ext_resource type="Script" uid="uid://bkww1qkh4klav" path="res://games/last_standing/contestant.gd" id="1_script"]
-[ext_resource type="Shader" uid="uid://caqlxcqr8yen6" path="res://games/last_standing/hair.gdshader" id="2_hair"]
+[ext_resource type="Script" uid="uid://bkww1qkh4klav" path="res://shared/neco/contestant.gd" id="1_script"]
+[ext_resource type="Shader" uid="uid://caqlxcqr8yen6" path="res://shared/neco/hair.gdshader" id="2_hair"]
 [ext_resource type="SpriteFrames" uid="uid://c5hk2vsnp1uxr" path="res://shared/neco/neco_frames.tres" id="3_frames"]
 
 [sub_resource type="ShaderMaterial" id="dye"]
