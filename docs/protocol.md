@@ -176,6 +176,7 @@ a round. `load`: something didn't download, or this build doesn't have the game.
 | `last_standing` | `{}`                                              | `wait`, `leave`, `pick`    | `{ "phase", "players", "you", "yourPick", "tiles", "blown", "turn", "secondsLeft", "potChips", "winners" }` |
 | `laser_duel` | `{}`                                                 | `wait`, `leave`, `pick`    | `{ "phase", "players", "you", "yourPick", "turn", "secondsLeft", "potChips", "winners" }` |
 | `horse_race` | `{ "map": "zigzag", "horse": 0..5 }`                 | `finish`                   | `{ "map", "horse", "horses", "race" }` |
+| `moon_rocket` | `{}`                                                | `wait`, `jump`             | `{ "height", "explosion", "outcome" }` |
 | `horse_race`, in a room | `{ "map": "zigzag", "room": "new" }` or `{ "room": "48213" }` | `wait`, `leave`, `bet`, `start`, `finish` | `{ "phase", "code", "map", "entryChips", "potChips", "players", "you", "horses", "race" }` |
 
 A new game defines its opening `input`, its actions and its `view` here before it is built.
@@ -292,6 +293,30 @@ The horse race, whose `rules` are `{ "maps": [{ "id": "zigzag", "horses": 6, "pa
   the finish. `paths` is empty from then on.
 - A round left open settles by itself after 2 minutes, and pays the same. The game shows an open round from its start.
 
+**The rocket to the moon**, whose `rules` are `{ "growthPerSecond": 0.12, "maxHeight": 5000, "waitSeconds": 0.5 }`. It is
+played alone, against the house. The prize grows while the rocket climbs, and the player jumps whenever she wants:
+
+- Heights are the multiplier in hundredths, always whole numbers: `135` is ×1,35. The rocket starts at `100`, and after
+  `t` seconds it is at `100 · e^(growthPerSecond · t)`. The game counts that time, not the server.
+- The server draws where it blows up as the round opens: `max(floor(97.5 / u) + 1, 100)`, with `u` a random number over 0
+  and up to 1. **It may not appear in any view, message or log the player can reach until the round settles.**
+- `wait` sends `{ "height": 135 }`: she is still in it at that height. If it blows up there or lower, the round settles
+  with nothing. If not, it stays open. The game sends it every `waitSeconds`, so it has to be cheap, and **must not
+  count for `rate_limited`** at that pace.
+- `jump` sends `{ "height": 135 }`, the height she saw as she jumped, from `101`. If the rocket blows up higher than
+  that, she wins the entry times the height divided by 100, rounded down. It doesn't matter when it arrives, so a slow
+  connection can't make her lose.
+- A `height` lower than the one in the view, or over `maxHeight`, is `invalid_input`.
+- `maxHeight` is the moon: a `jump` from there, if she gets that far, ends as `moon`. The game sends it by itself.
+- `height` is the last one the server knows, and the game goes on from it after loading the page again. Once settled it
+  is where she jumped, or where it blew up.
+- `explosion` is `null` while open. Once settled it is where it blew up or would have, or `null` if it was going to
+  reach the moon.
+- `outcome` is `null` while open, then `jumped`, `moon` or `exploded`.
+- A round left open settles like a `jump` from the last height the server knows.
+
+The server doesn't need to check the time. The chance of getting past any height is 97.5 % divided by its multiplier, so
+a changed game that says it is somewhere else gets back the same 97.5 % on average.
 With friends, in a room, the players bet against each other and share what they put in:
 
 - `open` with `"room": "new"` makes a room on that map, and `entryChips` is what everyone's bet will cost, up to

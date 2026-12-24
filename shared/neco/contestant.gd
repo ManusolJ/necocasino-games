@@ -96,6 +96,13 @@ func dress(is_player: bool, hair: Color, nickname: String) -> void:
 	set_process(is_player)
 
 
+## For when she is the only one: no sign and no name.
+func undress_labels() -> void:
+	_tag.hide()
+	_nickname.hide()
+	set_process(false)
+
+
 ## Stands at `place`, as if nothing had ever happened to her.
 func stand(place: Vector2) -> void:
 	_stop()
