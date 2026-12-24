@@ -55,7 +55,8 @@ games/{kind}/
 - **Text.** Everything the player reads is in Spanish. Everything else is in English: files, nodes,
   scripts, variables, signals.
 - **Sound** starts after the player's first tap inside the frame (browser rules). Bake effects into
-  the files: web audio runs in Sample mode, which has no effects, reverb or Doppler.
+  the files: web audio runs in Sample mode, which has no effects, reverb or Doppler. The player's volume,
+  from the casino's top bar, needs no code: `Host` applies it to every sound. Don't change the `Master` bus.
 
 ## Colours
 

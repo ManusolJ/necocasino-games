@@ -18,7 +18,7 @@ const VERSION: int = 1
 const GAME_INTS: Array[String] = ["minEntryChips", "maxEntryChips"]
 const ROUND_INTS: Array[String] = ["id", "seq", "stakedChips", "prizeChips"]
 ## The message types the site may send; anything else is dropped.
-const SITE_TYPES: Array[String] = ["init", "round", "error", "chips", "theme"]
+const SITE_TYPES: Array[String] = ["init", "round", "error", "chips", "theme", "volume"]
 
 
 ## "The game is running." The site answers with init.
@@ -101,6 +101,8 @@ static func _is_complete(message: Dictionary) -> bool:
 			return message.get("chips") is float
 		"theme":
 			return message.get("theme") is String and message.get("palette") is Dictionary
+		"volume":
+			return message.get("volume") is float
 
 	return false
 

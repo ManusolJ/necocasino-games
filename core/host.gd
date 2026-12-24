@@ -26,6 +26,9 @@ signal request_failed(code: String)
 signal round_received(round: Dictionary)
 signal theme_changed(theme: String, palette: Dictionary)
 
+## The audio bus every sound ends in, so a game needs no code for the volume.
+const MASTER_BUS: int = 0
+
 ## This game as the API describes it: kind, name, type, minEntryChips, maxEntryChips, and the
 ## game's own `rules` (e.g. coin toss's payoutMultiplier).
 var game: Dictionary = {}
@@ -124,6 +127,7 @@ func _on_message(message: Dictionary) -> void:
 			chips = message["chips"]
 			reduced_motion = message.get("reducedMotion", false)
 			_set_theme(message)
+			_set_volume(message.get("volume"))
 			initialized.emit()
 		"round":
 			if message["requestId"] == _pending_request_id:
@@ -148,11 +152,19 @@ func _on_message(message: Dictionary) -> void:
 		"theme":
 			_set_theme(message)
 			theme_changed.emit(theme, palette)
+		"volume":
+			_set_volume(message["volume"])
 
 
 func _set_theme(message: Dictionary) -> void:
 	theme = message.get("theme", "dark")
 	palette = _as_dictionary(message.get("palette"))
+
+
+## From 0 (muted) to 1. A site that doesn't send it in init leaves the sound as it is.
+func _set_volume(volume: Variant) -> void:
+	if volume is float:
+		AudioServer.set_bus_volume_linear(MASTER_BUS, clampf(volume, 0.0, 1.0))
 
 
 func _next_request_id() -> String:

@@ -60,11 +60,12 @@ never `"*"`, and drop anything from another origin or with an unknown `type`.
 
 | From the site | Fields                                                        | When                                                |
 | ------------- | ------------------------------------------------------------- | --------------------------------------------------- |
-| `init`        | `game`, `round`, `chips`, `theme`, `palette`, `reducedMotion` | After `ready`                                       |
+| `init`        | `game`, `round`, `chips`, `theme`, `palette`, `reducedMotion`, `volume` | After `ready`                                       |
 | `round`       | `requestId`, `round`, `chips`                                 | The API answered an `open` or an `act`              |
 | `error`       | `requestId`, `code`, sometimes `round`                        | The API refused it, or another request is in flight |
 | `chips`       | `chips`                                                       | The balance changed outside the game                |
 | `theme`       | `theme`, `palette`                                            | The player switched between dark and light          |
+| `volume`      | `volume`                                                      | The player moved the volume, or muted it            |
 
 ### `failed`
 
@@ -95,7 +96,8 @@ a round. `load`: something didn't download, or this build doesn't have the game.
     "felt": "#5c1a24",
     "accent": "#c4a265"
   },
-  "reducedMotion": false
+  "reducedMotion": false,
+  "volume": 1
 }
 ```
 
@@ -109,6 +111,8 @@ a round. `load`: something didn't download, or this build doesn't have the game.
   settles it as the rules say.
 - `palette` has every colour token (see [game-guide.md](game-guide.md)), as `#rrggbb` or
   `#rrggbbaa`. Build the UI theme from it, so light mode needs no second build.
+- `volume` goes from `0` (muted) to `1`. `Host` applies it to everything that sounds, so a game needs no
+  code for it. It was added without a new version: a build that doesn't know it plays at full volume.
 
 ### `open`, `act` and `round`
 
@@ -377,4 +381,4 @@ the game can catch up instead of guessing.
 
 `player/current.json` on the games host declares the protocol a build speaks, and the site refuses a
 build that speaks another one. A change to this page bumps `v` and ships only after the site speaks
-the new version. (Version 1 was rewritten around rounds on 2026-10-26, before any build shipped.)
+the new version, unless the other side can ignore it, as with `volume`. (Version 1 was rewritten around rounds on 2026-10-26, before any build shipped.)

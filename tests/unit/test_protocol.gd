@@ -28,6 +28,16 @@ func test_anything_else_is_dropped() -> void:
 		'{"type":"chips","chips":5}',
 		'{"v":1,"type":"open","requestId":"a"}',
 		'{"v":1,"type":"chips"}',
+		'{"v":1,"type":"volume"}',
+		'{"v":1,"type":"volume","volume":"0.5"}',
 		'{"v":1,"type":"init","chips":5}',
 	]:
 		assert_eq(Protocol.decode(text), {}, text)
+
+
+## The site sends whole numbers too: 0 when muted, 1 at full volume.
+func test_the_volume_reaches_every_sound() -> void:
+	for volume: String in ["0.4", "0", "1"]:
+		Host._on_message(Protocol.decode('{"v":1,"type":"volume","volume":%s}' % volume))
+		var heard: float = AudioServer.get_bus_volume_linear(Host.MASTER_BUS)
+		assert_true(is_equal_approx(heard, float(volume)), volume)
