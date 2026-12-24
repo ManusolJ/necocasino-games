@@ -1,0 +1,123 @@
+[gd_scene format=3 uid="uid://b1aserdue1men"]
+
+[ext_resource type="PackedScene" uid="uid://c7tab1egame0s" path="res://shared/table_game.tscn" id="1_base"]
+[ext_resource type="Script" uid="uid://3qust8cukgje" path="res://games/laser_duel/laser_duel.gd" id="2_script"]
+[ext_resource type="Script" uid="uid://du4aglhsesdg7" path="res://games/laser_duel/duel_stage.gd" id="3_stage"]
+[ext_resource type="Script" uid="uid://dtpn4wqcrdkac" path="res://games/laser_duel/desert.gd" id="4_desert"]
+[ext_resource type="PackedScene" uid="uid://b2due1istneco" path="res://games/laser_duel/duelist.tscn" id="5_duelist"]
+[ext_resource type="Script" uid="uid://cg6q55xjur0jo" path="res://games/laser_duel/laser_beam.gd" id="6_beam"]
+[ext_resource type="SpriteFrames" uid="uid://c5hk2vsnp1uxr" path="res://shared/neco/neco_frames.tres" id="7_frames"]
+[ext_resource type="AudioStream" uid="uid://bep1u7djjjpjv" path="res://games/laser_duel/charge.wav" id="8_charge"]
+[ext_resource type="AudioStream" uid="uid://b2h52665a5n4j" path="res://games/laser_duel/laser.wav" id="9_laser"]
+[ext_resource type="AudioStream" uid="uid://c8uekx6k5kb2p" path="res://games/laser_duel/shield.wav" id="10_shield"]
+[ext_resource type="AudioStream" uid="uid://vtta4cn0sqjh" path="res://assets/boom.wav" id="11_boom"]
+
+[sub_resource type="CanvasItemMaterial" id="glow"]
+blend_mode = 1
+
+[node name="LaserDuel" instance=ExtResource("1_base")]
+script = ExtResource("2_script")
+play_text = "Batirse"
+
+[node name="DuelStage" type="Control" parent="Column/Stage" index="0"]
+unique_name_in_owner = true
+clip_contents = true
+layout_mode = 2
+mouse_filter = 2
+script = ExtResource("3_stage")
+
+[node name="Desert" type="Control" parent="Column/Stage/DuelStage" index="0"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+script = ExtResource("4_desert")
+
+[node name="World" type="Control" parent="Column/Stage/DuelStage" index="1"]
+unique_name_in_owner = true
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+
+[node name="Player" parent="Column/Stage/DuelStage/World" index="0" instance=ExtResource("5_duelist")]
+unique_name_in_owner = true
+
+[node name="Rival" parent="Column/Stage/DuelStage/World" index="1" instance=ExtResource("5_duelist")]
+unique_name_in_owner = true
+looks_left = true
+
+[node name="PlayerBeam" type="Node2D" parent="Column/Stage/DuelStage/World" index="2"]
+unique_name_in_owner = true
+z_index = 1
+script = ExtResource("6_beam")
+
+[node name="RivalBeam" type="Node2D" parent="Column/Stage/DuelStage/World" index="3"]
+unique_name_in_owner = true
+z_index = 1
+script = ExtResource("6_beam")
+
+[node name="Explosion" type="AnimatedSprite2D" parent="Column/Stage/DuelStage/World" index="4"]
+unique_name_in_owner = true
+visible = false
+z_index = 2
+material = SubResource("glow")
+sprite_frames = ExtResource("7_frames")
+animation = &"explosion"
+offset = Vector2(0, -20)
+
+[node name="ChargeSound" type="AudioStreamPlayer" parent="Column/Stage/DuelStage" index="2"]
+unique_name_in_owner = true
+stream = ExtResource("8_charge")
+volume_db = -16.0
+
+[node name="LaserSound" type="AudioStreamPlayer" parent="Column/Stage/DuelStage" index="3"]
+unique_name_in_owner = true
+stream = ExtResource("9_laser")
+volume_db = -16.0
+
+[node name="ShieldSound" type="AudioStreamPlayer" parent="Column/Stage/DuelStage" index="4"]
+unique_name_in_owner = true
+stream = ExtResource("10_shield")
+volume_db = -16.0
+
+[node name="Boom" type="AudioStreamPlayer" parent="Column/Stage/DuelStage" index="5"]
+unique_name_in_owner = true
+stream = ExtResource("11_boom")
+volume_db = -15.0
+
+[node name="Moves" type="HBoxContainer" parent="Column/Panel/Controls" index="4"]
+unique_name_in_owner = true
+visible = false
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 8
+theme_override_constants/separation = 8
+
+[node name="ChargeButton" type="Button" parent="Column/Panel/Controls/Moves" index="0"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(0, 48)
+layout_mode = 2
+size_flags_horizontal = 3
+text = "Cargar"
+
+[node name="ShootButton" type="Button" parent="Column/Panel/Controls/Moves" index="1"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(0, 48)
+layout_mode = 2
+size_flags_horizontal = 3
+theme_type_variation = &"PrimaryButton"
+text = "Disparar"
+
+[node name="CoverButton" type="Button" parent="Column/Panel/Controls/Moves" index="2"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(0, 48)
+layout_mode = 2
+size_flags_horizontal = 3
+text = "Cubrirse"

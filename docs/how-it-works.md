@@ -67,8 +67,9 @@ A game that extends `OneStepGame` needs only `Host.game`, for its `rules`: the r
 ## Games with turns
 
 `OneStepGame` is for rounds that settle at once. In blackjack or mines the round stays open while the
-player decides, so it doesn't fit, and there is no shared base for them yet. Such a game extends `Control`
-and uses `Host` directly, as `games/blackjack/blackjack.gd` and `games/last_standing/last_standing.gd` do:
+player decides, so it doesn't fit. If the game is between players, start from
+[`TableGame`](#games-between-players). If not, it extends `Control` and uses `Host` directly, as
+`games/blackjack/blackjack.gd` does:
 
 1. Connect to the signals and call `Host.start()`.
 2. On `initialized`, check `Host.has_open_round()`. The player may have left a round half played: draw
@@ -97,6 +98,17 @@ API: anyone can read it in their browser. In the dev rules, keep it in a `static
 and `act()` return everything the round has to remember, and `view()` returns only what the player may
 see. `CoinTossRules` hides nothing, so don't copy its `view()`. The API's rules also need `act()`, and
 `expire()` for the rounds players leave.
+
+### Games between players
+
+In `last_standing` and `laser_duel`, everyone at a table picks in secret, turn after turn. `TableGame`
+(`shared/table_game.gd`) does what they share: paying a seat, the waiting room, leaving, asking the server for
+news, the time to pick, the messages and the result. The scene inherits `shared/table_game.tscn`, and the script
+fills in what its abstract functions say: how the stage shows a view, how it acts out a turn, and the moves.
+`games/laser_duel/laser_duel.gd` is the shortest example. The rules and the view need the fields in
+[protocol.md](protocol.md#games-between-players), and the tests start from `tests/table_game_case.gd`.
+
+In the editor the rivals are made up by the dev rules. With the real API they are other people.
 
 Things to know while you test one:
 

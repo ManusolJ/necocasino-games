@@ -2,13 +2,13 @@
 
 importer="wav"
 type="AudioStreamWAV"
-uid="uid://vtta4cn0sqjh"
-path="res://.godot/imported/boom.wav-8707b08663fbe161915900f9deb93dd7.sample"
+uid="uid://bep1u7djjjpjv"
+path="res://.godot/imported/charge.wav-6f264a29d7fdf5890157efc66356b3a8.sample"
 
 [deps]
 
-source_file="res://games/last_standing/boom.wav"
-dest_files=["res://.godot/imported/boom.wav-8707b08663fbe161915900f9deb93dd7.sample"]
+source_file="res://games/laser_duel/charge.wav"
+dest_files=["res://.godot/imported/charge.wav-6f264a29d7fdf5890157efc66356b3a8.sample"]
 
 [params]
 

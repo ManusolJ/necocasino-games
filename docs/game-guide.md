@@ -31,10 +31,11 @@ games/{kind}/
   root node is its PascalCase form (`CoinToss`). It is also the game's URL on the site and its
   folder on the games host.
 - Shared code lives in `core/` (the host, the protocol, the theme, `Chips` to write amounts) and
-  shared pieces of screen in `shared/` (`OneStepGame`, `EntryPicker`). A game never copies them; if a game needs
+  shared pieces of screen in `shared/` (`OneStepGame`, `TableGame`, `EntryPicker`). A game never copies them; if a game needs
   something new from them, change them for everyone.
 - Neco-Arc's animations are in `shared/neco/neco_frames.tres`, a `SpriteFrames` for any `AnimatedSprite2D`. All her
-  pictures share the same centre, so she stays put when one animation follows another.
+  pictures share the same centre, so she stays put when one animation follows another. `shared/neco/contestant.tscn` is
+  a Neco-Arc who walks, falls, celebrates and can be dyed, for the games where she is one of the players.
 
 ## Screens
 
