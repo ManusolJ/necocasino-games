@@ -23,24 +23,29 @@ The audio playback type stays on its web default, Sample: low latency without th
 Templates**), then use **Project → Export → Web**, or
 `godot --headless --export-release "Web" build/index.html`.
 
-| Option                       | Value                                                                 |
-| ---------------------------- | --------------------------------------------------------------------- |
-| Export path                  | `build/index.html`                                                    |
-| Thread Support               | Off                                                                   |
-| Extensions Support           | Off                                                                   |
-| VRAM Texture Compression     | For Desktop and For Mobile                                            |
-| HTML → Custom HTML Shell     | `shell/index.html`                                                    |
-| Progressive Web App → Enable | Off                                                                   |
-| Resources → Exclude          | DevHost, its overlay and rules, `tests/`, `tools/`, `docs/`, `shell/` |
+| Option                       | Value                                                                                |
+| ---------------------------- | ------------------------------------------------------------------------------------ |
+| Export path                  | `build/index.html`                                                                   |
+| Thread Support               | Off                                                                                  |
+| Extensions Support           | Off                                                                                  |
+| VRAM Texture Compression     | For Desktop and For Mobile                                                           |
+| HTML → Custom HTML Shell     | `shell/index.html`                                                                   |
+| Progressive Web App → Enable | Off                                                                                  |
+| Resources → Exclude          | DevHost, its overlay and rules, the workshops, `tests/`, `tools/`, `docs/`, `shell/` |
 
 Single-threaded matters: threads need cross-origin isolation headers, which would block content
 the casino loads from other sites (Discord avatars).
 
-The shell (`shell/index.html`) shows the loading bar until the site's `init` reaches the game, and
+The shell (`shell/index.html`) shows the loading screen until the site's `init` reaches the game, and
 sends `failed`, once, when the browser has no WebGL 2, something doesn't load, or a phone drops the
 game's graphics in the background. Under `/player/` it takes
 the engine from `/engine/{godot}/`; anywhere else, from its own folder. Change `GODOT_VERSION` in it
 together with Godot.
+
+Every game is 2D, so the shell also gives the browser an empty shader in place of Godot's 3D one
+(`skipShaderFor3D`). Preparing the real one froze the browser for about two seconds the first time. A 3D
+game would show nothing until that is removed. After a new Godot, check that it still finds the shader: a
+first load in a new browser profile should not freeze.
 
 ## Where builds live
 

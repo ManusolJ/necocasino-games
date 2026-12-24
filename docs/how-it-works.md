@@ -11,7 +11,7 @@ To make a game, go to [making-a-game.md](making-a-game.md). This page explains w
 Someone plays dice, betting 100 chips on "more than 50":
 
 1. The site opens this project in a frame, at `index.html#game=dice`.
-2. `shell/index.html` shows a loading bar while Godot starts.
+2. `shell/index.html` shows a loading screen while Godot starts.
 3. `launcher/` reads the name and opens `games/dice/dice.tscn`.
 4. The game says it is **ready**. The site answers with **init**: the balance, the limits, the odds and
    the colours.
