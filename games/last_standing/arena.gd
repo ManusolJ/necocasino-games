@@ -40,8 +40,6 @@ var _crew: Array[Contestant] = []
 var _places: Array[int] = []
 ## What the others are called, in the same order. Empty while there is no round.
 var _names: Array[String] = []
-## The last game is still on the platform, with holes in it and people missing.
-var _is_over: bool = false
 var _you: int = 0
 ## What is on the platform is a game that has ended.
 var _is_over: bool = false
@@ -73,7 +71,6 @@ func show_alone() -> void:
 	_platform.set_tiles(tiles)
 	_places = [tiles.pick_random()]
 	_names = []
-	_is_over = false
 	_you = 0
 	_is_over = false
 	_dress_everyone()
@@ -99,9 +96,9 @@ func welcome(view: Dictionary) -> void:
 		show_alone()
 	var before: Array[String] = _names.duplicate()
 	var names: Array[String] = _read_names(view)
-	if names == before and not _is_over:
+	if names == before:
 		return
-	if _is_over or names.slice(0, before.size()) != before:
+	if names.slice(0, before.size()) != before:
 		show_view(view)
 		return
 

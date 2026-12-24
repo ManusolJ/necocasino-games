@@ -58,6 +58,7 @@ func test_the_server_can_take_the_player_for_gone() -> void:
 	_restore(_make_lobby(2, 10))
 	var view: Dictionary = _make_lobby(2, 10)
 	view["phase"] = "left"
+	view["you"] = null
 	_settle(view, 500)
 	assert_eq(int(_game.get("_state")), IDLE)
 	assert_eq(_text("Title"), "Te has ido")
@@ -160,32 +161,6 @@ func test_a_fall_loses_the_entry_and_the_others_stay() -> void:
 	assert_eq(_platform().get_tiles().size(), 16)
 
 
-<<<<<<< Updated upstream
-## Few people play at once, so the same ones sit down together again.
-func test_the_same_players_start_again_on_a_whole_platform() -> void:
-	_restore(_make_view([1, 3], [0, 0], [1, 3, 5]))
-	var over: Dictionary = _make_view([1, 3], [0, 2], [1, 5], [0])
-	over["turn"] = 2
-	_answer_with_the_end(over, 975)
-	await _wait(IDLE)
-	_answer(_make_lobby(2, 20))
-	assert_eq(_get_visible_people(), 2)
-	assert_eq(_platform().get_tiles().size(), 16)
-
-
-## The game had stopped asking, and the server gave up the seat before she pressed anything.
-func test_a_seat_given_up_meanwhile_is_not_a_result() -> void:
-	_restore(_make_lobby(1, null))
-	var left: Dictionary = _make_lobby(0, null)
-	left["phase"] = "left"
-	left["you"] = null
-	_settle(left, 500)
-	assert_eq(_text("Title"), "Te has ido")
-	assert_eq(_text("Detail"), "Recuperas 500 fichas")
-	assert_eq(int(_game.get("_state")), IDLE)
-
-
-=======
 ## Friends who play again: nothing in the new table says that it isn't the last one.
 func test_the_same_players_can_play_again() -> void:
 	_restore(_make_lobby(2, 10))
@@ -204,7 +179,6 @@ func test_the_same_players_can_play_again() -> void:
 	assert_eq(_platform().get_tiles().size(), 16)
 
 
->>>>>>> Stashed changes
 ## The answer is here long before the tiles stop blowing up: nobody may know yet.
 func test_nothing_gives_the_result_away_before_the_tiles_do() -> void:
 	await _open()
