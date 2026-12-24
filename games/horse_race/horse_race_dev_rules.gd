@@ -131,26 +131,27 @@ static func _start(view: Dictionary) -> void:
 	)
 	view["you"] = view["players"].find(me)
 	view["phase"] = "racing"
-	_run(view, _find_backed(view), me["horse"], _forced)
+	_run(view, _find_bets(view), me["horse"], _forced)
 	_forced = ""
 
 
-## Draws the starting places and runs a race that one of the `backed` horses wins.
-static func _run(view: Dictionary, backed: Array, horse: int, outcome: String) -> void:
+## Draws the starting places and runs a race that the horse of one of the `bets` wins, any of them as
+## likely. The winner changes places with the one who got to the goal.
+static func _run(view: Dictionary, bets: Array, horse: int, outcome: String) -> void:
 	var map: Dictionary = JSON.parse_string(FileAccess.get_file_as_string(MAP_PATH % view["map"]))
 	var horses: Array = range(_find_map(view["map"])["horses"])
 	horses.shuffle()
 	var can_win: Array[int] = []
-	can_win.assign(backed.map(func(other: int) -> int: return horses.find(other)))
+	can_win.assign(bets.map(func(other: int) -> int: return horses.find(other)))
 	var race: Dictionary = RaceSimulator.new(map, RandomNumberGenerator.new()).run(can_win)
-	# The debug overlay can ask for a win or a loss: the winner changes places with another who could.
-	var place: int = race["winner"]
-	var winner: int = horses[place]
+	var winner: int = bets.pick_random()
+	# The debug overlay can ask for a win or a loss.
 	if outcome and (winner == horse) != (outcome == "win"):
-		var others: Array = backed.filter(func(other: int) -> bool: return other != winner)
-		var other: int = horse if outcome == "win" else others.pick_random()
-		horses[horses.find(other)] = winner
-		horses[place] = other
+		var others: Array = bets.filter(func(other: int) -> bool: return other != horse)
+		winner = horse if outcome == "win" else others.pick_random()
+	var place: int = race["winner"]
+	horses[horses.find(winner)] = horses[place]
+	horses[place] = winner
 	view["horses"] = horses
 	view["race"] = race
 
@@ -179,12 +180,22 @@ static func _count_pot(view: Dictionary) -> void:
 	view["potChips"] = view["entryChips"] * bets * POT_SHARE / 1000
 
 
+## The horse of each player who has bet.
+static func _find_bets(view: Dictionary) -> Array:
+	var bets: Array = []
+	for player: Dictionary in view["players"]:
+		if player["horse"] != null:
+			bets.append(player["horse"])
+
+	return bets
+
+
 ## The horses someone has bet on, once each.
 static func _find_backed(view: Dictionary) -> Array:
 	var backed: Array = []
-	for player: Dictionary in view["players"]:
-		if player["horse"] != null and player["horse"] not in backed:
-			backed.append(player["horse"])
+	for horse: int in _find_bets(view):
+		if horse not in backed:
+			backed.append(horse)
 
 	return backed
 

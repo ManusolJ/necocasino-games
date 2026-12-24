@@ -307,6 +307,8 @@ With friends, in a room, the players bet against each other and share what they 
 - `phase` is `waiting` until the race starts, then `racing`, and `over` once the player's round has settled. It is
   `left` if they went before the start, and then `you` is `null`. `horses` and `race` are `null` until the start, and
   then the same as for a player alone.
+- Every bet is as likely to win: a horse two players backed wins twice as often as one with a single bet, so sharing one
+  is as good as being alone on another.
 - **Only a horse someone backed can win.** If another one gets to the goal first, she stays there, out of everyone's
   way, and the race goes on: her path in `paths` ends before the others'.
 
