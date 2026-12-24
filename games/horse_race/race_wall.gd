@@ -6,8 +6,11 @@ extends Line2D
 
 
 func _init() -> void:
-	width = 20.0
-	default_color = Color("#4a1d33")
+	# In a saved scene these are set before the script is: only a new wall still has Line2D's own.
+	if width == 10.0:
+		width = 20.0
+	if default_color == Color.WHITE:
+		default_color = Color("#4a1d33")
 	begin_cap_mode = LINE_CAP_ROUND
 	end_cap_mode = LINE_CAP_ROUND
 	joint_mode = LINE_JOINT_ROUND

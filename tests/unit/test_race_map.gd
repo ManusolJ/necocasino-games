@@ -16,6 +16,7 @@ func test_every_map_can_be_raced_on() -> void:
 	for path: String in _get_map_paths():
 		_open(path)
 		assert_eq(_map.find_problems(), [] as Array[String], path)
+		assert_false(_map.title.is_empty(), "%s has no title" % path)
 		var simulator: RaceSimulator = RaceSimulator.new(_map.describe(), _make_random())
 		for race: int in RACES:
 			assert_false(simulator.run().is_empty(), path)
@@ -81,6 +82,20 @@ func test_mistakes_in_a_map_are_named() -> void:
 			as Array[String]
 		)
 	)
+
+
+## A wall's script comes last in a scene, and must not undo what was drawn.
+func test_a_wall_keeps_its_width_and_its_colour() -> void:
+	var wall: Line2D = Line2D.new()
+	wall.width = 64.0
+	wall.default_color = Color.RED
+	wall.set_script(load("res://games/horse_race/race_wall.gd"))
+	assert_eq(wall.width, 64.0)
+	assert_eq(wall.default_color, Color.RED)
+	wall.free()
+	var plain: RaceWall = RaceWall.new()
+	assert_eq(plain.width, 20.0)
+	plain.free()
 
 
 ## Moving a wall and moving its points are the same thing to the server.

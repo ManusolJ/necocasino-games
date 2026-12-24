@@ -28,6 +28,9 @@ func before_each() -> void:
 	# DevHost works out which game is running from the current scene.
 	tree.current_scene = _game
 	await frames(UNTIL_ANSWERED)
+	# It opens on any map, and these count on the horses of one.
+	_game.call("_open_map", _game.call("_find_map", "zigzag"))
+	_game.call("_prepare_bet")
 	_get_map().speed = RACE_SPEED
 	_get_map().countdown_seconds = 0.1
 

@@ -10,6 +10,7 @@ You need Godot 4.8 and this project open in it.
 1. **Scene → New Inherited Scene…** and pick `games/horse_race/race_map.tscn`.
 2. Rename the top node (`Zigzag`) and save the scene in `games/horse_race/maps/`, in snake_case:
    `zigzag.tscn`.
+3. Give the top node a **Title**, in Spanish. The player reads it when they choose the map.
 
 A map is a square of 1000×1000 units, and a horse is 68 across. Leave at least 90 between two walls if horses
 have to fit through.
@@ -24,6 +25,8 @@ have to fit through.
 - **Goal.** Move `Goal`, and change its **Radius** if you want.
 - **Looks.** Colour the walls and `Ground`, and add any other pictures you want. Only what is in `Walls` stops a
   horse.
+
+For a round peg, use a wall with two points one unit apart and a big **Width**, as in `pinball.tscn`.
 
 Some starts are always better than others. It doesn't matter: the horses are shuffled after the bets.
 
@@ -54,7 +57,8 @@ Press **F6**. The buttons on the left are only there while you make the map:
 | **Export**          | Writes the map's `.json` next to its scene                          |
 
 If something is wrong, such as a horse on a wall, it says so there. If races are too long, open a gap, bring the
-goal nearer or raise **Speed**. With **Hurry After** and **Doubling Seconds** you choose when the horses speed up,
+goal nearer or raise **Speed**. If many end in a few seconds, put something in front of the goal. The maps we have
+end in 13 to 21 seconds half of the time. With **Hurry After** and **Doubling Seconds** you choose when the horses speed up,
 and how fast.
 
 ## 5. Export it

@@ -4,6 +4,7 @@
 [ext_resource type="Script" path="res://games/horse_race/race_wall.gd" id="2_wall"]
 
 [node name="Zigzag" instance=ExtResource("1_map")]
+title = "El zigzag"
 
 [node name="Start5" type="Marker2D" parent="Starts" index="4"]
 position = Vector2(310, 780)

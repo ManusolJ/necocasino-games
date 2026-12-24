@@ -19,6 +19,11 @@ const SIZE: float = 1000.0
 const HORSE_RADIUS: float = 34.0
 const MIN_HORSES: int = 4
 const MAX_HORSES: int = 6
+## How the ones who can't win any more look.
+const OUT_ALPHA: float = 0.55
+
+## What the player reads when they choose the map, in Spanish.
+@export var title: String = ""
 
 @export_group("Pace")
 ## How far a horse goes in a second.
@@ -118,8 +123,12 @@ func change_places(horses: Array[int]) -> void:
 	for index: int in _racers.size():
 		_horses.move_child(_racers[index], index)
 		var start: Vector2 = _get_place(_starts.get_child(index) as Node2D)
+		_racers[index].look_towards(start)
+		_racers[index].pose = Racer.Pose.RUN
 		_pause.tween_property(_racers[index], "position", start, draw_seconds)
 	await _pause.finished
+
+	_pose_everyone(Racer.Pose.IDLE)
 
 
 ## Shows a race with the horses that are lined up, and returns when someone wins. After
@@ -137,6 +146,7 @@ func run(race: Dictionary) -> void:
 	await _pause.finished
 
 	started.emit()
+	_pose_everyone(Racer.Pose.RUN)
 	_music.play()
 	set_process(true)
 	await _replay.ended
@@ -162,6 +172,7 @@ func stop() -> void:
 		_pause.kill()
 	_countdown.stop()
 	_stop_music()
+	_pose_everyone(Racer.Pose.IDLE)
 	for racer: Racer in _racers:
 		racer.modulate.a = 1.0
 
@@ -273,7 +284,7 @@ func _to_point(place: Vector2) -> Dictionary:
 
 func _place_racers(gone: float) -> void:
 	for index: int in _racers.size():
-		_racers[index].position = _replay.get_place(index, gone)
+		_racers[index].move_to(_replay.get_place(index, gone))
 
 
 ## The ones who have arrived and can't win stay at the goal, out of the way.
@@ -284,14 +295,22 @@ func _send_off(gone: float) -> void:
 			and _racers[index].modulate.a == 1.0
 			and _replay.has_arrived(index, gone)
 		):
-			_racers[index].modulate.a = 0.4
+			_racers[index].modulate.a = OUT_ALPHA
+			_racers[index].pose = Racer.Pose.IDLE
 			_win.play()
 			passed_by.emit(_racers[index].horse)
 
 
 func _show_winner() -> void:
+	_pose_everyone(Racer.Pose.IDLE)
+	_racers[_replay.winner].pose = Racer.Pose.CHEER
 	for index: int in _racers.size():
-		_racers[index].modulate.a = 1.0 if index == _replay.winner else 0.4
+		_racers[index].modulate.a = 1.0 if index == _replay.winner else OUT_ALPHA
+
+
+func _pose_everyone(pose: Racer.Pose) -> void:
+	for racer: Racer in _racers:
+		racer.pose = pose
 
 
 ## Two horses who turn at once have hit each other.

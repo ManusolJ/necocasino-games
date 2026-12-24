@@ -1,0 +1,93 @@
+[gd_scene format=3 uid="uid://b7s0nfr54acsi"]
+
+[ext_resource type="PackedScene" uid="uid://dxod1rb8ruegm" path="res://games/horse_race/race_map.tscn" id="1_map"]
+[ext_resource type="Script" path="res://games/horse_race/race_wall.gd" id="2_wall"]
+
+[node name="Cat" instance=ExtResource("1_map")]
+title = "La cara de Neco"
+
+[node name="Ground" parent="." index="0"]
+color = Color(0.9529, 0.7176, 0.3961, 1)
+
+[node name="Face" type="Polygon2D" parent="." index="1"]
+color = Color(0.9843, 0.902, 0.8314, 1)
+polygon = PackedVector2Array(150, 50, 390, 200, 610, 200, 850, 50, 935, 520, 800, 850, 500, 955, 200, 850, 65, 520)
+
+[node name="Goal" parent="." index="2"]
+position = Vector2(500, 264)
+
+[node name="Start1" parent="Starts" index="0"]
+position = Vector2(320, 800)
+
+[node name="Start2" parent="Starts" index="1"]
+position = Vector2(440, 800)
+
+[node name="Start3" parent="Starts" index="2"]
+position = Vector2(560, 800)
+
+[node name="Start4" parent="Starts" index="3"]
+position = Vector2(680, 800)
+
+[node name="Start5" type="Marker2D" parent="Starts" index="4"]
+position = Vector2(450, 878)
+gizmo_extents = 34.0
+
+[node name="Start6" type="Marker2D" parent="Starts" index="5"]
+position = Vector2(550, 878)
+gizmo_extents = 34.0
+
+[node name="Border" parent="Walls" index="0"]
+default_color = Color(0.3529, 0.1647, 0.1098, 1)
+
+[node name="Head" type="Line2D" parent="Walls" index="1"]
+points = PackedVector2Array(150, 50, 390, 200, 610, 200, 850, 50, 935, 520, 800, 850, 500, 955, 200, 850, 65, 520)
+closed = true
+width = 20.0
+default_color = Color(0.3529, 0.1647, 0.1098, 1)
+joint_mode = 2
+begin_cap_mode = 2
+end_cap_mode = 2
+antialiased = true
+script = ExtResource("2_wall")
+
+[node name="Fringe" type="Line2D" parent="Walls" index="2"]
+points = PackedVector2Array(225, 360, 300, 300, 365, 370, 435, 312, 500, 375, 565, 312, 635, 370, 700, 300, 775, 360)
+width = 20.0
+default_color = Color(0.3529, 0.1647, 0.1098, 1)
+joint_mode = 2
+begin_cap_mode = 2
+end_cap_mode = 2
+antialiased = true
+script = ExtResource("2_wall")
+
+[node name="LeftEye" type="Line2D" parent="Walls" index="3"]
+points = PackedVector2Array(235, 520, 310, 460, 385, 520, 310, 580)
+closed = true
+width = 20.0
+default_color = Color(0.3529, 0.1647, 0.1098, 1)
+joint_mode = 2
+begin_cap_mode = 2
+end_cap_mode = 2
+antialiased = true
+script = ExtResource("2_wall")
+
+[node name="RightEye" type="Line2D" parent="Walls" index="4"]
+points = PackedVector2Array(765, 520, 690, 460, 615, 520, 690, 580)
+closed = true
+width = 20.0
+default_color = Color(0.3529, 0.1647, 0.1098, 1)
+joint_mode = 2
+begin_cap_mode = 2
+end_cap_mode = 2
+antialiased = true
+script = ExtResource("2_wall")
+
+[node name="Mouth" type="Line2D" parent="Walls" index="5"]
+points = PackedVector2Array(350, 670, 425, 715, 500, 665, 575, 715, 650, 670)
+width = 20.0
+default_color = Color(0.3529, 0.1647, 0.1098, 1)
+joint_mode = 2
+begin_cap_mode = 2
+end_cap_mode = 2
+antialiased = true
+script = ExtResource("2_wall")

@@ -169,6 +169,61 @@ func test_everything_fits_on_a_small_phone() -> void:
 	assert_true(side >= 180.0, "%s" % side)
 
 
+func test_the_arrows_go_through_every_map_and_back() -> void:
+	var maps: Array = Host.game["rules"]["maps"]
+	var seen: Array[String] = []
+	for index: int in maps.size():
+		_press("NextMap")
+		var rules: Dictionary = _game.get("_map_rules")
+		seen.append(rules["id"])
+		assert_eq(_get_map().scene_file_path.get_file(), "%s.tscn" % rules["id"])
+		assert_eq(_text("Title"), _get_map().title)
+		assert_eq(_game.get_node("%HorsePicker").get_child_count(), int(rules["horses"]))
+		var pays: String = Chips.describe_multiplier(roundi(rules["payoutMultiplier"] * 100.0))
+		assert_true(_text("Detail").ends_with(pays))
+	assert_eq(seen.size(), maps.size())
+	for rules: Dictionary in maps:
+		assert_true(rules["id"] in seen)
+	assert_eq(seen[-1], "zigzag")
+	_press("PreviousMap")
+	assert_eq(_game.get("_map_rules"), maps[-1])
+
+
+## The horse picked may not run on the next map.
+func test_a_map_with_fewer_horses_keeps_the_bet_in_it() -> void:
+	_pick(5)
+	while int((_game.get("_map_rules") as Dictionary)["horses"]) != 4:
+		_press("NextMap")
+	assert_true(_get_horse_button(3).button_pressed)
+	assert_true(_text("Detail").begins_with("Si gana el verde"))
+	_speed_up()
+	await _play("win")
+	assert_eq(Host.current_round["view"]["map"], _game.get("_map_rules")["id"])
+	assert_eq(_text("Detail"), "Te llevas 390 fichas")
+
+
+func test_the_map_cannot_change_during_the_race() -> void:
+	assert_true(_button("NextMap").is_visible_in_tree())
+	_press("MainButton")
+	assert_false(_button("NextMap").is_visible_in_tree())
+	await frames(UNTIL_ANSWERED)
+	assert_false(_button("NextMap").is_visible_in_tree())
+
+
+## They are never over the track, whatever the shape of the screen.
+func test_the_arrows_fit_next_to_the_track() -> void:
+	_game.set_anchors_preset(Control.PRESET_TOP_LEFT)
+	for screen: Vector2 in [Vector2(360, 500), Vector2(360, 800), Vector2(888, 500)]:
+		_game.size = screen
+		await frames(3)
+		var side: float = _get_map().scale.x * RaceMap.SIZE
+		var track: Rect2 = Rect2(_get_map().global_position, Vector2(side, side))
+		for arrow: String in ["PreviousMap", "NextMap"]:
+			var room: Rect2 = _button(arrow).get_global_rect()
+			assert_true(room.size.x >= 40.0 and room.size.y >= 40.0, "%s" % room)
+			assert_true(_game.get_global_rect().encloses(room), "%s in %s" % [room, screen])
+			assert_false(room.intersects(track), "%s over %s" % [room, track])
+
 ## What the fake server offers is written by hand.
 func test_every_map_is_offered_with_its_horses_and_the_same_return() -> void:
 	var offered: Dictionary = {}
@@ -193,6 +248,9 @@ func _open_game() -> void:
 	# DevHost works out which game is running from the current scene.
 	tree.current_scene = _game
 	await frames(UNTIL_ANSWERED)
+	# It opens on any map, and these count on the horses of one.
+	_game.call("_open_map", _game.call("_find_map", "zigzag"))
+	_game.call("_prepare_bet")
 	_speed_up()
 
 

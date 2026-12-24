@@ -53,6 +53,19 @@ func test_leaving_waits_for_the_answer_on_its_way() -> void:
 	assert_eq(_text("Title"), "Te has ido")
 
 
+## A page that stops asking for a while: the server gives the entry back and lets her go.
+func test_the_server_can_take_the_player_for_gone() -> void:
+	_restore(_make_lobby(2, 10))
+	var view: Dictionary = _make_lobby(2, 10)
+	view["phase"] = "left"
+	_settle(view, 500)
+	assert_eq(int(_game.get("_state")), IDLE)
+	assert_eq(_text("Title"), "Te has ido")
+	assert_eq(_text("Detail"), "Recuperas 500 fichas")
+	await frames(1)
+	assert_eq(_get_visible_people(), 1)
+
+
 func test_the_game_says_who_is_late_without_saying_what_the_others_picked() -> void:
 	var view: Dictionary = _make_view([3, 1, 7], [0, 0, 0], [1, 3, 5, 7])
 	_restore(view)
@@ -147,6 +160,7 @@ func test_a_fall_loses_the_entry_and_the_others_stay() -> void:
 	assert_eq(_platform().get_tiles().size(), 16)
 
 
+<<<<<<< Updated upstream
 ## Few people play at once, so the same ones sit down together again.
 func test_the_same_players_start_again_on_a_whole_platform() -> void:
 	_restore(_make_view([1, 3], [0, 0], [1, 3, 5]))
@@ -171,6 +185,26 @@ func test_a_seat_given_up_meanwhile_is_not_a_result() -> void:
 	assert_eq(int(_game.get("_state")), IDLE)
 
 
+=======
+## Friends who play again: nothing in the new table says that it isn't the last one.
+func test_the_same_players_can_play_again() -> void:
+	_restore(_make_lobby(2, 10))
+	var view: Dictionary = _make_lobby(2, 10)
+	var rival: int = 1 - int(view["you"])
+	view.merge({"phase": "over", "turn": 1, "blown": [15], "winners": [rival]}, true)
+	view["tiles"] = range(15)
+	view["players"][view["you"]].merge({"tile": 15, "fellOn": 1}, true)
+	_answer_with_the_end(view, 0)
+	await _wait(IDLE)
+	assert_eq(_get_visible_people(), 1)
+	assert_eq(_platform().get_tiles().size(), 15)
+	_answer(_make_lobby(2, 20))
+	await frames(1)
+	assert_eq(_get_visible_people(), 2, "the one who fell is back")
+	assert_eq(_platform().get_tiles().size(), 16)
+
+
+>>>>>>> Stashed changes
 ## The answer is here long before the tiles stop blowing up: nobody may know yet.
 func test_nothing_gives_the_result_away_before_the_tiles_do() -> void:
 	await _open()

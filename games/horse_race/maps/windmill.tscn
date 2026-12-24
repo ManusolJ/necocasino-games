@@ -1,0 +1,108 @@
+[gd_scene format=3 uid="uid://bcqgknfuhvte4"]
+
+[ext_resource type="PackedScene" uid="uid://dxod1rb8ruegm" path="res://games/horse_race/race_map.tscn" id="1_map"]
+[ext_resource type="Script" path="res://games/horse_race/race_wall.gd" id="2_wall"]
+
+[node name="Windmill" instance=ExtResource("1_map")]
+title = "El molino"
+
+[node name="Ground" parent="." index="0"]
+color = Color(0.8627, 0.9373, 0.8471, 1)
+
+[node name="Goal" parent="." index="1"]
+position = Vector2(500, 500)
+
+[node name="Start1" parent="Starts" index="0"]
+position = Vector2(110, 110)
+
+[node name="Start2" parent="Starts" index="1"]
+position = Vector2(890, 110)
+
+[node name="Start3" parent="Starts" index="2"]
+position = Vector2(890, 890)
+
+[node name="Start4" parent="Starts" index="3"]
+position = Vector2(110, 890)
+
+[node name="Border" parent="Walls" index="0"]
+default_color = Color(0.1843, 0.3647, 0.2275, 1)
+
+[node name="Blade1" type="Line2D" parent="Walls" index="1"]
+points = PackedVector2Array(300, 10, 300, 240, 420, 240)
+width = 20.0
+default_color = Color(0.1843, 0.3647, 0.2275, 1)
+joint_mode = 2
+begin_cap_mode = 2
+end_cap_mode = 2
+antialiased = true
+script = ExtResource("2_wall")
+
+[node name="Blade2" type="Line2D" parent="Walls" index="2"]
+points = PackedVector2Array(990, 300, 760, 300, 760, 420)
+width = 20.0
+default_color = Color(0.1843, 0.3647, 0.2275, 1)
+joint_mode = 2
+begin_cap_mode = 2
+end_cap_mode = 2
+antialiased = true
+script = ExtResource("2_wall")
+
+[node name="Blade3" type="Line2D" parent="Walls" index="3"]
+points = PackedVector2Array(700, 990, 700, 760, 580, 760)
+width = 20.0
+default_color = Color(0.1843, 0.3647, 0.2275, 1)
+joint_mode = 2
+begin_cap_mode = 2
+end_cap_mode = 2
+antialiased = true
+script = ExtResource("2_wall")
+
+[node name="Blade4" type="Line2D" parent="Walls" index="4"]
+points = PackedVector2Array(10, 700, 240, 700, 240, 580)
+width = 20.0
+default_color = Color(0.1843, 0.3647, 0.2275, 1)
+joint_mode = 2
+begin_cap_mode = 2
+end_cap_mode = 2
+antialiased = true
+script = ExtResource("2_wall")
+
+[node name="Hub1" type="Line2D" parent="Walls" index="5"]
+points = PackedVector2Array(330, 500, 333, 469, 341, 440, 355, 412, 373, 387, 395, 366)
+width = 20.0
+default_color = Color(0.1843, 0.3647, 0.2275, 1)
+joint_mode = 2
+begin_cap_mode = 2
+end_cap_mode = 2
+antialiased = true
+script = ExtResource("2_wall")
+
+[node name="Hub2" type="Line2D" parent="Walls" index="6"]
+points = PackedVector2Array(500, 330, 531, 333, 560, 341, 588, 355, 613, 373, 634, 395)
+width = 20.0
+default_color = Color(0.1843, 0.3647, 0.2275, 1)
+joint_mode = 2
+begin_cap_mode = 2
+end_cap_mode = 2
+antialiased = true
+script = ExtResource("2_wall")
+
+[node name="Hub3" type="Line2D" parent="Walls" index="7"]
+points = PackedVector2Array(670, 500, 667, 531, 659, 560, 645, 588, 627, 613, 605, 634)
+width = 20.0
+default_color = Color(0.1843, 0.3647, 0.2275, 1)
+joint_mode = 2
+begin_cap_mode = 2
+end_cap_mode = 2
+antialiased = true
+script = ExtResource("2_wall")
+
+[node name="Hub4" type="Line2D" parent="Walls" index="8"]
+points = PackedVector2Array(500, 670, 469, 667, 440, 659, 412, 645, 387, 627, 366, 605)
+width = 20.0
+default_color = Color(0.1843, 0.3647, 0.2275, 1)
+joint_mode = 2
+begin_cap_mode = 2
+end_cap_mode = 2
+antialiased = true
+script = ExtResource("2_wall")

@@ -1,0 +1,46 @@
+[gd_scene format=3 uid="uid://yn220qhjwjym"]
+
+[ext_resource type="PackedScene" uid="uid://dxod1rb8ruegm" path="res://games/horse_race/race_map.tscn" id="1_map"]
+[ext_resource type="Script" path="res://games/horse_race/race_wall.gd" id="2_wall"]
+
+[node name="Spiral" instance=ExtResource("1_map")]
+title = "La espiral"
+
+[node name="Ground" parent="." index="0"]
+color = Color(0.8392, 0.9098, 0.9529, 1)
+
+[node name="Goal" parent="." index="1"]
+position = Vector2(570, 500)
+
+[node name="Start1" parent="Starts" index="0"]
+position = Vector2(90, 790)
+
+[node name="Start2" parent="Starts" index="1"]
+position = Vector2(200, 790)
+
+[node name="Start3" parent="Starts" index="2"]
+position = Vector2(310, 790)
+
+[node name="Start4" parent="Starts" index="3"]
+position = Vector2(90, 900)
+
+[node name="Start5" type="Marker2D" parent="Starts" index="4"]
+position = Vector2(200, 900)
+gizmo_extents = 34.0
+
+[node name="Start6" type="Marker2D" parent="Starts" index="5"]
+position = Vector2(310, 900)
+gizmo_extents = 34.0
+
+[node name="Border" parent="Walls" index="0"]
+default_color = Color(0.1373, 0.2235, 0.3569, 1)
+
+[node name="Coil" type="Line2D" parent="Walls" index="1"]
+points = PackedVector2Array(10, 700, 700, 700, 700, 300, 300, 300)
+width = 20.0
+default_color = Color(0.1373, 0.2235, 0.3569, 1)
+joint_mode = 2
+begin_cap_mode = 2
+end_cap_mode = 2
+antialiased = true
+script = ExtResource("2_wall")

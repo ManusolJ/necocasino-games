@@ -1,19 +1,29 @@
 [gd_scene format=3 uid="uid://csoigxq84ad6w"]
 
 [ext_resource type="Script" path="res://games/horse_race/racer.gd" id="1_script"]
+[ext_resource type="Texture2D" uid="uid://xxlqv3bg6aks" path="res://games/horse_race/skins.png" id="2_skins"]
 
 [node name="Racer" type="Node2D"]
 z_index = 2
 script = ExtResource("1_script")
 
+[node name="Body" type="Sprite2D" parent="."]
+unique_name_in_owner = true
+texture_filter = 4
+texture = ExtResource("2_skins")
+hframes = 15
+vframes = 6
+
 [node name="Number" type="Label" parent="."]
 unique_name_in_owner = true
-offset_left = -34.0
-offset_top = -34.0
-offset_right = 34.0
-offset_bottom = 34.0
+offset_left = -3.0
+offset_top = 2.0
+offset_right = 49.0
+offset_bottom = 54.0
+theme_override_colors/font_outline_color = Color(1, 1, 1, 1)
+theme_override_constants/outline_size = 12
 theme_override_colors/font_color = Color(0.101960786, 0.0627451, 0.21960784, 1)
-theme_override_font_sizes/font_size = 40
+theme_override_font_sizes/font_size = 34
 horizontal_alignment = 1
 vertical_alignment = 1
 
@@ -21,9 +31,9 @@ vertical_alignment = 1
 unique_name_in_owner = true
 z_index = -1
 offset_left = -200.0
-offset_top = -122.0
+offset_top = -96.0
 offset_right = 200.0
-offset_bottom = -70.0
+offset_bottom = -44.0
 theme_override_colors/font_color = Color(0.101960786, 0.0627451, 0.21960784, 1)
 theme_override_colors/font_outline_color = Color(0.9647059, 0.8901961, 0.77254903, 1)
 theme_override_constants/outline_size = 14

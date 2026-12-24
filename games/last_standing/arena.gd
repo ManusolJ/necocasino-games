@@ -43,6 +43,8 @@ var _names: Array[String] = []
 ## The last game is still on the platform, with holes in it and people missing.
 var _is_over: bool = false
 var _you: int = 0
+## What is on the platform is a game that has ended.
+var _is_over: bool = false
 var _shake: Tween
 
 @onready var _world: Control = %World
@@ -73,6 +75,7 @@ func show_alone() -> void:
 	_names = []
 	_is_over = false
 	_you = 0
+	_is_over = false
 	_dress_everyone()
 	_place_everyone()
 
@@ -91,6 +94,9 @@ func show_view(view: Dictionary) -> void:
 ## The ones who have come since the last view fall from the sky onto their first tile. If someone
 ## has gone, the others stay as they are.
 func welcome(view: Dictionary) -> void:
+	if _is_over:
+		# The same players may be back, and then the names wouldn't tell one game from the other.
+		show_alone()
 	var before: Array[String] = _names.duplicate()
 	var names: Array[String] = _read_names(view)
 	if names == before and not _is_over:

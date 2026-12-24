@@ -20,7 +20,26 @@ unique_name_in_owner = true
 layout_mode = 2
 mouse_filter = 2
 
-[node name="RoomBoard" type="VBoxContainer" parent="Column/Stage" index="1"]
+[node name="MapArrows" type="Control" parent="Column/Stage" index="1"]
+unique_name_in_owner = true
+layout_mode = 2
+mouse_filter = 2
+
+[node name="PreviousMap" type="Button" parent="Column/Stage/MapArrows" index="0"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(44, 56)
+layout_mode = 0
+tooltip_text = "Mapa anterior"
+text = "‹"
+
+[node name="NextMap" type="Button" parent="Column/Stage/MapArrows" index="1"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(44, 56)
+layout_mode = 0
+tooltip_text = "Mapa siguiente"
+text = "›"
+
+[node name="RoomBoard" type="VBoxContainer" parent="Column/Stage" index="2"]
 unique_name_in_owner = true
 visible = false
 custom_minimum_size = Vector2(320, 0)

@@ -241,7 +241,7 @@ func _go_idle() -> void:
 	_set_state(State.IDLE)
 
 
-## The player has gone, or the server has given up her seat because the game had stopped asking.
+## The player went before the start, or the server took her for gone.
 func _show_left(game_round: Dictionary) -> void:
 	_go_idle()
 	_say("Te has ido", "Recuperas %s" % Chips.describe(game_round["prizeChips"]))

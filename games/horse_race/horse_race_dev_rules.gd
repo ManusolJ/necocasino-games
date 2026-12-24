@@ -11,7 +11,15 @@ const NAME: String = "Carrera de caballos"
 const TYPE: String = "chance"
 ## A map pays 97.5 % of its number of horses, without going over two decimals.
 const RULES: Dictionary = {
-	"maps": [{"id": "zigzag", "horses": 6, "payoutMultiplier": 5.85}],
+	"maps":
+	[
+		{"id": "zigzag", "horses": 6, "payoutMultiplier": 5.85},
+		{"id": "spiral", "horses": 6, "payoutMultiplier": 5.85},
+		{"id": "windmill", "horses": 4, "payoutMultiplier": 3.9},
+		{"id": "pinball", "horses": 5, "payoutMultiplier": 4.87},
+		{"id": "cat", "horses": 6, "payoutMultiplier": 5.85},
+		{"id": "hourglass", "horses": 5, "payoutMultiplier": 4.87},
+	],
 	"room": {"maxEntryChips": 10000, "waitSeconds": 1.5},
 }
 ## The part of the bets that goes to the pot of a room, in thousandths.

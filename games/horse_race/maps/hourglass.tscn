@@ -1,0 +1,95 @@
+[gd_scene format=3 uid="uid://cadiic14q517v"]
+
+[ext_resource type="PackedScene" uid="uid://dxod1rb8ruegm" path="res://games/horse_race/race_map.tscn" id="1_map"]
+[ext_resource type="Script" path="res://games/horse_race/race_wall.gd" id="2_wall"]
+
+[node name="Hourglass" instance=ExtResource("1_map")]
+title = "El reloj de arena"
+
+[node name="Ground" parent="." index="0"]
+color = Color(0.9686, 0.8627, 0.8235, 1)
+
+[node name="Goal" parent="." index="1"]
+position = Vector2(500, 100)
+
+[node name="Start1" parent="Starts" index="0"]
+position = Vector2(140, 900)
+
+[node name="Start2" parent="Starts" index="1"]
+position = Vector2(320, 900)
+
+[node name="Start3" parent="Starts" index="2"]
+position = Vector2(500, 900)
+
+[node name="Start4" parent="Starts" index="3"]
+position = Vector2(680, 900)
+
+[node name="Start5" type="Marker2D" parent="Starts" index="4"]
+position = Vector2(860, 900)
+gizmo_extents = 34.0
+
+[node name="Border" parent="Walls" index="0"]
+default_color = Color(0.4196, 0.2667, 0.1373, 1)
+
+[node name="Left" type="Line2D" parent="Walls" index="1"]
+points = PackedVector2Array(10, 250, 420, 500, 10, 750)
+width = 20.0
+default_color = Color(0.4196, 0.2667, 0.1373, 1)
+joint_mode = 2
+begin_cap_mode = 2
+end_cap_mode = 2
+antialiased = true
+script = ExtResource("2_wall")
+
+[node name="Right" type="Line2D" parent="Walls" index="2"]
+points = PackedVector2Array(990, 250, 580, 500, 990, 750)
+width = 20.0
+default_color = Color(0.4196, 0.2667, 0.1373, 1)
+joint_mode = 2
+begin_cap_mode = 2
+end_cap_mode = 2
+antialiased = true
+script = ExtResource("2_wall")
+
+[node name="Sand" type="Line2D" parent="Walls" index="3"]
+points = PackedVector2Array(390, 270, 500, 225, 610, 270)
+width = 20.0
+default_color = Color(0.4196, 0.2667, 0.1373, 1)
+joint_mode = 2
+begin_cap_mode = 2
+end_cap_mode = 2
+antialiased = true
+script = ExtResource("2_wall")
+
+[node name="Peg1" type="Line2D" parent="Walls" index="4"]
+points = PackedVector2Array(500, 660, 501, 660)
+width = 70.0
+default_color = Color(0.4196, 0.2667, 0.1373, 1)
+joint_mode = 2
+begin_cap_mode = 2
+end_cap_mode = 2
+round_precision = 24
+antialiased = true
+script = ExtResource("2_wall")
+
+[node name="Peg2" type="Line2D" parent="Walls" index="5"]
+points = PackedVector2Array(330, 780, 331, 780)
+width = 50.0
+default_color = Color(0.4196, 0.2667, 0.1373, 1)
+joint_mode = 2
+begin_cap_mode = 2
+end_cap_mode = 2
+round_precision = 24
+antialiased = true
+script = ExtResource("2_wall")
+
+[node name="Peg3" type="Line2D" parent="Walls" index="6"]
+points = PackedVector2Array(670, 780, 671, 780)
+width = 50.0
+default_color = Color(0.4196, 0.2667, 0.1373, 1)
+joint_mode = 2
+begin_cap_mode = 2
+end_cap_mode = 2
+round_precision = 24
+antialiased = true
+script = ExtResource("2_wall")

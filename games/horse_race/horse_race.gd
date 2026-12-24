@@ -46,6 +46,8 @@ const MAP_PATH: String = "res://games/horse_race/maps/%s.tscn"
 
 ## From this width the controls share one row, as on a desktop.
 @export var wide_layout_width: float = 640.0
+## Between the track and the arrows that change the map.
+@export var arrow_margin: float = 8.0
 
 var _state: State = State.BETTING
 ## The round on the track, or 0 when there is none.
@@ -71,6 +73,9 @@ var _is_moving: bool = false
 @onready var _back: Button = %BackButton
 @onready var _win_sound: AudioStreamPlayer = %WinSound
 @onready var _track: Control = %Track
+@onready var _arrows: Control = %MapArrows
+@onready var _previous_map: Button = %PreviousMap
+@onready var _next_map: Button = %NextMap
 @onready var _board: RoomBoard = %RoomBoard
 @onready var _horses: HorsePicker = %HorsePicker
 @onready var _code_pad: CodePad = %CodePad
@@ -85,6 +90,8 @@ func _ready() -> void:
 	_main.pressed.connect(_on_main_pressed)
 	_side.pressed.connect(_on_side_pressed)
 	_back.pressed.connect(_on_back_pressed)
+	_previous_map.pressed.connect(_change_map.bind(-1))
+	_next_map.pressed.connect(_change_map.bind(1))
 	_horses.horse_changed.connect(_on_horse_changed)
 	_code_pad.code_changed.connect(func(_code: String) -> void: _show_code())
 	_code_pad.code_completed.connect(_join)
@@ -154,6 +161,17 @@ func _on_horse_changed(horse: int) -> void:
 		_prepare_bet()
 	elif _has_bet():
 		_move(BET, {"horse": horse})
+
+
+## Goes on to another map, to bet alone or for a new room.
+func _change_map(step: int) -> void:
+	var maps: Array = _get_known_maps()
+	_open_map(maps[posmod(maps.find(_map_rules) + step, maps.size())])
+	if _state == State.BETTING:
+		_prepare_bet()
+	else:
+		_line_up()
+	_say(_map.title, _detail.text)
 
 
 func _open_menu() -> void:
@@ -321,13 +339,15 @@ func _show_left(game_round: Dictionary) -> void:
 	)
 
 
-## The maps this build has: the server can already have a newer one.
 func _choose_map() -> Dictionary:
-	var known: Array = Host.game["rules"]["maps"].filter(
+	return _get_known_maps().pick_random()
+
+
+## The maps this build has: the server can already have a newer one.
+func _get_known_maps() -> Array:
+	return Host.game["rules"]["maps"].filter(
 		func(rules: Dictionary) -> bool: return ResourceLoader.exists(MAP_PATH % rules["id"])
 	)
-
-	return known.pick_random()
 
 
 func _find_map(id: String) -> Dictionary:
@@ -454,6 +474,8 @@ func _refresh_controls() -> void:
 	_panel.visible = _state != State.RACING
 	_board.visible = _state == State.LOBBY
 	_track.visible = _state != State.LOBBY
+	_arrows.visible = _state in [State.BETTING, State.MENU] and _get_known_maps().size() > 1
+	_fit_map()
 	_code_pad.visible = _state == State.TYPING
 	_horses.visible = is_alone or _state in [State.LOBBY, State.PAYING]
 	_horses.disabled = _state not in [State.BETTING, State.LOBBY] or _is_moving
@@ -522,9 +544,22 @@ func _can_pay(chips: int) -> bool:
 	return Host.chips >= chips
 
 
+## The arrows are next to the track, which leaves them room while they are there.
 func _fit_map() -> void:
-	if _map:
-		_map.fit(Rect2(Vector2.ZERO, _track.size))
+	if not _map:
+		return
+
+	var room: Rect2 = Rect2(Vector2.ZERO, _track.size)
+	if _arrows.visible:
+		var aside: float = _next_map.size.x + arrow_margin
+		room = room.grow_individual(-aside, 0.0, -aside, 0.0)
+	_map.fit(room)
+
+	var side: float = _map.scale.x * RaceMap.SIZE
+	var middle: float = (_track.size.y - _next_map.size.y) / 2.0
+	var left: float = _map.position.x - arrow_margin - _previous_map.size.x
+	_previous_map.position = Vector2(left, middle)
+	_next_map.position = Vector2(_map.position.x + side + arrow_margin, middle)
 
 
 func _fit_layout() -> void:

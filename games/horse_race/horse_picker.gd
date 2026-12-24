@@ -63,3 +63,5 @@ func _refresh() -> void:
 		button.set_pressed_no_signal(button.get_index() == horse)
 		button.disabled = disabled
 		button.modulate.a = 0.5 if disabled and not button.button_pressed else 1.0
+		var racer: Racer = button.get_child(0)
+		racer.pose = Racer.Pose.CHEER if button.button_pressed else Racer.Pose.IDLE
