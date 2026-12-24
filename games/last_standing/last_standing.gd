@@ -130,8 +130,7 @@ func _on_round_received(game_round: Dictionary) -> void:
 	var view: Dictionary = game_round["view"]
 	_read_clock(view)
 	if view["phase"] == LEFT:
-		_invite()
-		_say("Te has ido", "Recuperas %s" % Chips.describe(game_round["prizeChips"]))
+		_show_left(game_round)
 	elif view["phase"] == WAITING:
 		_arena.welcome(view)
 		_wait_for_players(view)
@@ -156,6 +155,9 @@ func _on_request_failed(_code: String) -> void:
 		else:
 			_pick_up_round()
 	elif _round_id != 0 and Host.current_round.get("id") == _round_id:
+		if Host.current_round["view"]["phase"] == LEFT:
+			_show_left(Host.current_round)
+			return
 		_arena.show_view(Host.current_round["view"])
 		_show_result(Host.current_round)
 	else:
@@ -186,6 +188,11 @@ func _invite() -> void:
 	_arena.show_alone()
 	_say("¿Te subes, nya?", "La última en pie se lleva el bote")
 	_set_state(State.IDLE)
+
+
+func _show_left(game_round: Dictionary) -> void:
+	_invite()
+	_say("Te has ido", "Recuperas %s" % Chips.describe(game_round["prizeChips"]))
 
 
 func _wait_for_players(view: Dictionary) -> void:

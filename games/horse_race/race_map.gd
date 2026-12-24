@@ -9,6 +9,8 @@ extends Node2D
 
 ## The countdown is over and the horses leave.
 signal started
+## A horse got to the goal and couldn't win: `horse` is her place in `Racer.COLORS`.
+signal passed_by(horse: int)
 
 const RACER: PackedScene = preload("res://games/horse_race/racer.tscn")
 ## Opens when the map runs on its own (F6). It isn't in a release (export_presets.cfg).
@@ -62,6 +64,7 @@ func _process(delta: float) -> void:
 	var gone: float = minf(_pace.get_distance_at(_seconds), _replay.distance)
 	_play_turns(_replay.advance(gone))
 	_place_racers(gone)
+	_send_off(gone)
 	if _seconds >= hurry_after and _hurry_music.stream and not _hurry_music.playing:
 		_music.stop()
 		_hurry_music.play()
@@ -95,6 +98,12 @@ func line_up(horses: Array[int]) -> void:
 func mark(horse: int) -> void:
 	for racer: Racer in _racers:
 		racer.is_marked = racer.horse == horse
+
+
+## Writes over each horse who has bet on her. `names` has one for each horse, in `Racer.COLORS`' order.
+func name_backers(names: Array[String]) -> void:
+	for racer: Racer in _racers:
+		racer.caption = names[racer.horse]
 
 
 ## Moves the horses that are lined up to other starting places, in the order of `horses`, and returns
@@ -265,6 +274,19 @@ func _to_point(place: Vector2) -> Dictionary:
 func _place_racers(gone: float) -> void:
 	for index: int in _racers.size():
 		_racers[index].position = _replay.get_place(index, gone)
+
+
+## The ones who have arrived and can't win stay at the goal, out of the way.
+func _send_off(gone: float) -> void:
+	for index: int in _racers.size():
+		if (
+			index != _replay.winner
+			and _racers[index].modulate.a == 1.0
+			and _replay.has_arrived(index, gone)
+		):
+			_racers[index].modulate.a = 0.4
+			_win.play()
+			passed_by.emit(_racers[index].horse)
 
 
 func _show_winner() -> void:

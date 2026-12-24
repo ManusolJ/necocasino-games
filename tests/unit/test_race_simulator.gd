@@ -34,6 +34,23 @@ func test_the_winner_is_the_only_one_at_the_goal() -> void:
 			assert_eq(to_goal < RADIUS + GOAL_RADIUS + 2.0, horse == race["winner"])
 
 
+## Whoever can't win waits at the goal, and the others can go through her.
+func test_the_race_goes_on_until_someone_who_can_win_arrives() -> void:
+	var arrived_before: int = 0
+	for race_seed: int in SEEDS:
+		var race: Dictionary = _run_race(_make_map([]), race_seed, [0, 2])
+		assert_true(race["winner"] in [0, 2])
+		for horse: int in 4:
+			var last: Array = race["paths"][horse][-1]
+			var has_arrived: bool = last[0] < race["distance"]
+			arrived_before += int(has_arrived)
+			assert_false(has_arrived and horse in [0, 2])
+			var to_goal: float = Vector2(last[1], last[2]).distance_to(Vector2(900, 100))
+			var is_there: bool = to_goal < RADIUS + GOAL_RADIUS + 2.0
+			assert_eq(is_there, has_arrived or horse == race["winner"])
+	assert_true(arrived_before > 0)
+
+
 func test_horses_never_overlap() -> void:
 	for race: Dictionary in _run_races(_make_map([])):
 		var replay: RaceReplay = RaceReplay.new(race)
@@ -94,7 +111,7 @@ func _run_races(map: Dictionary) -> Array[Dictionary]:
 	return races
 
 
-func _run_race(map: Dictionary, race_seed: int) -> Dictionary:
+func _run_race(map: Dictionary, race_seed: int, can_win: Array[int] = []) -> Dictionary:
 	var random: RandomNumberGenerator = RandomNumberGenerator.new()
 	random.seed = race_seed
-	return RaceSimulator.new(map, random).run()
+	return RaceSimulator.new(map, random).run(can_win)

@@ -92,6 +92,14 @@ static func act(
 ) -> Dictionary:
 ```
 
+**Games played with others.** Nobody tells a game that someone else has done something. While it waits, it asks with
+`Host.act("wait")` every `waitSeconds`, which the server answers without counting it as a move. `Host.act()` does
+nothing while another answer is on its way, so keep what the player pressed meanwhile and send it next, as `_move()`
+in `games/horse_race/horse_race.gd` does. In the API, the players share a table: such a game's rules also implement
+`TableRules`, and `TableService` looks after who sits where. For a room with a code, `shared/code_pad.gd` has the keys
+to type it. The [protocol](protocol.md#open-act-and-round) has both kinds: the last one standing, with whoever comes,
+and the horse race, in a room.
+
 **What the player must not see** (the deck, the mines) never goes in the view, in the dev rules or in the
 API: anyone can read it in their browser. In the dev rules, keep it in a `static var`. In the API, `open()`
 and `act()` return everything the round has to remember, and `view()` returns only what the player may
