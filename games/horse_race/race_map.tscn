@@ -1,0 +1,85 @@
+[gd_scene format=3 uid="uid://dxod1rb8ruegm"]
+
+[ext_resource type="Script" path="res://games/horse_race/race_map.gd" id="1_script"]
+[ext_resource type="Script" path="res://games/horse_race/race_wall.gd" id="2_wall"]
+[ext_resource type="Script" path="res://games/horse_race/race_goal.gd" id="3_goal"]
+[ext_resource type="AudioStream" path="res://games/horse_race/countdown.wav" id="4_countdown"]
+[ext_resource type="AudioStream" path="res://games/horse_race/bounce.wav" id="5_bounce"]
+[ext_resource type="AudioStream" path="res://games/horse_race/crash.wav" id="6_crash"]
+[ext_resource type="AudioStream" path="res://games/horse_race/finish.wav" id="7_finish"]
+
+[node name="RaceMap" type="Node2D"]
+script = ExtResource("1_script")
+
+[node name="Ground" type="Polygon2D" parent="."]
+color = Color(0.9647059, 0.8901961, 0.77254903, 1)
+polygon = PackedVector2Array(0, 0, 1000, 0, 1000, 1000, 0, 1000)
+
+[node name="Goal" type="Node2D" parent="."]
+unique_name_in_owner = true
+position = Vector2(910, 90)
+script = ExtResource("3_goal")
+
+[node name="Starts" type="Node2D" parent="."]
+unique_name_in_owner = true
+
+[node name="Start1" type="Marker2D" parent="Starts"]
+position = Vector2(90, 780)
+gizmo_extents = 34.0
+
+[node name="Start2" type="Marker2D" parent="Starts"]
+position = Vector2(200, 780)
+gizmo_extents = 34.0
+
+[node name="Start3" type="Marker2D" parent="Starts"]
+position = Vector2(90, 900)
+gizmo_extents = 34.0
+
+[node name="Start4" type="Marker2D" parent="Starts"]
+position = Vector2(200, 900)
+gizmo_extents = 34.0
+
+[node name="Walls" type="Node2D" parent="."]
+unique_name_in_owner = true
+
+[node name="Border" type="Line2D" parent="Walls"]
+points = PackedVector2Array(10, 10, 990, 10, 990, 990, 10, 990)
+closed = true
+width = 20.0
+default_color = Color(0.2901961, 0.11372549, 0.2, 1)
+joint_mode = 2
+begin_cap_mode = 2
+end_cap_mode = 2
+antialiased = true
+script = ExtResource("2_wall")
+
+[node name="Horses" type="Node2D" parent="."]
+unique_name_in_owner = true
+
+[node name="Music" type="AudioStreamPlayer" parent="."]
+unique_name_in_owner = true
+
+[node name="HurryMusic" type="AudioStreamPlayer" parent="."]
+unique_name_in_owner = true
+
+[node name="Countdown" type="AudioStreamPlayer" parent="."]
+unique_name_in_owner = true
+stream = ExtResource("4_countdown")
+volume_db = -6.0
+
+[node name="Bounce" type="AudioStreamPlayer" parent="."]
+unique_name_in_owner = true
+stream = ExtResource("5_bounce")
+volume_db = -12.0
+max_polyphony = 4
+
+[node name="Crash" type="AudioStreamPlayer" parent="."]
+unique_name_in_owner = true
+stream = ExtResource("6_crash")
+volume_db = -8.0
+max_polyphony = 4
+
+[node name="Win" type="AudioStreamPlayer" parent="."]
+unique_name_in_owner = true
+stream = ExtResource("7_finish")
+volume_db = -8.0

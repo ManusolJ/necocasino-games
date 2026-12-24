@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="320" height="180" viewBox="0 0 320 180" fill="none">
+  <circle cx="160" cy="68" r="75" stroke="#C4A265" stroke-width="1.5" opacity="0.4"/>
+  <circle cx="160" cy="68" r="104" stroke="#C4A265" stroke-width="1.5" opacity="0.25"/>
+  <path d="M52 112 88 76 124 112 160 58" stroke="#C4A265" stroke-width="2.5" stroke-dasharray="2 9" stroke-linecap="round"/>
+  <path d="M70 62 104 28 146 66" stroke="#C4A265" stroke-width="2.5" stroke-dasharray="2 9" stroke-linecap="round"/>
+  <path d="M40 126H214" stroke="#C4A265" stroke-width="7" stroke-linecap="round"/>
+  <path d="M120 12H286" stroke="#C4A265" stroke-width="7" stroke-linecap="round"/>
+  <g stroke="#1A1038" stroke-width="4">
+    <circle cx="160" cy="58" r="21" fill="#F0403C"/>
+    <circle cx="150" cy="98" r="17" fill="#4C7CF4"/>
+    <circle cx="68" cy="60" r="17" fill="#FFD35C"/>
+  </g>
+  <g transform="translate(236 62)">
+    <circle r="29" fill="#EEF0FF" stroke="#C4A265" stroke-width="5"/>
+    <path d="M-10 -20H0V-10H-10ZM10 -20V-10H0V0H-10V-10H-20V0H-10V10H-20C-17 15 -14 18 -10 20V10H0V20H10V10H20V0H10V-10H20C17 -15 14 -18 10 -20ZM0 0H10V10H0Z" fill="#1A1038" fill-rule="evenodd"/>
+  </g>
+</svg>
