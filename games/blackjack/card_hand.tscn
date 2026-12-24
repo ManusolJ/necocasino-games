@@ -1,0 +1,45 @@
+[gd_scene format=3 uid="uid://bkn7sq3n14nyo"]
+
+[ext_resource type="Script" uid="uid://cfcgm721onmu8" path="res://games/blackjack/card_hand.gd" id="1_script"]
+
+[node name="CardHand" type="Control" unique_id=86012602]
+custom_minimum_size = Vector2(160, 56)
+layout_mode = 3
+anchors_preset = 0
+offset_right = 212.0
+offset_bottom = 100.0
+mouse_filter = 2
+script = ExtResource("1_script")
+
+[node name="Total" type="Panel" parent="." unique_id=1622270823]
+unique_name_in_owner = true
+layout_mode = 0
+offset_right = 40.0
+offset_bottom = 32.0
+mouse_filter = 2
+theme_type_variation = &"Handle"
+
+[node name="NameLabel" type="Label" parent="Total" unique_id=1530442871]
+unique_name_in_owner = true
+layout_mode = 1
+anchors_preset = -1
+anchor_right = 1.0
+offset_left = -10.0
+offset_top = -20.0
+offset_right = 10.0
+grow_horizontal = 2
+grow_vertical = 0
+theme_type_variation = &"MutedLabel"
+horizontal_alignment = 1
+
+[node name="TotalLabel" type="Label" parent="Total" unique_id=2097169413]
+unique_name_in_owner = true
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+text = "21"
+horizontal_alignment = 1
+vertical_alignment = 1

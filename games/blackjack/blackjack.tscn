@@ -1,0 +1,134 @@
+[gd_scene format=3 uid="uid://cjd7uapjxder7"]
+
+[ext_resource type="PackedScene" uid="uid://rc3rao6genu2" path="res://shared/one_step_game.tscn" id="1_base"]
+[ext_resource type="Script" uid="uid://b5ip0tiyfdacp" path="res://games/blackjack/blackjack.gd" id="2_script"]
+[ext_resource type="PackedScene" uid="uid://drq4tdgo804p1" path="res://games/blackjack/dealer.tscn" id="3_dealer"]
+[ext_resource type="PackedScene" uid="uid://bkn7sq3n14nyo" path="res://games/blackjack/card_hand.tscn" id="4_hand"]
+[ext_resource type="Script" uid="uid://wk814gd1bvdv" path="res://games/blackjack/giant_neco.gd" id="5_giant"]
+[ext_resource type="SpriteFrames" uid="uid://c5hk2vsnp1uxr" path="res://games/blackjack/dealer/dealer_frames.tres" id="6_frames"]
+[ext_resource type="AudioStream" uid="uid://c17o5nsxjdsfy" path="res://games/blackjack/card.wav" id="7_card"]
+[ext_resource type="Script" uid="uid://ctkx1pfx18jg7" path="res://games/blackjack/curtain.gd" id="8_curtain"]
+[ext_resource type="Script" uid="uid://1exa02qsx4hm" path="res://games/blackjack/card_table.gd" id="9_table"]
+
+[node name="Blackjack" unique_id=1723893024 instance=ExtResource("1_base")]
+script = ExtResource("2_script")
+
+[node name="Room" type="Control" parent="Column/Stage" index="0" unique_id=1935881150]
+layout_mode = 2
+mouse_filter = 2
+
+[node name="Behind" type="Control" parent="Column/Stage/Room" index="0" unique_id=1460938127]
+clip_contents = true
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+
+[node name="Curtain" type="Control" parent="Column/Stage/Room/Behind" index="0" unique_id=1884214557]
+layout_mode = 1
+anchors_preset = -1
+anchor_right = 1.0
+anchor_bottom = 0.6
+grow_horizontal = 2
+mouse_filter = 2
+script = ExtResource("8_curtain")
+
+[node name="Dealer" parent="Column/Stage/Room/Behind" index="1" unique_id=1087076755 instance=ExtResource("3_dealer")]
+unique_name_in_owner = true
+layout_mode = 1
+anchors_preset = -1
+anchor_right = 1.0
+anchor_bottom = 0.44
+offset_right = 0.0
+offset_bottom = 0.0
+grow_horizontal = 2
+
+[node name="CardTable" type="Control" parent="Column/Stage/Room" index="1" unique_id=686686113]
+layout_mode = 1
+anchors_preset = -1
+anchor_top = 0.44
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+script = ExtResource("9_table")
+
+[node name="Hands" type="BoxContainer" parent="Column/Stage/Room" index="2" unique_id=1725531883]
+unique_name_in_owner = true
+layout_mode = 1
+anchors_preset = -1
+anchor_top = 0.44
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 8.0
+offset_top = 22.0
+offset_right = -8.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/separation = 6
+vertical = true
+
+[node name="DealerHand" parent="Column/Stage/Room/Hands" index="0" unique_id=886958013 instance=ExtResource("4_hand")]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 3
+player_name = "Neco-Arc"
+
+[node name="PlayerHand" parent="Column/Stage/Room/Hands" index="1" unique_id=1123673642 instance=ExtResource("4_hand")]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 3
+player_name = "Tú"
+
+[node name="Giant" type="Control" parent="Column/Stage" index="1" unique_id=1967074643]
+unique_name_in_owner = true
+clip_contents = true
+layout_mode = 2
+mouse_filter = 2
+script = ExtResource("5_giant")
+
+[node name="GiantSprite" type="AnimatedSprite2D" parent="Column/Stage/Giant" index="0" unique_id=2091153786]
+unique_name_in_owner = true
+texture_filter = 1
+sprite_frames = ExtResource("6_frames")
+animation = &"giant"
+
+[node name="Actions" type="HBoxContainer" parent="Column/Panel/Controls" index="2" unique_id=1406885884]
+unique_name_in_owner = true
+visible = false
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 8
+theme_override_constants/separation = 8
+
+[node name="Hit" type="Button" parent="Column/Panel/Controls/Actions" index="0" unique_id=2022146321]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(0, 48)
+layout_mode = 2
+size_flags_horizontal = 3
+theme_type_variation = &"PrimaryButton"
+text = "Pedir"
+
+[node name="Stand" type="Button" parent="Column/Panel/Controls/Actions" index="1" unique_id=1353949888]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(0, 48)
+layout_mode = 2
+size_flags_horizontal = 3
+text = "Plantarse"
+
+[node name="Double" type="Button" parent="Column/Panel/Controls/Actions" index="2" unique_id=949240925]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(0, 48)
+layout_mode = 2
+size_flags_horizontal = 3
+text = "Doblar"
+
+[node name="CardSound" type="AudioStreamPlayer" parent="." index="3" unique_id=1247679436]
+unique_name_in_owner = true
+stream = ExtResource("7_card")

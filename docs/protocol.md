@@ -172,9 +172,23 @@ a round. `load`: something didn't download, or this build doesn't have the game.
 | ----------- | ----------------------------------------------------- | -------------------------- | ------------------------------------------- |
 | `coin_toss` | `{ "call": "heads" or "tails" }`                      | none: it settles on `open` | `{ "call", "side" }`                        |
 | `dice`      | `{ "target": 5..95, "direction": "over" or "under" }` | none: it settles on `open` | `{ "target", "direction", "roll": 1..100 }` |
+| `blackjack` | `{}`                                                  | `hit`, `stand`, `double`   | `{ "player", "dealer", "actions", "outcome" }` |
 
 A new game defines its opening `input`, its actions and its `view` here before it is built.
 Dice wins when `roll > target` (over) or `roll <= target` (under).
+
+Blackjack, whose `rules` are `{ "blackjackMultiplier": 2.5, "dealerStandsOn": 17 }`:
+
+- `player` and `dealer` are lists of cards, each its rank and its suit (`S`, `H`, `D`, `C`): `"AS"`,
+  `"10H"`, `"KD"`. While the round is open, `dealer` has only the card face up. The hidden one appears when
+  the round settles.
+- `actions` lists the moves allowed now, and is empty once settled. All of them send `{}`. `double` is only
+  for the first two cards: it charges the entry again, draws one card and ends the round.
+- `outcome` is `null` while open, then `blackjack` (pays 2.5 times the entry, rounded down), `win` (twice
+  what was staked), `push` (gives back the stake) or `loss`.
+- Six decks, shuffled for every round. The dealer looks for blackjack before the player moves, so the round
+  can settle on `open`. She stands on every 17, and draws nothing if the player goes over 21. A player who
+  reaches 21 stands without asking. There is no split and no insurance.
 
 ## Errors
 

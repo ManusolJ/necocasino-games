@@ -1,0 +1,24 @@
+[gd_scene format=3 uid="uid://kxgi136ggxp5"]
+
+[ext_resource type="Script" uid="uid://d30paip6ewccd" path="res://games/blackjack/playing_card.gd" id="1_script"]
+[ext_resource type="Texture2D" uid="uid://dh4astxyv7epi" path="res://games/blackjack/cards/spades.svg" id="2_spades"]
+[ext_resource type="Texture2D" uid="uid://hwq6bigk2l7e" path="res://games/blackjack/cards/hearts.svg" id="3_hearts"]
+[ext_resource type="Texture2D" uid="uid://b88mpxy6uihhl" path="res://games/blackjack/cards/diamonds.svg" id="4_diamonds"]
+[ext_resource type="Texture2D" uid="uid://24w2o7wpf2gj" path="res://games/blackjack/cards/clubs.svg" id="5_clubs"]
+[ext_resource type="Texture2D" uid="uid://7p71kgkiybbi" path="res://assets/chip.png" id="6_chip"]
+
+[node name="PlayingCard" type="Control" unique_id=16819611]
+texture_filter = 4
+layout_mode = 3
+anchors_preset = 0
+offset_right = 70.0
+offset_bottom = 100.0
+mouse_filter = 2
+script = ExtResource("1_script")
+suits = Dictionary[String, Texture2D]({
+"C": ExtResource("5_clubs"),
+"D": ExtResource("4_diamonds"),
+"H": ExtResource("3_hearts"),
+"S": ExtResource("2_spades")
+})
+emblem = ExtResource("6_chip")

@@ -67,8 +67,9 @@ A game that extends `OneStepGame` needs only `Host.game`, for its `rules`: the r
 ## Games with turns
 
 `OneStepGame` is for rounds that settle at once. In blackjack or mines the round stays open while the
-player decides, so it doesn't fit, and there is no shared base for them yet: the first one will show
-what it should have. Until then, such a game extends `Control` and uses `Host` directly:
+player decides, so it doesn't fit, and there is no shared base for them yet: the second one will show
+what they have in common. Until then, such a game extends `Control` and uses `Host` directly, as
+`games/blackjack/blackjack.gd` does:
 
 1. Connect to the signals and call `Host.start()`.
 2. On `initialized`, check `Host.has_open_round()`. The player may have left a round half played: draw
