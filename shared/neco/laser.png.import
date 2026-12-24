@@ -2,20 +2,20 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://c1tl61g2afcjo"
-path="res://.godot/imported/tricks.png-0d3ef0227ed531e52314ea264b301ba5.ctex"
+uid="uid://c2y7hj2ok1hsb"
+path="res://.godot/imported/laser.png-c5f8d8041a7c9a901c7c98d2dbcbe52a.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://games/blackjack/dealer/tricks.png"
-dest_files=["res://.godot/imported/tricks.png-0d3ef0227ed531e52314ea264b301ba5.ctex"]
+source_file="res://shared/neco/laser.png"
+dest_files=["res://.godot/imported/laser.png-c5f8d8041a7c9a901c7c98d2dbcbe52a.ctex"]
 
 [params]
 
-compress/mode=0
+compress/mode=1
 compress/high_quality=false
 compress/high_quality_mode=0
 compress/lossy_quality=0.7

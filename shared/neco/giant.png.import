@@ -3,15 +3,15 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://bg7q63s5jug4w"
-path="res://.godot/imported/giant.png-d13f96a8bb3eedb918f9a0930bbc5ade.ctex"
+path="res://.godot/imported/giant.png-93b14168657f6d7411634ed79269b299.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://games/blackjack/dealer/giant.png"
-dest_files=["res://.godot/imported/giant.png-d13f96a8bb3eedb918f9a0930bbc5ade.ctex"]
+source_file="res://shared/neco/giant.png"
+dest_files=["res://.godot/imported/giant.png-93b14168657f6d7411634ed79269b299.ctex"]
 
 [params]
 

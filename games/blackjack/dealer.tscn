@@ -1,7 +1,7 @@
 [gd_scene format=3 uid="uid://drq4tdgo804p1"]
 
 [ext_resource type="Script" uid="uid://dpd74yj7k2v80" path="res://games/blackjack/dealer.gd" id="1_script"]
-[ext_resource type="SpriteFrames" uid="uid://c5hk2vsnp1uxr" path="res://games/blackjack/dealer/dealer_frames.tres" id="2_frames"]
+[ext_resource type="SpriteFrames" uid="uid://c5hk2vsnp1uxr" path="res://shared/neco/neco_frames.tres" id="2_frames"]
 
 [sub_resource type="CanvasItemMaterial" id="glow"]
 blend_mode = 1

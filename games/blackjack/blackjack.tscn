@@ -5,7 +5,7 @@
 [ext_resource type="PackedScene" uid="uid://drq4tdgo804p1" path="res://games/blackjack/dealer.tscn" id="3_dealer"]
 [ext_resource type="PackedScene" uid="uid://bkn7sq3n14nyo" path="res://games/blackjack/card_hand.tscn" id="4_hand"]
 [ext_resource type="Script" uid="uid://wk814gd1bvdv" path="res://games/blackjack/giant_neco.gd" id="5_giant"]
-[ext_resource type="SpriteFrames" uid="uid://c5hk2vsnp1uxr" path="res://games/blackjack/dealer/dealer_frames.tres" id="6_frames"]
+[ext_resource type="SpriteFrames" uid="uid://c5hk2vsnp1uxr" path="res://shared/neco/neco_frames.tres" id="6_frames"]
 [ext_resource type="AudioStream" uid="uid://c17o5nsxjdsfy" path="res://games/blackjack/card.wav" id="7_card"]
 [ext_resource type="Script" uid="uid://ctkx1pfx18jg7" path="res://games/blackjack/curtain.gd" id="8_curtain"]
 [ext_resource type="Script" uid="uid://1exa02qsx4hm" path="res://games/blackjack/card_table.gd" id="9_table"]

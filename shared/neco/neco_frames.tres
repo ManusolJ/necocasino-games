@@ -1,13 +1,13 @@
 [gd_resource type="SpriteFrames" format=3 uid="uid://c5hk2vsnp1uxr"]
 
-[ext_resource type="Texture2D" path="res://games/blackjack/dealer/tricks.png" id="1_r3ng0"]
-[ext_resource type="Texture2D" path="res://games/blackjack/dealer/extras.png" id="2_k22w5"]
-[ext_resource type="Texture2D" path="res://games/blackjack/dealer/reactions.png" id="3_m4gfm"]
-[ext_resource type="Texture2D" path="res://games/blackjack/dealer/dealer.png" id="4_3l7jf"]
-[ext_resource type="Texture2D" path="res://games/blackjack/dealer/explosion.png" id="5_ksnd8"]
-[ext_resource type="Texture2D" path="res://games/blackjack/dealer/giant.png" id="6_6bou4"]
-[ext_resource type="Texture2D" path="res://games/blackjack/dealer/laser.png" id="7_emasw"]
-[ext_resource type="Texture2D" path="res://games/blackjack/dealer/pillar.png" id="8_h43ih"]
+[ext_resource type="Texture2D" path="res://shared/neco/tricks.png" id="1_r3ng0"]
+[ext_resource type="Texture2D" path="res://shared/neco/extras.png" id="2_k22w5"]
+[ext_resource type="Texture2D" path="res://shared/neco/reactions.png" id="3_m4gfm"]
+[ext_resource type="Texture2D" path="res://shared/neco/poses.png" id="4_3l7jf"]
+[ext_resource type="Texture2D" path="res://shared/neco/explosion.png" id="5_ksnd8"]
+[ext_resource type="Texture2D" path="res://shared/neco/giant.png" id="6_6bou4"]
+[ext_resource type="Texture2D" path="res://shared/neco/laser.png" id="7_emasw"]
+[ext_resource type="Texture2D" path="res://shared/neco/pillar.png" id="8_h43ih"]
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_1yrxe"]
 atlas = ExtResource("1_r3ng0")

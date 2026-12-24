@@ -2,20 +2,20 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://fxs8r27lchrm"
-path="res://.godot/imported/pillar.png-ffaca8b306fdf433d081af74c4fcd1aa.ctex"
+uid="uid://c1tl61g2afcjo"
+path="res://.godot/imported/tricks.png-0a392b9869a2a762fd5319e884aa6c63.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://games/blackjack/dealer/pillar.png"
-dest_files=["res://.godot/imported/pillar.png-ffaca8b306fdf433d081af74c4fcd1aa.ctex"]
+source_file="res://shared/neco/tricks.png"
+dest_files=["res://.godot/imported/tricks.png-0a392b9869a2a762fd5319e884aa6c63.ctex"]
 
 [params]
 
-compress/mode=1
+compress/mode=0
 compress/high_quality=false
 compress/high_quality_mode=0
 compress/lossy_quality=0.7

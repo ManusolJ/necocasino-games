@@ -1,0 +1,12 @@
+[gd_scene format=3 uid="uid://bqunembnmubsk"]
+
+[ext_resource type="SpriteFrames" uid="uid://c5hk2vsnp1uxr" path="res://shared/neco/neco_frames.tres" id="1_frames"]
+
+[sub_resource type="CanvasItemMaterial" id="glow"]
+blend_mode = 1
+
+[node name="Blast" type="AnimatedSprite2D"]
+material = SubResource("glow")
+sprite_frames = ExtResource("1_frames")
+animation = &"explosion"
+offset = Vector2(8, -30)

@@ -1,0 +1,101 @@
+[gd_scene format=3 uid="uid://dxoniv1k3rnc7"]
+
+[ext_resource type="PackedScene" uid="uid://rc3rao6genu2" path="res://shared/one_step_game.tscn" id="1_base"]
+[ext_resource type="Script" uid="uid://terfy4t4vd00" path="res://games/last_standing/last_standing.gd" id="2_script"]
+[ext_resource type="Script" uid="uid://c374xhl4k83g1" path="res://games/last_standing/arena.gd" id="3_arena"]
+[ext_resource type="Script" uid="uid://cgi6m68mmt4wa" path="res://games/last_standing/sky.gd" id="4_sky"]
+[ext_resource type="Script" uid="uid://bi643eqqadb6a" path="res://games/last_standing/platform.gd" id="5_platform"]
+[ext_resource type="AudioStream" uid="uid://vtta4cn0sqjh" path="res://games/last_standing/boom.wav" id="6_boom"]
+
+[node name="LastStanding" instance=ExtResource("1_base")]
+script = ExtResource("2_script")
+
+[node name="Arena" type="Control" parent="Column/Stage" index="0"]
+unique_name_in_owner = true
+clip_contents = true
+layout_mode = 2
+mouse_filter = 2
+script = ExtResource("3_arena")
+
+[node name="Sky" type="Control" parent="Column/Stage/Arena" index="0"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+script = ExtResource("4_sky")
+
+[node name="World" type="Control" parent="Column/Stage/Arena" index="1"]
+unique_name_in_owner = true
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+
+[node name="Platform" type="Control" parent="Column/Stage/Arena/World" index="0"]
+unique_name_in_owner = true
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("5_platform")
+
+[node name="People" type="Node2D" parent="Column/Stage/Arena/World" index="1"]
+unique_name_in_owner = true
+y_sort_enabled = true
+
+[node name="Blasts" type="Node2D" parent="Column/Stage/Arena/World" index="2"]
+unique_name_in_owner = true
+
+[node name="Boom" type="AudioStreamPlayer" parent="Column/Stage/Arena" index="2"]
+unique_name_in_owner = true
+stream = ExtResource("6_boom")
+volume_db = -15.0
+max_polyphony = 3
+
+[node name="Detail" parent="Column/Message" index="1"]
+text_overrun_behavior = 3
+
+[node name="TablePicker" type="VBoxContainer" parent="Column/Panel/Controls" index="0"]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 8
+
+[node name="Caption" type="Label" parent="Column/Panel/Controls/TablePicker" index="0"]
+layout_mode = 2
+theme_type_variation = &"MutedLabel"
+text = "Entrada"
+
+[node name="Tables" type="HBoxContainer" parent="Column/Panel/Controls/TablePicker" index="1"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_constants/separation = 8
+
+[node name="EntryPicker" parent="Column/Panel/Controls" index="1"]
+visible = false
+
+[node name="LeaveButton" type="Button" parent="Column/Panel/Controls" index="3"]
+unique_name_in_owner = true
+visible = false
+custom_minimum_size = Vector2(0, 48)
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 8
+text = "Salir y recuperar la entrada"
+
+[node name="StayButton" type="Button" parent="Column/Panel/Controls" index="4"]
+unique_name_in_owner = true
+visible = false
+custom_minimum_size = Vector2(0, 48)
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 8
+theme_type_variation = &"PrimaryButton"
+text = "¡Aquí me quedo!"

@@ -173,6 +173,7 @@ a round. `load`: something didn't download, or this build doesn't have the game.
 | `coin_toss` | `{ "call": "heads" or "tails" }`                      | none: it settles on `open` | `{ "call", "side" }`                        |
 | `dice`      | `{ "target": 5..95, "direction": "over" or "under" }` | none: it settles on `open` | `{ "target", "direction", "roll": 1..100 }` |
 | `blackjack` | `{}`                                                  | `hit`, `stand`, `double`   | `{ "player", "dealer", "actions", "outcome" }` |
+| `last_standing` | `{}`                                              | `wait`, `leave`, `pick`    | `{ "phase", "players", "you", "yourPick", "tiles", "blown", "turn", "secondsLeft", "potChips", "winners" }` |
 
 A new game defines its opening `input`, its actions and its `view` here before it is built.
 Dice wins when `roll > target` (over) or `roll <= target` (under).
@@ -190,6 +191,50 @@ Blackjack, whose `rules` are `{ "blackjackMultiplier": 2.5, "dealerStandsOn": 17
   can settle on `open`. She stands on every 17, and draws nothing if the player goes over 21. A player who
   reaches 21 stands without asking. There is no split and no insurance.
 
+The last one standing, whose `rules` are `{ "minPlayers": 2, "maxPlayers": 8, "entries": [100, 1000, 10000],
+"columns": 4, "rows": 4, "blasts": [4, 4, 3, 2, 1, 1], "pickSeconds": 15, "waitSeconds": 1.5 }`. **It is played only
+between players**: the house takes no seats, and never pays more than they put in. Everyone at a table has paid the
+same entry, one of `entries`. Each turn they all pick a tile in secret, some tiles blow up for good, and whoever is
+on them falls. Each player has a round of their own, and the ones at a table share its game:
+
+- `open` sits the player at a table of that entry that hasn't started, or at a new one. `phase` is `waiting` until
+  the game starts, `picking` until it ends for the player, and then `over`, or `left` if she went before the start.
+- The game starts when the table is full, or 20 seconds after it has `minPlayers`. `secondsLeft` is what is left for
+  that, and `null` while there aren't enough. If someone goes and leaves too few, it is `null` again.
+- `players` has everyone at the table: `name`, the `tile` she is on, `fellOn`, the turn she fell on, or `0` while she
+  stands, and `hasPicked` for this turn. The order is the one they came in, and doesn't change once the game starts.
+  `you` is the player's place in that list. Tiles count from `0` along each row, starting at the far left.
+- `tiles` are the ones left, `blown` the ones that blew up in the last turn, in order, and `turn` how many turns
+  have been played. The next one blows up `blasts[turn]` tiles.
+- `potChips` is 97.5 % of what everyone at the table has paid, rounded down. `winners` is empty until the game ends:
+  when one player is left, when none is (the last ones to fall win), or when there is one tile left (whoever is on
+  it wins). The winners split the pot, rounded down.
+
+Its actions:
+
+- `wait` sends `{}` and changes nothing: it asks for the round as it is now. The game sends it every `waitSeconds`
+  while it waits for others, so it has to be cheap, and **must not count for `rate_limited`** at that pace.
+- `leave` sends `{}`, only while `phase` is `waiting`. The round settles and `prizeChips` is the whole entry.
+- `pick` sends `{ "tile": 5, "turn": 2 }`, one of `tiles` for the turn that comes after `turn`. It can't be changed.
+  Until the turn is played, `yourPick` is that tile, and `null` for whoever hasn't picked. A pick for a turn that has
+  already been played is not an error: it does the same as `wait`.
+
+What the server has to look after:
+
+- A turn is played when everyone standing has picked, or when the time is up. Whoever hasn't picked stays on her
+  tile. That also covers the players who close the page: the game goes on without waiting for them again.
+- `secondsLeft` counts down to that moment. From the second turn on it has to include about 7 seconds more than
+  `pickSeconds`, which is what the game takes to show the last turn, and the server should allow one or two more for
+  the answer to arrive.
+- **Nobody's pick may appear in anyone else's view before the turn is played**: only `hasPicked`. `blown` is drawn
+  after the picks, without looking at them.
+- `seq` counts the player's own actions only. What the others do doesn't change it.
+- The round settles when the game ends, or as soon as the player falls. The others go on without her.
+- A player waiting at a table who stops asking for a while has gone: her round settles as if she had left.
+- One account, one seat at each table, and players who come together shouldn't be able to choose the same table. Two
+  who agree on their tiles win more than their share.
+
+With the same chance for everyone, a player gets back 97.5 % on average.
 ## Errors
 
 On `error`, stop the animation and put the controls back as they were before the request. The site

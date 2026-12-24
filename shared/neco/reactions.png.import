@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://dgf3e56f5aloj"
-path="res://.godot/imported/extras.png-ec02843b0b880d2a3bfd71b4859abc1a.ctex"
+uid="uid://bccu4770cojvu"
+path="res://.godot/imported/reactions.png-9e970d472c4f023905c6b20c77eaef95.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://games/blackjack/dealer/extras.png"
-dest_files=["res://.godot/imported/extras.png-ec02843b0b880d2a3bfd71b4859abc1a.ctex"]
+source_file="res://shared/neco/reactions.png"
+dest_files=["res://.godot/imported/reactions.png-9e970d472c4f023905c6b20c77eaef95.ctex"]
 
 [params]
 

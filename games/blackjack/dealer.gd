@@ -5,7 +5,7 @@ extends Control
 ## The node is the room she moves in. Its bottom edge is the far edge of the table, drawn over her,
 ## so her legs stay hidden unless she climbs up. When she hides she goes lower than the table is
 ## tall, so whatever holds the node has to clip it there. Her animations are in
-## `dealer/dealer_frames.tres`.
+## `shared/neco/neco_frames.tres`.
 ## What she does while nothing happens is picked at random, and never says anything about the cards.
 
 ## Her moods: she keeps at them until told otherwise.

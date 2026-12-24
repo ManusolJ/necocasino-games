@@ -3,7 +3,7 @@ extends Node
 ## In the editor there is no URL, so F5 opens EDITOR_GAME; F6 on a game's own scene works too.
 
 ## Change it to the game being built.
-const EDITOR_GAME: String = "blackjack"
+const EDITOR_GAME: String = "last_standing"
 ## Reads the game's name from the page's address.
 const GAME_FROM_URL: String = "new URLSearchParams(window.location.hash.slice(1)).get('game') || ''"
 

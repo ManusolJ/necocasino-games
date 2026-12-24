@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://c2y7hj2ok1hsb"
-path="res://.godot/imported/laser.png-8c0176e69c02e411835860071681df09.ctex"
+uid="uid://bpibtrxrhcp78"
+path="res://.godot/imported/explosion.png-1080e1ce74f93f97e477ecba59211a5d.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://games/blackjack/dealer/laser.png"
-dest_files=["res://.godot/imported/laser.png-8c0176e69c02e411835860071681df09.ctex"]
+source_file="res://shared/neco/explosion.png"
+dest_files=["res://.godot/imported/explosion.png-1080e1ce74f93f97e477ecba59211a5d.ctex"]
 
 [params]
 
