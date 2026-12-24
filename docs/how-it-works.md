@@ -80,6 +80,9 @@ player decides, so it doesn't fit. If the game is between players, start from
 6. On `request_failed`, draw `Host.current_round` again and free the buttons that fit it. The round is
    usually still open, and sometimes the server sent a newer one with the refusal.
 
+`games/moon_rocket/moon_rocket.gd` is another one, for a game where the player has to be quick: it runs on its own,
+keeps asking the server for news with `wait`, and sends what the player saw when she acted.
+
 **The entry picker.** `OneStepGame` looked after it; now you do. Put `shared/entry_picker.tscn` in your
 scene, call `set_range(min, max, Host.chips)` on `initialized` and after each round, read `entry` when the
 player pays, and set `disabled` while a round is open.

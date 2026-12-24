@@ -1,0 +1,147 @@
+[gd_scene format=3 uid="uid://11sdttjj0rjs"]
+
+[ext_resource type="PackedScene" uid="uid://rc3rao6genu2" path="res://shared/one_step_game.tscn" id="1_base"]
+[ext_resource type="Script" uid="uid://dd28i8cp4x36x" path="res://games/moon_rocket/moon_rocket.gd" id="2_script"]
+[ext_resource type="Script" uid="uid://d3pv46hexlttd" path="res://games/moon_rocket/rocket_stage.gd" id="3_stage"]
+[ext_resource type="Script" uid="uid://45n7he24aiga" path="res://games/moon_rocket/rocket_sky.gd" id="4_sky"]
+[ext_resource type="Script" uid="uid://drqtjusf06i8g" path="res://games/moon_rocket/flame.gd" id="5_flame"]
+[ext_resource type="PackedScene" uid="uid://cgi4r7gv5j1v5" path="res://shared/neco/contestant.tscn" id="6_neco"]
+[ext_resource type="Texture2D" uid="uid://dx3ig2dt36fr1" path="res://games/moon_rocket/rocket.svg" id="7_rocket"]
+[ext_resource type="Texture2D" uid="uid://ev762m5ji364" path="res://games/moon_rocket/parachute.svg" id="8_parachute"]
+[ext_resource type="SpriteFrames" uid="uid://c5hk2vsnp1uxr" path="res://shared/neco/neco_frames.tres" id="9_frames"]
+[ext_resource type="AudioStream" uid="uid://do3qt6npig2b0" path="res://games/moon_rocket/engine.wav" id="10_engine"]
+[ext_resource type="AudioStream" uid="uid://236wkft5qri5" path="res://games/moon_rocket/jump.wav" id="11_jump"]
+[ext_resource type="AudioStream" uid="uid://vtta4cn0sqjh" path="res://assets/boom.wav" id="12_boom"]
+
+[sub_resource type="CanvasItemMaterial" id="glow"]
+blend_mode = 1
+
+[sub_resource type="Gradient" id="top_colors"]
+offsets = PackedFloat32Array(0, 0.18, 0.42, 1)
+colors = PackedColorArray(0.31, 0.62, 0.86, 1, 0.2, 0.36, 0.7, 1, 0.09, 0.09, 0.3, 1, 0.03, 0.03, 0.12, 1)
+
+[sub_resource type="Gradient" id="bottom_colors"]
+offsets = PackedFloat32Array(0, 0.18, 0.42, 1)
+colors = PackedColorArray(0.8, 0.92, 0.97, 1, 0.52, 0.68, 0.9, 1, 0.32, 0.24, 0.55, 1, 0.16, 0.1, 0.32, 1)
+
+[sub_resource type="Gradient" id="height_colors"]
+offsets = PackedFloat32Array(0, 0.15, 0.4, 0.8)
+colors = PackedColorArray(1, 1, 1, 1, 1, 0.94, 0.7, 1, 1, 0.78, 0.3, 1, 1, 0.5, 0.42, 1)
+
+[node name="MoonRocket" instance=ExtResource("1_base")]
+script = ExtResource("2_script")
+
+[node name="RocketStage" type="Control" parent="Column/Stage" index="0"]
+unique_name_in_owner = true
+clip_contents = true
+layout_mode = 2
+script = ExtResource("3_stage")
+height_colors = SubResource("height_colors")
+
+[node name="Sky" type="Control" parent="Column/Stage/RocketStage" index="0"]
+unique_name_in_owner = true
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+script = ExtResource("4_sky")
+top_colors = SubResource("top_colors")
+bottom_colors = SubResource("bottom_colors")
+
+[node name="World" type="Control" parent="Column/Stage/RocketStage" index="1"]
+unique_name_in_owner = true
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+
+[node name="Rocket" type="Node2D" parent="Column/Stage/RocketStage/World" index="0"]
+unique_name_in_owner = true
+
+[node name="Flame" type="Node2D" parent="Column/Stage/RocketStage/World/Rocket" index="0"]
+unique_name_in_owner = true
+visible = false
+position = Vector2(0, 60)
+script = ExtResource("5_flame")
+
+[node name="Pilot" parent="Column/Stage/RocketStage/World/Rocket" index="1" instance=ExtResource("6_neco")]
+unique_name_in_owner = true
+
+[node name="Body" type="Sprite2D" parent="Column/Stage/RocketStage/World/Rocket" index="2"]
+scale = Vector2(0.5, 0.5)
+texture = ExtResource("7_rocket")
+
+[node name="Explosion" type="AnimatedSprite2D" parent="Column/Stage/RocketStage/World" index="1"]
+unique_name_in_owner = true
+visible = false
+material = SubResource("glow")
+sprite_frames = ExtResource("9_frames")
+animation = &"explosion"
+offset = Vector2(0, -20)
+
+[node name="Jumper" parent="Column/Stage/RocketStage/World" index="2" instance=ExtResource("6_neco")]
+unique_name_in_owner = true
+
+[node name="Parachute" type="Sprite2D" parent="Column/Stage/RocketStage/World/Jumper" index="4"]
+unique_name_in_owner = true
+visible = false
+texture = ExtResource("8_parachute")
+
+[node name="Texts" type="VBoxContainer" parent="Column/Stage/RocketStage" index="2"]
+layout_mode = 1
+anchors_preset = 10
+anchor_right = 1.0
+offset_top = 26.0
+grow_horizontal = 2
+mouse_filter = 2
+theme_override_constants/separation = -8
+
+[node name="Counter" type="Label" parent="Column/Stage/RocketStage/Texts" index="0"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+theme_override_colors/font_outline_color = Color(0.101960786, 0.0627451, 0.21960784, 1)
+theme_override_constants/outline_size = 10
+theme_override_font_sizes/font_size = 42
+text = "×1,00"
+horizontal_alignment = 1
+
+[node name="Caption" type="Label" parent="Column/Stage/RocketStage/Texts" index="1"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+theme_override_colors/font_outline_color = Color(0.101960786, 0.0627451, 0.21960784, 1)
+theme_override_constants/outline_size = 6
+theme_override_font_sizes/font_size = 14
+horizontal_alignment = 1
+
+[node name="EngineSound" type="AudioStreamPlayer" parent="Column/Stage/RocketStage" index="3"]
+unique_name_in_owner = true
+stream = ExtResource("10_engine")
+volume_db = -20.0
+
+[node name="JumpSound" type="AudioStreamPlayer" parent="Column/Stage/RocketStage" index="4"]
+unique_name_in_owner = true
+stream = ExtResource("11_jump")
+volume_db = -16.0
+
+[node name="Boom" type="AudioStreamPlayer" parent="Column/Stage/RocketStage" index="5"]
+unique_name_in_owner = true
+stream = ExtResource("12_boom")
+volume_db = -15.0
+
+[node name="JumpButton" type="Button" parent="Column/Panel/Controls" index="2"]
+unique_name_in_owner = true
+visible = false
+custom_minimum_size = Vector2(0, 48)
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 8
+theme_type_variation = &"PrimaryButton"
+text = "¡Saltar!"
