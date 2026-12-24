@@ -3,6 +3,7 @@
 [ext_resource type="Script" path="res://games/horse_race/racer.gd" id="1_script"]
 
 [node name="Racer" type="Node2D"]
+z_index = 2
 script = ExtResource("1_script")
 
 [node name="Number" type="Label" parent="."]
@@ -15,3 +16,17 @@ theme_override_colors/font_color = Color(0.101960786, 0.0627451, 0.21960784, 1)
 theme_override_font_sizes/font_size = 40
 horizontal_alignment = 1
 vertical_alignment = 1
+
+[node name="Caption" type="Label" parent="."]
+unique_name_in_owner = true
+z_index = -1
+offset_left = -200.0
+offset_top = -122.0
+offset_right = 200.0
+offset_bottom = -70.0
+theme_override_colors/font_color = Color(0.101960786, 0.0627451, 0.21960784, 1)
+theme_override_colors/font_outline_color = Color(0.9647059, 0.8901961, 0.77254903, 1)
+theme_override_constants/outline_size = 14
+theme_override_font_sizes/font_size = 38
+horizontal_alignment = 1
+vertical_alignment = 2

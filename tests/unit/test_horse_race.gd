@@ -37,7 +37,7 @@ func test_a_win_pays_what_the_map_says() -> void:
 	assert_eq(_text("Title"), "¡Gana el verde!")
 	assert_eq(_text("Detail"), "Te llevas 585 fichas")
 	assert_eq(Host.chips, DevHost.START_CHIPS + 485)
-	assert_true(_button("PlayButton").is_visible_in_tree())
+	assert_true(_button("MainButton").is_visible_in_tree())
 
 
 func test_a_loss_names_the_horse_on_the_goal() -> void:
@@ -55,17 +55,17 @@ func test_a_loss_names_the_horse_on_the_goal() -> void:
 func test_nothing_gives_the_result_away_during_the_race() -> void:
 	_get_map().speed = 280.0
 	_dev_host.forced_result = "win"
-	_press("PlayButton")
+	_press("MainButton")
 	await frames(UNTIL_ANSWERED * 3)
 	assert_eq(Host.current_round["state"], "open")
 	assert_eq(Host.chips, DevHost.START_CHIPS - 100)
 	assert_eq(_text("Detail"), "Vas con el rojo")
-	assert_false(_button("PlayButton").is_visible_in_tree(), "the track has the whole screen")
+	assert_false(_button("MainButton").is_visible_in_tree(), "the track has the whole screen")
 
 
 func test_the_horses_take_the_places_they_drew() -> void:
 	_get_map().countdown_seconds = 2.0
-	_press("PlayButton")
+	_press("MainButton")
 	await frames(UNTIL_ANSWERED + 90)
 	var horses: Array = Host.current_round["view"]["horses"]
 	var starts: Node = _get_map().get_node("%Starts")
@@ -78,10 +78,10 @@ func test_the_horses_take_the_places_they_drew() -> void:
 
 func test_a_refused_bet_can_be_made_again() -> void:
 	_dev_host.forced_result = "insufficient_chips"
-	_press("PlayButton")
+	_press("MainButton")
 	await frames(UNTIL_ANSWERED)
 	assert_eq(_text("Title"), "Elige tu caballo")
-	assert_false(_button("PlayButton").disabled)
+	assert_false(_button("MainButton").disabled)
 	await _play("win")
 	assert_eq(_text("Detail"), "Te llevas 585 fichas")
 
@@ -89,13 +89,13 @@ func test_a_refused_bet_can_be_made_again() -> void:
 ## The race is over and the server didn't answer: the prize is still there to ask for.
 func test_a_refused_finish_can_be_asked_for_again() -> void:
 	_dev_host.forced_result = "win"
-	_press("PlayButton")
+	_press("MainButton")
 	await frames(UNTIL_ANSWERED)
 	_dev_host.forced_result = "unavailable"
-	await _wait_until_visible("PlayButton")
+	await _wait_until_visible("MainButton")
 	assert_eq(Host.current_round["state"], "open")
-	assert_eq(_button("PlayButton").text, "Ver el resultado")
-	_press("PlayButton")
+	assert_eq(_button("MainButton").text, "Ver el resultado")
+	_press("MainButton")
 	await frames(UNTIL_ANSWERED)
 	assert_eq(_text("Detail"), "Te llevas 585 fichas")
 
@@ -103,7 +103,7 @@ func test_a_refused_finish_can_be_asked_for_again() -> void:
 ## The server finishes a round left open for long, and says so when the game asks.
 func test_a_round_the_server_finished_shows_its_prize() -> void:
 	_dev_host.forced_result = "win"
-	_press("PlayButton")
+	_press("MainButton")
 	await frames(UNTIL_ANSWERED)
 	var settled: Dictionary = Host.current_round.duplicate(true)
 	settled["state"] = "settled"
@@ -111,13 +111,13 @@ func test_a_round_the_server_finished_shows_its_prize() -> void:
 	Host.current_round = settled
 	Host.request_failed.emit("round_settled")
 	assert_eq(_text("Detail"), "Te llevas 585 fichas")
-	assert_false(_button("PlayButton").disabled)
+	assert_false(_button("MainButton").disabled)
 
 
 func test_a_race_left_half_seen_is_shown_again() -> void:
 	_pick(4)
 	_dev_host.forced_result = "win"
-	_press("PlayButton")
+	_press("MainButton")
 	await frames(UNTIL_ANSWERED)
 	var left: Dictionary = Host.current_round
 	_game.free()
@@ -127,7 +127,7 @@ func test_a_race_left_half_seen_is_shown_again() -> void:
 	Host.initialized.emit()
 	_get_map().set("_pace", RacePace.new(RACE_SPEED, 20.0, 8.0))
 	assert_eq(_text("Detail"), "Vas con el morado")
-	await _wait_until_visible("PlayButton")
+	await _wait_until_visible("MainButton")
 	assert_eq(_text("Title"), "¡Gana el morado!")
 	assert_eq(_text("Detail"), "Te llevas 585 fichas")
 
@@ -136,7 +136,7 @@ func test_less_motion_goes_straight_to_the_end() -> void:
 	_get_map().speed = 1.0
 	Host.reduced_motion = true
 	_dev_host.forced_result = "win"
-	_press("PlayButton")
+	_press("MainButton")
 	await frames(UNTIL_ANSWERED * 2 + 10)
 	assert_eq(_text("Detail"), "Te llevas 585 fichas")
 
@@ -203,9 +203,9 @@ func _speed_up() -> void:
 
 func _play(result: String) -> void:
 	_dev_host.forced_result = result
-	_press("PlayButton")
+	_press("MainButton")
 	await frames(UNTIL_ANSWERED)
-	await _wait_until_visible("PlayButton")
+	await _wait_until_visible("MainButton")
 
 
 func _wait_until_visible(button_name: String) -> void:

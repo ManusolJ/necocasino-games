@@ -19,7 +19,9 @@ extends HostBackend
 ##   act(round, action, input, outcome) -> Dictionary
 ## `round` is the round so far, and `outcome` is "win", "loss", or "" to pick one. Both return
 ## { view, settled, prizeChips (when settled), chargeChips (optional, for a raise or a double) },
-## or { error } with an error code from docs/protocol.md. Without the file, every round settles
+## and open_round() can add `stakedChips` when opening costs something else than the entry: 0 for a
+## room, which is paid later. They can also return { error } with an error code from
+## docs/protocol.md. Without the file, every round settles
 ## as soon as it opens, paying double or nothing.
 ##
 ## The debug overlay drives it through `forced_result` and switch_theme().
@@ -141,8 +143,8 @@ func _init_message() -> Dictionary:
 	}
 
 
-## Answers "open": the server's checks in the server's order, then the game's fake rules, then the
-## entry is charged and the round answered.
+## Answers "open": the game's fake rules and the server's checks, then the entry is charged and the
+## round answered.
 func _open(message: Dictionary) -> Dictionary:
 	var request_id: String = message["requestId"]
 	var entry: int = message["entryChips"]
@@ -151,10 +153,6 @@ func _open(message: Dictionary) -> Dictionary:
 		return _error(request_id, outcome)
 	if not _round.is_empty():
 		return _error(request_id, "round_already_open")
-	if entry < MIN_ENTRY_CHIPS or entry > MAX_ENTRY_CHIPS:
-		return _error(request_id, "entry_out_of_range")
-	if entry > _chips:
-		return _error(request_id, "insufficient_chips")
 
 	var opened := {
 		"id": _next_round_id,
@@ -177,8 +175,16 @@ func _open(message: Dictionary) -> Dictionary:
 	if result.has("error"):
 		return _error(request_id, result["error"])
 
+	# Going into a room someone else has made, the entry is theirs, and there is nothing to check.
+	var is_joining: bool = result.has("stakedChips") and entry == 0
+	if not is_joining and (entry < MIN_ENTRY_CHIPS or entry > MAX_ENTRY_CHIPS):
+		return _error(request_id, "entry_out_of_range")
+	opened["stakedChips"] = result.get("stakedChips", entry)
+	if opened["stakedChips"] > _chips:
+		return _error(request_id, "insufficient_chips")
+
 	_next_round_id += 1
-	_chips -= entry
+	_chips -= opened["stakedChips"]
 	_round = opened
 
 	return _apply(request_id, result)

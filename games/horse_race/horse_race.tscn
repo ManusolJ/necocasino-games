@@ -3,6 +3,8 @@
 [ext_resource type="PackedScene" uid="uid://rc3rao6genu2" path="res://shared/one_step_game.tscn" id="1_base"]
 [ext_resource type="Script" path="res://games/horse_race/horse_race.gd" id="2_script"]
 [ext_resource type="Script" path="res://games/horse_race/horse_picker.gd" id="3_picker"]
+[ext_resource type="Script" path="res://games/horse_race/room_board.gd" id="4_board"]
+[ext_resource type="Script" path="res://shared/code_pad.gd" id="5_pad"]
 
 [node name="HorseRace" instance=ExtResource("1_base")]
 script = ExtResource("2_script")
@@ -18,6 +20,16 @@ unique_name_in_owner = true
 layout_mode = 2
 mouse_filter = 2
 
+[node name="RoomBoard" type="VBoxContainer" parent="Column/Stage" index="1"]
+unique_name_in_owner = true
+visible = false
+custom_minimum_size = Vector2(320, 0)
+layout_mode = 2
+size_flags_horizontal = 4
+size_flags_vertical = 4
+theme_override_constants/separation = 0
+script = ExtResource("4_board")
+
 [node name="HorsePicker" type="HBoxContainer" parent="Column/Panel/Controls" index="0"]
 unique_name_in_owner = true
 layout_mode = 2
@@ -25,3 +37,43 @@ size_flags_horizontal = 3
 size_flags_vertical = 8
 theme_override_constants/separation = 6
 script = ExtResource("3_picker")
+
+[node name="CodePad" type="GridContainer" parent="Column/Panel/Controls" index="1"]
+unique_name_in_owner = true
+visible = false
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_constants/h_separation = 6
+theme_override_constants/v_separation = 6
+columns = 6
+script = ExtResource("5_pad")
+
+[node name="PlayButton" parent="Column/Panel/Controls" index="3"]
+visible = false
+
+[node name="Buttons" type="HBoxContainer" parent="Column/Panel/Controls" index="4"]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 8
+theme_override_constants/separation = 8
+
+[node name="BackButton" type="Button" parent="Column/Panel/Controls/Buttons" index="0"]
+unique_name_in_owner = true
+visible = false
+custom_minimum_size = Vector2(0, 48)
+layout_mode = 2
+text = "Volver"
+
+[node name="SideButton" type="Button" parent="Column/Panel/Controls/Buttons" index="1"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(0, 48)
+layout_mode = 2
+text = "Con amigos"
+
+[node name="MainButton" type="Button" parent="Column/Panel/Controls/Buttons" index="2"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(0, 48)
+layout_mode = 2
+size_flags_horizontal = 3
+theme_type_variation = &"PrimaryButton"
+text = "Apostar"

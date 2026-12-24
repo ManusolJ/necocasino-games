@@ -4,11 +4,13 @@ extends RefCounted
 ## the same rules (HorseRaceSimulator): change both together.
 ##
 ## The horses go straight ahead, all equally fast, and bounce off the walls and each other a little
-## at random, until one touches the goal. Instead of moving them bit by bit, it goes from one
+## at random, until one who can win touches the goal. If another gets there first, she stays there and
+## nobody hits her. Instead of moving them bit by bit, it goes from one
 ## bounce to the next, so nobody can go through a wall.
 ##
 ## A race is `{ "winner", "distance", "paths" }`: the starting place of the winner, how far they all
-## went, and a list for each horse of `[distance, x, y]`, one for every time she turned.
+## went, and a list for each horse of `[distance, x, y]`, one for every time she turned. It ends before
+## the others' for a horse who got to the goal and couldn't win.
 
 ## How far from a clean bounce a horse can turn, in radians.
 const MAX_SWERVE: float = 0.25
@@ -28,6 +30,8 @@ var _starts: Array[Vector2] = []
 
 var _places: Array[Vector2] = []
 var _directions: Array[Vector2] = []
+## The horses still on the track.
+var _running: Array[int] = []
 ## How far the race will have gone when each horse hits a wall or the goal, and which: the number of
 ## the stretch, or -1 for the goal.
 var _hits: Array[float] = []
@@ -51,12 +55,14 @@ func _init(map: Dictionary, random: RandomNumberGenerator) -> void:
 		_starts.append(_read_point(start))
 
 
-## Runs a race from the start. It is empty if nobody could reach the goal.
-func run() -> Dictionary:
+## Runs a race that only the horses on those starts can win, or any of them if there is none. It is
+## empty if nobody could reach the goal.
+func run(can_win: Array[int] = []) -> Dictionary:
 	var paths: Array[Array] = []
 	var distance: float = 0.0
 	_places = _starts.duplicate()
 	_directions.clear()
+	_running.assign(range(_places.size()))
 	_hits.resize(_places.size())
 	_hit_walls.resize(_places.size())
 	for horse: int in _places.size():
@@ -68,9 +74,9 @@ func run() -> Dictionary:
 		var next: int = _hits.find(_hits.min())
 		var pair: Vector2i = Vector2i(-1, -1)
 		var step: float = _hits[next] - distance
-		for horse: int in _places.size():
-			for other: int in range(horse + 1, _places.size()):
-				var gap: float = _get_gap(horse, other)
+		for horse: int in _running:
+			for other: int in _running:
+				var gap: float = _get_gap(horse, other) if other > horse else INF
 				if gap < step:
 					step = gap
 					pair = Vector2i(horse, other)
@@ -79,14 +85,18 @@ func run() -> Dictionary:
 			return {}
 
 		distance += step
-		for horse: int in _places.size():
+		for horse: int in _running:
 			_places[horse] += _directions[horse] * step
 
 		var turned: Array[int] = []
 		if pair.x >= 0:
 			turned = _crash(pair.x, pair.y)
 		elif _hit_walls[next] < 0:
-			return _finish(next, distance, paths)
+			if can_win.is_empty() or next in can_win:
+				return _finish(next, distance, paths)
+			paths[next].append(_note(next, distance))
+			_running.erase(next)
+			_hits[next] = INF
 		else:
 			_bounce(next, _places[next] - _get_nearest(_hit_walls[next], _places[next]))
 			turned = [next]
@@ -98,7 +108,7 @@ func run() -> Dictionary:
 
 
 func _finish(winner: int, distance: float, paths: Array[Array]) -> Dictionary:
-	for horse: int in _places.size():
+	for horse: int in _running:
 		paths[horse].append(_note(horse, distance))
 
 	return {"winner": winner, "distance": roundi(distance), "paths": paths}

@@ -23,10 +23,17 @@ var is_marked: bool = false:
 		is_marked = value
 		queue_redraw()
 
+## Who has bet on her, over her head. Only in a race with friends.
+var caption: String = "":
+	set(value):
+		caption = value
+		_caption.text = value
+
 var _radius: float = 0.0
 var _color: Color = Color.WHITE
 
 @onready var _number: Label = %Number
+@onready var _caption: Label = %Caption
 
 
 func _draw() -> void:

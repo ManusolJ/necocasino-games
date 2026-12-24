@@ -177,6 +177,7 @@ a round. `load`: something didn't download, or this build doesn't have the game.
 | `laser_duel` | `{}`                                                 | `wait`, `leave`, `pick`    | `{ "phase", "players", "you", "yourPick", "turn", "secondsLeft", "potChips", "winners" }` |
 | `horse_race` | `{ "map": "zigzag", "horse": 0..5 }`                 | `finish`                   | `{ "map", "horse", "horses", "race" }` |
 | `moon_rocket` | `{}`                                                | `wait`, `jump`             | `{ "height", "explosion", "outcome" }` |
+| `horse_race`, in a room | `{ "map": "zigzag", "room": "new" }` or `{ "room": "48213" }` | `wait`, `leave`, `bet`, `start`, `finish` | `{ "phase", "code", "map", "entryChips", "potChips", "players", "you", "horses", "race" }` |
 
 A new game defines its opening `input`, its actions and its `view` here before it is built.
 Dice wins when `roll > target` (over) or `roll <= target` (under).
@@ -241,6 +242,9 @@ What the server has to look after:
 
 With the same chance for everyone, a player gets back 97.5 % on average.
 
+At any table shared with others, `wait` is an exception to two rules: it doesn't change `seq`, and once the round has
+settled it is not refused. It answers with the round as it ended, so an answer lost on the way does no harm.
+
 **The last one standing.** Its `rules` also have `{ "columns": 4, "rows": 4, "blasts": [4, 4, 3, 2, 1, 1] }`, for 2 to 8
 players and 15 seconds to pick. Each turn they all pick a tile, some tiles blow up for good, and whoever is on them
 falls.
@@ -271,8 +275,9 @@ seconds to pick. It starts as soon as the second one comes. Nothing in it is dra
 
 Without the `blast`, covering every turn would never lose, and every duel between good players would be a draw.
 
-**The horse race**, whose `rules` are `{ "maps": [{ "id": "zigzag", "horses": 6, "payoutMultiplier": 5.85 }] }`. For now
-it is played alone, against the house:
+The horse race, whose `rules` are `{ "maps": [{ "id": "zigzag", "horses": 6, "payoutMultiplier": 5.85 }], "room":
+{ "maxEntryChips": 10000, "waitSeconds": 1.5 } }`. Played alone, against the house:
+
 
 - `map` is one of `rules.maps`, and `horse` one of its horses, counted from `0`. They always have the same colours
   and numbers (`Racer`). If she wins, the round pays the map's `payoutMultiplier`, rounded down: 97.5 % of its number
@@ -312,6 +317,35 @@ played alone, against the house. The prize grows while the rocket climbs, and th
 
 The server doesn't need to check the time. The chance of getting past any height is 97.5 % divided by its multiplier, so
 a changed game that says it is somewhere else gets back the same 97.5 % on average.
+With friends, in a room, the players bet against each other and share what they put in:
+
+- `open` with `"room": "new"` makes a room on that map, and `entryChips` is what everyone's bet will cost, up to
+  `room.maxEntryChips`. With a `code` for `room`, it goes into that one, and `entryChips` is `0`. **Neither charges
+  anything**: whoever comes in sees what a bet costs before making it. A room has as many seats as the map has horses.
+- `code` is five digits, for the player to pass on. It is text: it can start with `0`. For an hour after a race,
+  whoever ran in it can use its code again. The first one to do so gets a new room like that one, and the others
+  go into it.
+- `players` has everyone in the room, in the order they came: `name`, and `horse`, `null` until they bet. The first
+  one is the host. If they leave, it is the next. `you` is the player's place in that list.
+- `potChips` is 97.5 % of the bets made, rounded down. Whoever backed the winner splits it, rounded down.
+- `phase` is `waiting` until the race starts, then `racing`, and `over` once the player's round has settled. It is
+  `left` if they went before the start, and then `you` is `null`. `horses` and `race` are `null` until the start, and
+  then the same as for a player alone.
+- **Only a horse someone backed can win.** If another one gets to the goal first, she stays there, out of everyone's
+  way, and the race goes on: her path in `paths` ends before the others'.
+
+The actions of a room:
+
+- `wait` and `leave`, as in the last one standing. `leave` gives back the bet, if there is one.
+- `bet` sends `{ "horse": 2 }` and charges `entryChips`. Until the start it can be sent again to change horse, for
+  free. Several players can back the same one.
+- `start` sends `{}`. Only the host can, and only once two different horses are backed. Whoever hasn't bet by then is
+  left out: their round settles with `phase` `left`.
+- `finish` sends `{}`, as for a player alone. Each player's round settles on its own.
+- Someone who stops asking for 5 minutes before the start has left. It is that long because a hidden page can't ask,
+  and passing on the code means going to another one. During the race, a round left open settles by itself, and pays
+  the same.
+
 ## Errors
 
 On `error`, stop the animation and put the controls back as they were before the request. The site
@@ -329,6 +363,8 @@ shows the Spanish message above the frame, so the game shows nothing of its own.
 | `invalid_input`      | The `input` doesn't fit the game                             |
 | `rate_limited`       | Too many requests too fast                                   |
 | `unavailable`        | The server or the database is down                           |
+| `room_not_found`     | No room is waiting for players with that code                |
+| `room_full`          | Every seat in that room is taken                             |
 
 `round_out_of_sync` and `round_settled` also carry `round`, the round as the server has it now, so
 the game can catch up instead of guessing.

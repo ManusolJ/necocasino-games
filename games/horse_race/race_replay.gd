@@ -38,6 +38,12 @@ func advance(gone: float) -> Array[int]:
 	return taken
 
 
+## Whether she is at the goal already. In a race with friends, one nobody backed can get there first:
+## she can't win, so the others go on.
+func has_arrived(horse: int, gone: float) -> bool:
+	return gone >= _paths[horse][-1][0] and (horse == winner or _paths[horse][-1][0] < distance)
+
+
 func get_horse_count() -> int:
 	return _paths.size()
 
